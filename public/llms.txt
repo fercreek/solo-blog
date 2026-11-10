@@ -48,6 +48,7 @@ Page: https://fercontreras.com/system
 
 ## Identity & links
 - Site: https://fercontreras.com
+- Blog: https://blog.fercontreras.com
 - GitHub: https://github.com/fercreek
 - LinkedIn: https://linkedin.com/in/fercreek
 - Location: Monterrey, Nuevo León, Mexico

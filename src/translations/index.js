@@ -8,7 +8,8 @@ export const translations = {
         impossibleList: 'Impossible List',
         now: 'Now',
         system: 'System',
-        contact: 'Contact'
+        contact: 'Contact',
+        blog: 'Blog'
       },
       language: {
         english: 'English',
@@ -270,7 +271,8 @@ export const translations = {
         impossibleList: 'Lista Imposible',
         now: 'Ahora',
         system: 'Sistema',
-        contact: 'Contacto'
+        contact: 'Contacto',
+        blog: 'Blog'
       },
       language: {
         english: 'English',

@@ -179,7 +179,20 @@ export const getImpossibleListData = (language = 'en') => {
 - ✅ Hungary
   - ✅ Budapest
 - ✅ Luxembourg
-  - ✅ Luxembourg`,
+  - ✅ Luxembourg
+
+## To-do Check-in
+
+- Zacatecas, Zacatecas
+- León, Guanajuato
+- La Habana, Cuba
+- Cali, Colombia
+
+## Live for a while in
+
+- Poland
+- France
+- Italy`,
     es: `# Últimas Metas Completadas
 
 - ✅ Tener muchos ingresos activos
@@ -359,7 +372,20 @@ export const getImpossibleListData = (language = 'en') => {
 - ✅ Hungría
   - ✅ Budapest
 - ✅ Luxemburgo
-  - ✅ Luxemburgo`
+  - ✅ Luxemburgo
+
+## Check-in pendientes
+
+- Zacatecas, Zacatecas
+- León, Guanajuato
+- La Habana, Cuba
+- Cali, Colombia
+
+## Vivir una temporada en
+
+- Polonia
+- Francia
+- Italia`
   };
 
   return translations[language] || translations.en;

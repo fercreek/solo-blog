@@ -320,6 +320,7 @@ const Navbar = () => {
           <NavLink to="/system" $active={isActive('/system')}>{t('common.nav.system')}</NavLink>
           <NavLink to="/now" $active={isActive('/now')}>{t('common.nav.now')}</NavLink>
           <NavLink to="/contact" $active={isActive('/contact')}>{t('common.nav.contact')}</NavLink>
+          <NavLink as="a" href="https://blog.fercontreras.com" target="_blank" rel="noopener">{t('common.nav.blog')} ↗</NavLink>
         </NavLinks>
         
         {/* Desktop Language Selector & Social Links */}
@@ -353,6 +354,7 @@ const Navbar = () => {
         <MobileNavLink to="/system" $active={isActive('/system')} onClick={closeMobileMenu}>{t('common.nav.system')}</MobileNavLink>
         <MobileNavLink to="/now" $active={isActive('/now')} onClick={closeMobileMenu}>{t('common.nav.now')}</MobileNavLink>
         <MobileNavLink to="/contact" $active={isActive('/contact')} onClick={closeMobileMenu}>{t('common.nav.contact')}</MobileNavLink>
+        <MobileNavLink as="a" href="https://blog.fercontreras.com" target="_blank" rel="noopener" onClick={closeMobileMenu}>{t('common.nav.blog')} ↗</MobileNavLink>
         
         {/* Mobile Language Selector */}
         <LanguageSelectorMobile onClick={() => { toggleLanguage(); closeMobileMenu(); }}>
