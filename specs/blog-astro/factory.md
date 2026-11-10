@@ -1,6 +1,6 @@
 # blog.fercontreras.com en Astro — factory (cómo se construye)
 
-> **v1 · 10-nov-2026** · Lo que dice QUÉ se construye vive en [`spec.md`](spec.md); cómo se ve, en [`design.md`](design.md).
+> **v2 · 10-nov-2026** · Lo que dice QUÉ se construye vive en [`spec.md`](spec.md); cómo se ve, en [`design.md`](design.md).
 > Este archivo es la línea de producción: pasos en orden, qué cuenta como hecho en cada uno y la única pausa.
 
 ## Las reglas de la línea
@@ -18,7 +18,7 @@
 | Paso | Qué | Hecho cuando |
 |---|---|---|
 | T0 | `nvm install 22` (última 22.x ≥ 22.23.4) | `node -v` ≥ v22.23.4 |
-| T1 | `npm create astro@7.4.10` en `~/Documents/fercontreras-blog` (plantilla mínima, TypeScript strict), `git init -b main`, `.nvmrc`, `.gitignore`, `CLAUDE.md` (reglas: inglés en código, `npm run validate` antes de commit, sin push sin sí), `.claude/spec-lens.md` (gates = RNF del spec), copia de los 3 specs a `specs/blog-astro/`. Instalar `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`, `@astrojs/check`, `@fontsource/{inter,poppins,jetbrains-mono}` en versiones exactas. Script `validate` = `astro check && astro build && node scripts/check-redirects.mjs && node scripts/check-no-js.mjs` | `npm run build` verde y `git log` con 1 commit |
+| T1 | `npm create astro@7.4.10` en `~/Documents/fercontreras/blog` (plantilla mínima, TypeScript strict), `git init -b main`, `.nvmrc`, `.gitignore`, `README.md`, `AGENTS.md` y `CLAUDE.md` (liga a Calidad CC; reglas: inglés en código, `npm run validate` antes de commit, sin push sin sí), `docs/operations/work-map.html` (copia de `preview.html`), `.claude/spec-lens.md` (gates = RNF del spec), copia de los 3 specs a `specs/blog-astro/`. Instalar `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`, `@astrojs/check`, `@fontsource/{inter,poppins,jetbrains-mono}` en versiones exactas. Script `validate` = `astro check && astro build && node scripts/check-redirects.mjs && node scripts/check-no-js.mjs` | `npm run build` verde y `git log` con 1 commit |
 | T2 | `src/styles/tokens.css` y `global.css` (design.md §2–3) | `grep -c -- "--sys-" src/styles/tokens.css` ≥ 15 |
 | T3 | Layouts y componentes (design.md §4): `BaseLayout`, `PostLayout`, `SiteHeader`, `SiteFooter`, `SystemPanel`, `SystemBadge`, `PostCard`, `Prose` | build verde; página de muestra renderiza en `astro dev` |
 | T4 | `src/content.config.ts` con la colección `posts` (esquema del spec §6 Datos) y helper `getPublishedPosts()` que filtra `draft` en producción | E3 pasa |
@@ -37,17 +37,34 @@
 | RNF-01 | `npx lighthouse http://localhost:4321/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo` y lo mismo en un post de prueba | ≥ 95 en las 4 |
 | RNF-02 | `npx @axe-core/cli` en `/`, post, tag, 404 | 0 serious/critical |
 | RNF-03 | `node scripts/check-no-js.mjs` | 0 `<script>` ejecutables en `dist/posts/**` |
-| RNF-04 | navegador real (pestaña del panel de Claude) a 390/768/1280: `document.documentElement.scrollWidth <= innerWidth` | true en los tres |
+| RNF-04 | navegador real (pestaña del panel de Claude) a 375/768/1280: `document.documentElement.scrollWidth <= innerWidth` | true en los tres |
 | RNF-05 | `grep -rnE "#[0-9a-fA-F]{3,8}\b" src --include=*.astro --include=*.css \| grep -v tokens.css` | vacío |
 | RNF-06 | `npm ci && npm run validate` | exit 0 |
-| UX | revisión Carnage (`carnage-page`) a 390 y 1280 en `/`, post, vacío y 404; se corrige lo que encuentre | sin hallazgos abiertos; se registra qué vio Carnage y qué es mío |
+| UX | revisión Carnage (`carnage-page`) a 375, 768 y 1280 en `/`, post, vacío y 404; se corrige lo que encuentre | sin hallazgos abiertos; se registra qué vio Carnage y qué es mío |
 | www | `npm run validate` en solo-blog (rama `feat/blog-link`) + vista real de la barra y la Impossible List | verde y se ve |
+
+
+## Skills y agentes por paso
+
+| Paso | Skill / agente | Qué aporta |
+|---|---|---|
+| Todos | Calidad CC (`QUALITY-STANDARD.md`) | 8 áreas, estados PASS/FAIL/UNKNOWN/N/A, mapa de trabajo |
+| T1 | `spec-forge` (lens nuevo) | `.claude/spec-lens.md` con los gates del spec |
+| T2–T6 | `design-system` · `ui-ux-pro-max` (apoyo) | heredar el System de www; accesibilidad y alternativas |
+| T7 | `egeo` · `venom-seo` (sólo lectura) | JSON-LD, llms.txt, sitemap pensados para buscadores y LLMs |
+| T10 | `fernando-voice` · `humanizer-es` | el post de arranque en tu voz, sin tono de IA |
+| T11 | 🩸 `carnage-page` (subagente) | revisión UX con la página renderizada |
+| T11 | `factory-verifier` (subagente, sólo lectura) | corre las pruebas por su cuenta y dice si la construcción rompió algo |
+| Después de cada paso | este mapa (`work-map.html`) | se actualiza en el mismo archivo |
+| Cierre | `focus-supernova` · `kb` | retro y lo reutilizable al kb |
+
+Figma: no se usa para construir (spec D13). Se puede sacar una copia del preview para comentar, si la pides.
 
 ## 🛑 P-DEPLOY — la única pausa
 
 Cuando T11 está verde, le presento a Fernando **una sola tarjeta** con:
 
-1. Capturas de `/`, un post y la 404 a 390 y 1280, y los números de la verificación.
+1. Capturas de `/`, un post y la 404 a 375, 768 y 1280, y los números de la verificación.
 2. El post de arranque completo, para que diga **publicar / no publicar**.
 3. Las dudas anotadas en el camino (si hay).
 4. Este checklist, que se ejecuta en orden **sólo con su sí**:
@@ -79,4 +96,4 @@ el DNS nuevo) · archivar `fercreek/personal-blog`, `fercreek/fercreek.github.io
 
 ## Tiempo
 
-9.6 h de construcción según spec §7, en una sesión. La pausa no tiene reloj: espera a Fernando.
+9.7 h de construcción según spec §7, en una sesión. La pausa no tiene reloj: espera a Fernando.

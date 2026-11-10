@@ -1,7 +1,7 @@
 # blog.fercontreras.com en Astro — design (cómo se ve)
 
-> **v1 · 10-nov-2026** · Fuente que gana: `solo-blog/DESIGN.md` + `solo-blog/src/styles/systemTokens.js` (el System de www).
-> Este archivo dice cómo ese lenguaje se adapta a **leer**. Al construir, se copia como `DESIGN.md` del repo nuevo.
+> **v2 · 10-nov-2026** · Fuente que gana: `solo-blog/DESIGN.md` + `solo-blog/src/styles/systemTokens.js` (el System de www).
+> Boceto navegable: [`preview.html`](preview.html). Este archivo dice cómo ese lenguaje se adapta a **leer**. Al construir, se copia como `DESIGN.md` del repo nuevo.
 
 ## 1 · Concepto
 
@@ -121,11 +121,11 @@ Igual al inicio, con kicker `▸ TAG · DANCE` y contador `3 ENTRIES`.
 
 | Ancho | Cambios |
 |---|---|
-| 390 (móvil) | header 52 px, título del post 2 rem, tarjetas a ancho completo menos 16 px, `PostNav` apilado, áreas táctiles ≥ 44 px |
+| 375 (móvil) | header 52 px, título del post 2 rem, tarjetas a ancho completo menos 16 px, `PostNav` apilado, áreas táctiles ≥ 44 px |
 | 768 (tablet) | gutter 24 px, mismo flujo de una columna |
 | 1280 (escritorio) | contenedor 760 px centrado; el cuerpo usa `--read-measure`; nada se estira a lo ancho |
 
-Medición obligatoria (RNF-04): `scrollWidth <= innerWidth` en los tres, en navegador real.
+Medición obligatoria (RNF-04, anchos de Calidad CC): `scrollWidth <= innerWidth` en los tres, en navegador real.
 
 ## 7 · Movimiento y accesibilidad
 
@@ -135,7 +135,11 @@ Medición obligatoria (RNF-04): `scrollWidth <= innerWidth` en los tres, en nave
 - Contraste: `--sys-text` y `--sys-muted` sobre `--sys-bg-deep` pasan 4.5:1; el cian sólo se usa en texto de 14 px o más.
 - `<html lang>` según el post; estructura con `<header>`, `<main>`, `<article>`, `<footer>`; un solo `<h1>` por página.
 
-## 8 · Lo que NO lleva (y por qué)
+## 8 · Estados de cada pantalla
+
+La tabla de los seis estados vive en spec §6b. En diseño: «con datos», «vacío» y «404» tienen boceto en `preview.html`; los demás son N/A por ser sitio estático.
+
+## 9 · Lo que NO lleva (y por qué)
 
 - Animaciones de entrada, partículas o el «level-up» de www: distraen de leer y piden JavaScript (RNF-03).
 - Foto/avatar: el perfil vive en www.

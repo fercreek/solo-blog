@@ -1,12 +1,14 @@
 # blog.fercontreras.com en Astro — spec
 
-> **v1 · 10-nov-2026** · Nivel: completo · Cliente: Fernando (sitio propio) · Tarjeta: `blog-personal-dejar-un-solo-sitio-vigent`
-> Hermanos: [`factory.md`](factory.md) (cómo se construye, paso a paso) · [`design.md`](design.md) (cómo se ve)
+> **v2 · 10-nov-2026** · Nivel: completo · Método: Calidad CC v0.1 · Cliente: Fernando (sitio propio) · Tarjeta: `blog-personal-dejar-un-solo-sitio-vigent`
+> Hermanos: [`factory.md`](factory.md) (cómo se construye, paso a paso) · [`design.md`](design.md) (cómo se ve) · [`preview.html`](preview.html) (mapa de trabajo y bocetos, el WORK-MAP de Calidad CC)
 > **Única pausa:** antes de desplegar (factory §P-DEPLOY). Todo lo anterior corre sin input.
 
 | Estado | Tarea | Dónde quedó |
 |:--:|---|---|
-| ⏳ | Revisión de estos 3 specs por Fernando | esperando su sí |
+| ✅ | Specs v1 (spec, factory, design) | `15fcd15` · gate ✅ |
+| ✅ | Preview / mapa de trabajo | `preview.html` · sin desborde a 375 y 1280, medido en el navegador |
+| ⏳ | Revisión de los specs por Fernando | esperando su sí |
 | ⬜ | T1–T11 construcción local | ver factory.md |
 | 🛑 | P-DEPLOY — repo en GitHub, Vercel, DNS, deploy de www | espera aprobación |
 | 🔗 | issue del spec | se abre en `fercreek/fercontreras-blog` en P-DEPLOY (el repo aún no existe) |
@@ -68,7 +70,7 @@ y fija `.nvmrc`; Vercel ya usa 22.x o 24.x.
 | ID | Decisión | Alternativa descartada y por qué |
 |---|---|---|
 | D1 | **Astro 7.4** en modo estático, con Content Collections, MDX, `@astrojs/rss`, `@astrojs/sitemap`. Sin React en el blog | Next.js: sobra para un blog sin usuarios. Hugo/Eleventy: funcionan, pero no ganan nada |
-| D2 | Repo nuevo **`fercreek/fercontreras-blog`**, en `~/Documents/fercontreras-blog`. Se construye local; GitHub se crea en P-DEPLOY | Monorepo dentro de solo-blog: mezcla Vite/React con Astro y dos deploys en un repo |
+| D2 | Repo nuevo **`fercreek/fercontreras-blog`**, en **`~/Documents/fercontreras/blog`**. Se construye local; GitHub se crea en P-DEPLOY. La carpeta `~/Documents/fercontreras/` junta la marca personal: `blog/` ahora y `site/` (solo-blog) al cierre, porque moverlo antes rompe la carpeta de esta sesión. El resto de Documents es de la sesión «Tanda 10-nov» | Monorepo dentro de solo-blog: mezcla Vite/React con Astro y dos deploys en un repo |
 | D3 | Proyecto nuevo de Vercel **`fercontreras-blog`**, en la misma cuenta que «personal-blog», ligado al repo (deploy al hacer push a `main`) | Seguir en Netlify: sería el único sitio de Fernando ahí |
 | D4 | DNS: el registro `blog` de Cloudflare pasa a **`CNAME cname.vercel-dns.com`, sólo DNS (nube gris)**, igual que el resto de dominios de Vercel. Se hace en P-DEPLOY | Dejar el proxy naranja: Vercel recomienda nube gris para emitir el certificado sin pelear con Cloudflare |
 | D5 | **blog. = posts.** Las URLs viejas mandan 301 a su página en www: `/about/`→`/about`, `/now/`→`/now`, `/my-impossible-list/`→`/impossible-list`, `/projects/`→`/projects`, `/contact/`→`/contact`. `/categories/` y `/tags/` → `/` del blog | Copiar las 5 páginas al blog: perfil duplicado y viejo |
@@ -79,6 +81,8 @@ y fija `.nvmrc`; Vercel ya usa 22.x o 24.x.
 | D10 | Ligas cruzadas: el encabezado del blog liga a www; la barra de www gana un enlace «Blog» → blog. (cambio en solo-blog, sale en P-DEPLOY) | Sin liga: el blog quedaría huérfano |
 | D11 | Sin comentarios ni analítica de terceros. Fuentes con `@fontsource` (servidas desde el propio sitio) | Disqus estaba configurado en el Hugo y nunca se usó |
 | D12 | Los posts se escriben en Markdown/MDX en `src/content/posts/`. Publicar = commit + push a `main` | CMS: no hace falta con un autor |
+| D13 | **Figma no lleva las pantallas.** El diseño ya existe en código (System de www) y el boceto vive en `preview.html` con los tokens reales. Figma (equipo Pro, verificado con `whoami`) queda opcional: si quieres una copia para comentar encima, se genera del preview, nunca al revés | Diseñar primero en Figma: crearía una segunda fuente de diseño, que Calidad CC prohíbe (foundation/DESIGN.md §10) |
+| D14 | **Analytics: ninguna**, a propósito (Calidad CC lo permite si se justifica): sin cookies, sin JS, y hoy no hay decisión que dependa de esos números. Si se quiere medir después, Vercel Web Analytics se agrega en un cambio aparte | GA4 por defecto: Calidad CC pide no instalarlo por defecto |
 
 ## 6 · Análisis de requerimientos
 
@@ -107,7 +111,7 @@ y fija `.nvmrc`; Vercel ya usa 22.x o 24.x.
 | RNF-01 | Rápido | Lighthouse móvil ≥ 95 en Performance, Accessibility, Best Practices y SEO en `/` y en un post (`npx lighthouse` contra `astro preview`) |
 | RNF-02 | Accesible | axe: 0 hallazgos `serious`/`critical` en `/`, post, tag y 404 (`@axe-core/cli`) |
 | RNF-03 | Cero JavaScript en las páginas de lectura | `grep -c "<script" dist/posts/*/index.html` = 0 (sólo se permite el JSON-LD `type="application/ld+json"`) |
-| RNF-04 | Se ve bien en 390, 768 y 1280 px | `scrollWidth <= innerWidth` en los tres anchos, medido en el navegador real (lección del `_LEARNING_LOG`: nunca con `chrome --screenshot`) |
+| RNF-04 | Se ve bien en **375**, 768 y 1280 px (anchos obligatorios de Calidad CC; 390 no acredita 375) | `scrollWidth <= innerWidth` en los tres anchos, medido en el navegador real (lección del `_LEARNING_LOG`: nunca con `chrome --screenshot`) |
 | RNF-05 | Hereda el diseño de www | cada color y medida sale de las variables de `src/styles/tokens.css`; `grep -E "#[0-9a-fA-F]{3,6}" src/components src/layouts src/pages` = 0 fuera de tokens.css |
 | RNF-06 | Build reproducible | `npm ci && npm run build` sin errores ni warnings de `astro check`, con `.nvmrc` = Node 22 ≥ 22.23.4 |
 | RNF-07 | Código en inglés | comentarios, rutas y nombres en inglés (hook `english-comments`) |
@@ -146,12 +150,46 @@ Sin base de datos. Contenido en archivos: `src/content/posts/*.md(x)`. Esquema:
 | Redes en el pie: FB, Twitter, GitHub, LinkedIn | Pie con GitHub, LinkedIn y RSS | Facebook y Twitter salen a propósito: www tampoco los muestra |
 | Avatar `me.png` | No se usa (el blog no lleva foto; www sí) | a propósito |
 
+## 6b · Calidad CC aplicada (método de Contreras Code)
+
+Fuente: `~/Documents/apocalipsis/platform/contreras-code-standards/QUALITY-STANDARD.md`, `WORK-MAP.md` y `foundation/` (leídos el 10-nov-2026). Tamaño de la etapa: **inicial** (proyecto nuevo).
+
+**Las 8 áreas**
+
+| Área | Cómo la cubre este spec | Estado |
+|---|---|---|
+| Producto | Pedido citado, decisiones D1–D14, escenarios E1–E11, lo que no entra | contrato escrito, falta tu aprobación |
+| Dominio/datos | Sin base de datos; contenido en archivos con esquema (RN-3). Fuente del Hugo viejo clonada y leída | N/A persistencia; esquema por construir |
+| Experiencia | design.md + preview.html; 375/768/1280; teclado y foco; estados (abajo) | boceto hecho; visual sin evidencia |
+| Ingeniería | Astro estático, versiones exactas, `npm run validate`, `.nvmrc` | sin evidencia |
+| Calidad/seguridad | Gates RNF-01..08; sin formularios ni datos personales; repo sin secretos | sin evidencia |
+| Operación/servidor | Vercel estático, rollback de DNS y de www escrito (factory P-DEPLOY). Restore = volver a desplegar desde git | escrito, sin probar |
+| Lanzamiento/crecimiento | Audiencia: quien lee a Fernando y buscadores/LLMs. CTA único por pantalla: leer el post (inicio) / ir a www (vacío y 404). SEO/AEO: sí, es superficie pública. Analytics: ninguna (D14) | decidido |
+| Aprendizaje | Lo que salga se escribe en `_LEARNING_LOG.md` del repo nuevo y, si sirve a otros, al kb | al cierre |
+
+**Los seis estados de cada pantalla con datos** (foundation/DESIGN.md §7)
+
+| Estado | Inicio / etiqueta | Post |
+|---|---|---|
+| Con datos | lista de `PostCard` | cuerpo completo |
+| Vacío inicial | `EmptyState` con siguiente acción (ir a www, RSS) | N/A: un post sin cuerpo no compila (RN-3) |
+| Búsqueda sin resultados | N/A: no hay buscador. Una etiqueta sin posts no genera página | N/A |
+| Cargando | N/A: sitio estático, el HTML llega completo (sin skeleton) | N/A |
+| Error | 404 propia (E9). No hay llamadas en el navegador que puedan fallar | 404 |
+| Volumen alto | paginación de 20 por página cuando pase de 20 posts (`paginate()` de Astro); hoy hay 0–1 | N/A |
+
+**Cinco estados que no se mezclan:** contrato aprobado · función verificada · visual verificado · destino verificado · negocio validado. El preview y la tabla de estado los muestran por separado; no hay porcentaje global.
+
+**Evidencia:** cada criterio se reporta como PASS / FAIL / UNKNOWN / N/A con su comando, fecha y quién lo verificó (factory T11).
+
+**Fundación en el repo nuevo:** `README.md`, `AGENTS.md` y `CLAUDE.md` del blog enlazan Calidad CC y dicen su frontera (blog personal, sin clientes, sin datos privados). El mapa de trabajo se mueve a `docs/operations/work-map.html` en T1 y se actualiza en el mismo lugar después de cada paso.
+
 ## 7 · El trabajo (detalle y orden en factory.md)
 
 | Tarea | Qué | Archivos | Horas |
 |---|---|---|---:|
-| T0 | Node 22 ≥ 22.23.4 con nvm, `.nvmrc` | `~/Documents/fercontreras-blog/.nvmrc` | 0.2 |
-| T1 | Crear el proyecto Astro, git local, `CLAUDE.md`, `.claude/spec-lens.md` | raíz del repo nuevo | 0.5 |
+| T0 | Node 22 ≥ 22.23.4 con nvm, `.nvmrc` | `~/Documents/fercontreras/blog/.nvmrc` | 0.2 |
+| T1 | Crear el proyecto Astro, git local, `README.md`/`AGENTS.md`/`CLAUDE.md` con liga a Calidad CC, `.claude/spec-lens.md`, mover el mapa a `docs/operations/work-map.html` | raíz del repo nuevo | 0.6 |
 | T2 | Tokens y estilos base portados de www | `src/styles/tokens.css`, `global.css` | 0.7 |
 | T3 | Layouts y componentes (design.md §4) | `src/layouts/*`, `src/components/*` | 2.0 |
 | T4 | Colección `posts` con esquema y filtro de borradores | `src/content.config.ts` | 0.4 |
@@ -162,7 +200,7 @@ Sin base de datos. Contenido en archivos: `src/content/posts/*.md(x)`. Esquema:
 | T9 | www: enlace «Blog» + 2 bloques de la Impossible List | solo-blog: `Navbar.jsx`, `impossible-list.js`, `impossibleListTranslations.js` | 0.5 |
 | T10 | Post de arranque (borrador) | `src/content/posts/<slug>.md` | 0.5 |
 | T11 | Verificación: gates RNF + revisión UX Carnage + correcciones | — | 1.5 |
-| **Total** | | | **9.6** |
+| **Total** | | | **9.7** |
 
 ## 8 · Escenarios (contrato)
 
