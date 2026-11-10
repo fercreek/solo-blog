@@ -180,6 +180,19 @@ export const impossibleListData = `
 - ✅ Luxembourg
   - ✅ Luxembourg
 
+## To-do Check-in
+
+- Zacatecas, Zacatecas
+- León, Guanajuato
+- La Habana, Cuba
+- Cali, Colombia
+
+## Live for a while in
+
+- Poland
+- France
+- Italy
+
 
 
 `;
