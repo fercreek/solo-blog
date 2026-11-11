@@ -20,3 +20,10 @@
 
 **Patrón nuevo capturado:**
 - "Fuente de la verdad antes de paralelizar": montar tokens + primitivos + doc de rollout ANTES de lanzar agentes por vista → cero divergencia, cada agente importa lo mismo.
+
+### 2026-11-10 · Blog separado de www (blog.fercontreras.com en Astro)
+
+**Pros:** www ganó el enlace «Blog ↗» y los 2 bloques de la Impossible List que sólo tenía el Hugo; specs del blog
+viven en `specs/blog-astro/` (el repo del blog es `fercreek/fercontreras-blog`).
+**Cons:** el blog copió `src/data/about.js` y `now.js`, que www ya no usa (www lee `translations/*`): fuente vieja.
+**Consejo Claude Code:** el contenido vivo de www está en `src/translations/index.js` y `aboutTranslations.js`, no en `src/data/*.js`.
