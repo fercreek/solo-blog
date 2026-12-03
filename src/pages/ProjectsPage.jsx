@@ -126,7 +126,7 @@ const ProjectsPage = () => {
       id: 'studio-link',
       title: 'Studio Link',
       excerpt: t('home.featured.studioLink.excerpt'),
-      date: '2024',
+      date: '2023',
       url: 'https://studiolink.online/',
       status: 'production',
       category: t('common.status.project'),
@@ -146,21 +146,38 @@ const ProjectsPage = () => {
       id: 'vayla-dance',
       title: 'Vayla Dance',
       excerpt: t('home.featured.vaylaDance.excerpt'),
-      date: '2024',
+      date: '2022',
       url: 'https://www.vayla.dance/',
       status: 'production',
       category: t('common.status.project'),
       gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
     },
     {
+      id: 'dance-leveling',
+      title: 'Dance Leveling',
+      excerpt: t('projects.danceLeveling'),
+      date: '2026',
+      url: 'https://www.contrerascode.com/casos/dance-leveling',
+      status: 'production',
+      category: t('common.status.project')
+    },
+    {
       id: 'cargo-control',
       title: 'Cargo Control',
       excerpt: t('home.recent.cargoControl.excerpt'),
-      date: '2025',
+      date: '2026',
       url: '',
       status: 'production',
       category: t('common.status.project'),
       gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
+    },
+    {
+      id: 'lite-track',
+      title: 'Lite Track',
+      excerpt: t('projects.liteTrack'),
+      date: '2026',
+      status: 'development',
+      category: t('common.status.project')
     },
     {
       id: 'litebox-parcel',
@@ -288,6 +305,7 @@ const ProjectsPage = () => {
           {mainProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
+              id={project.id}
               title={project.title}
               excerpt={project.excerpt}
               date={project.date}
@@ -296,7 +314,7 @@ const ProjectsPage = () => {
               category={project.category}
               delay={`${index * 0.1}s`}
               buttonText={t('common.buttons.viewProject')}
-              statusLabel={project.status === 'production' ? t('common.status.inProduction') : t('common.status.mvp')}
+              statusLabel={t(`common.status.${project.status === 'production' ? 'inProduction' : project.status}`)}
             />
           ))}
         </RecentProjectsGrid>

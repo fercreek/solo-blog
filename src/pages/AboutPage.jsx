@@ -22,7 +22,7 @@ import { processMarkdownText } from '../utils/contentParser';
 import { useTranslation } from '../hooks/useTranslation';
 import PageHead from '../components/PageHead';
 import { danceEvents, getDanceStats } from '../data/danceEvents';
-import { SystemPanel, SystemBadge } from '../components/system';
+import { SystemPanel, SystemBadge, SystemButton } from '../components/system';
 import { sys } from '../styles/systemTokens';
 
 const BioSection = styled(SystemPanel)`
@@ -399,7 +399,7 @@ const AboutPage = () => {
       </PageHeader>
       
       <ContentWrapper>
-        <BioSection $interactive={false} $reduced={prefersReducedMotion}>
+        <BioSection id="professional-trajectory" $interactive={false} $reduced={prefersReducedMotion}>
           <GradientBadge marginBottom="1.5rem">
             <FaMapMarkerAlt />
             {t('about.location')}
@@ -410,6 +410,9 @@ const AboutPage = () => {
           <BioText>
             {t('about.bio.background')}
           </BioText>
+          <SystemButton variant="secondary" href="https://blog.fercontreras.com/posts/del-primer-commit-al-dia-de-competencia/">
+            {t('about.bio.article')}
+          </SystemButton>
         </BioSection>
 
         <SystemsSection>

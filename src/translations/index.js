@@ -25,6 +25,7 @@ export const translations = {
       },
       status: {
         inProduction: 'In Production',
+        development: 'In development',
         mvp: 'MVP',
         project: 'Project'
       },
@@ -86,11 +87,12 @@ export const translations = {
     },
     about: {
       title: 'About Me',
-      description: 'My methodology unites the strategic vision of a former COO with the execution speed of Agentic AI. My goal is not to deliver lines of code, but an Operational Blueprint that recovers your time and money in under 30 days.',
+      description: 'I’m a software engineer from Monterrey and the founder of Contreras Code. I build products for academies, dance competitions and logistics teams.',
       location: 'Monterrey, Nuevo León, México',
       bio: {
-        intro: 'I bridge the gap between technical complexity and business reality.',
-        background: 'Former COO and Senior Engineer. 2x National Bachata Champion. I bring organizational rigor to high-stakes projects.'
+        intro: 'I started in 2014 building web interfaces and reports for healthcare. I went on to work on GPS tracking, build backend services, lead engineering teams and run operations as a COO.',
+        background: 'I started building Vayla in 2022. Today I lead engineering teams and develop products in parallel, including Studio Link, Dance Leveling and Litebox Parcel. I’m also developing Lite Track for GPS fleet tracking.',
+        article: 'From my first commit to competition day'
       },
       closerLook: {
         title: 'Beyond the Code',
@@ -127,6 +129,8 @@ export const translations = {
       title: 'Projects',
       description: 'Systems and automation I\'ve delivered for businesses: enrollment, revenue visibility, and infrastructure that scales. Each project turns operational friction into measurable outcomes.',
       mainProjects: 'Main Projects',
+      danceLeveling: 'Live scoring and results for Jack & Jill dance competitions.',
+      liteTrack: 'GPS fleet tracking for vehicle locations, routes and geofences.',
       hackathonProjects: 'Hackathon Projects'
     },
     impossibleList: {
@@ -288,6 +292,7 @@ export const translations = {
       },
       status: {
         inProduction: 'En Producción',
+        development: 'En desarrollo',
         mvp: 'MVP',
         project: 'Proyecto'
       },
@@ -349,11 +354,12 @@ export const translations = {
     },
     about: {
       title: 'Acerca de Mí',
-      description: 'Mi metodología une la visión estratégica de un ex-COO con la velocidad de ejecución de la IA Agéntica. Mi objetivo no es entregarte líneas de código, sino un Blueprint Operativo que recupere tu tiempo y tu dinero en menos de 30 días.',
+      description: 'Soy ingeniero de software en Monterrey y fundador de Contreras Code. Construyo productos para academias, competencias de baile y equipos de logística.',
       location: 'Monterrey, Nuevo León, México',
       bio: {
-        intro: 'Uno la complejidad técnica con la realidad del negocio.',
-        background: 'Ex COO e Ingeniero Senior. Bicampeón Nacional de Bachata. Aporto rigor organizacional a proyectos de alto riesgo.'
+        intro: 'Empecé en 2014 construyendo interfaces web y reportes para el sector salud. Después trabajé con rastreo GPS, construí servicios de backend, dirigí equipos de ingeniería y coordiné operaciones como COO.',
+        background: 'Empecé a construir Vayla en 2022. Hoy lidero equipos de ingeniería y desarrollo productos en paralelo, entre ellos Studio Link, Dance Leveling y Litebox Parcel. También estoy desarrollando Lite Track para rastrear flotillas por GPS.',
+        article: 'Del primer commit al día de competencia'
       },
       closerLook: {
         title: 'Más Allá del Código',
@@ -390,6 +396,8 @@ export const translations = {
       title: 'Proyectos',
       description: 'Sistemas y automatización que he entregado para negocios: inscripciones, visibilidad de ingresos e infraestructura que escala. Cada proyecto convierte fricción operativa en resultados medibles.',
       mainProjects: 'Proyectos Principales',
+      danceLeveling: 'Calificaciones y resultados en vivo para competencias de baile Jack & Jill.',
+      liteTrack: 'Rastreo GPS de flotillas para consultar ubicaciones, recorridos y geocercas.',
       hackathonProjects: 'Proyectos de Hackathon'
     },
     impossibleList: {

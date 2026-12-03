@@ -239,6 +239,7 @@ const PrivateTag = styled.span`
 const parseDelay = (delayStr) => parseFloat(String(delayStr).replace('s', '')) || 0;
 
 const ProjectCard = ({
+  id,
   title,
   excerpt,
   date,
@@ -255,6 +256,7 @@ const ProjectCard = ({
 
   return (
     <Card
+      id={id}
       $reduced={prefersReducedMotion}
       initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
       whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
@@ -279,9 +281,9 @@ const ProjectCard = ({
           <SystemButton href={url} target="_blank" rel="noopener noreferrer" variant="secondary">
             {buttonText}
           </SystemButton>
-        ) : (
+        ) : status !== 'development' ? (
           <PrivateTag>● Private engagement</PrivateTag>
-        )}
+        ) : null}
       </ButtonWrapper>
     </Card>
   );
