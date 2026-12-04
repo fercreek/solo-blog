@@ -1,4 +1,4 @@
-# Fernando Castañeda - Strategic Operator
+# Fernando Contreras - Strategic Operator
 
 *Last updated: January 2026*
 
@@ -241,5 +241,6 @@ This project is private and proprietary.
 
 ---
 
-**Built with ❤️ by Fernando Castañeda — 2026**  
+**Built with ❤️ by Fernando Contreras — 2026**
+
 **Live at**: [fercontreras.com](https://fercontreras.com)

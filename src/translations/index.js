@@ -35,7 +35,7 @@ export const translations = {
     },
     home: {
       hero: {
-        name: 'Fernando Castañeda',
+        name: 'Fernando Contreras',
         kicker: 'Builder · Operator · Dancer · Trader',
         title: 'I build AI-native products — and run them in production.',
         description: 'Engineer and operator from Monterrey. I design systems with the precision of a financial market and the discipline of a bachata choreography, then ship them as real products people use every day. This is who I am and what I\'m building.',
@@ -302,7 +302,7 @@ export const translations = {
     },
     home: {
       hero: {
-        name: 'Fernando Castañeda',
+        name: 'Fernando Contreras',
         kicker: 'Builder · Operator · Dancer · Trader',
         title: 'Construyo productos AI-native — y los corro en producción.',
         description: 'Ingeniero y operador de Monterrey. Diseño sistemas con la precisión de un mercado financiero y la disciplina de una coreografía de bachata, y los lanzo como productos reales que la gente usa todos los días. Esto es quién soy y lo que estoy construyendo.',

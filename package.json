@@ -1,9 +1,9 @@
 {
-  "name": "fernando-castaneda-blog",
+  "name": "fernando-contreras-blog",
   "private": true,
   "version": "1.0.0",
-  "description": "Personal blog of Fernando Castañeda - Software Engineer, Dancer, and Trader",
-  "author": "Fernando Castañeda <fercreek@gmail.com>",
+  "description": "Personal blog of Fernando Contreras - Software Engineer, Dancer, and Trader",
+  "author": "Fernando Contreras <fercreek@gmail.com>",
   "homepage": "https://fercontreras.com",
   "type": "module",
   "scripts": {

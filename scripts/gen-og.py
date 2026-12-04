@@ -62,7 +62,7 @@ d.text((140, tag_y), "[ SYSTEM ]  ONLINE", font=fm, fill=CYAN_BRIGHT)
 # Name
 fname = font(ARIAL_BOLD, 92)
 d.text((108, 220), "Fernando", font=fname, fill=TEXT)
-d.text((108, 320), "Castañeda", font=fname, fill=CYAN_BRIGHT)
+d.text((108, 320), "Contreras", font=fname, fill=CYAN_BRIGHT)
 
 # subtitle mono
 fsub = font(MENLO, 30)
