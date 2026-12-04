@@ -26,6 +26,10 @@ export const sys = {
     heading: "'Poppins', -apple-system, sans-serif",
     body: "'Inter', -apple-system, sans-serif",
   },
+  motion: {
+    feedback: '180ms',
+    ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  },
   glow: {
     soft: '0 0 14px rgba(56, 189, 248, 0.28)',
     mid: '0 0 22px rgba(56, 189, 248, 0.45)',

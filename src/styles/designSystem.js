@@ -1,6 +1,7 @@
 import styled, { keyframes } from 'styled-components';
 import { soloLevelingTheme } from './soloLevelingTheme';
 import { fadeInUp } from './keyframes';
+import { sys } from './systemTokens';
 
 export const glowPulse = keyframes`
   0%, 100% {
@@ -202,6 +203,17 @@ export const SectionTitle = styled.h2`
     font-size: 2rem;
     margin: 3rem 0 2rem;
   }
+`;
+
+export const StaticSectionTitle = styled(SectionTitle)`
+  animation: none;
+  background: none;
+  color: ${sys.color.cyanBright};
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+
+  &::before { display: none; }
+  &::after { animation: none; box-shadow: none; }
 `;
 
 export const SectionDivider = styled.div`

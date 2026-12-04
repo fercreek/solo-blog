@@ -1,6 +1,6 @@
-import styled, { keyframes, css } from 'styled-components';
-import { motion, useReducedMotion } from 'framer-motion';
+import styled, { css } from 'styled-components';
 import SystemButton from './SystemButton';
+import { sys } from '../styles/systemTokens';
 
 // ── Solo Leveling "System" palette ──────────────────────────────
 const SYS = {
@@ -13,16 +13,6 @@ const SYS = {
   text: '#E8F1FF',
   muted: '#94A8C4',
 };
-
-const borderGlow = keyframes`
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-`;
-
-const sweep = keyframes`
-  0% { transform: translateX(-130%) skewX(-12deg); }
-  100% { transform: translateX(230%) skewX(-12deg); }
-`;
 
 export const getProjectAnimationType = (project) => {
   const title = (project.title || '').toLowerCase();
@@ -56,7 +46,7 @@ export const getProjectXP = (project) => {
 
 const BEVEL = '14px';
 
-const Card = styled(motion.article)`
+const Card = styled.article`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -72,10 +62,11 @@ const Card = styled(motion.article)`
     0 0 0 1px rgba(56, 189, 248, 0.05),
     0 18px 40px rgba(2, 6, 16, 0.55),
     inset 0 0 22px rgba(56, 189, 248, 0.05);
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  transition:
+    transform ${sys.motion.feedback} ${sys.motion.ease},
+    border-color ${sys.motion.feedback} ease;
   overflow: hidden;
 
-  /* top accent rail */
   &::before {
     content: '';
     position: absolute;
@@ -83,41 +74,34 @@ const Card = styled(motion.article)`
     left: ${BEVEL};
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, ${SYS.cyan}, ${SYS.cyanBright}, transparent);
-    opacity: 0.55;
-    ${props => !props.$reduced && css`animation: ${borderGlow} 3.5s ease-in-out infinite;`}
+    background: ${sys.color.cyan};
+    transform: scaleX(0.14);
+    transform-origin: left;
+    transition: transform ${sys.motion.feedback} ${sys.motion.ease};
   }
 
-  /* diagonal light sweep (hover) */
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 35%;
-    height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(125, 211, 252, 0.16), transparent);
-    transform: translateX(-130%) skewX(-12deg);
-    pointer-events: none;
+  &:focus-within {
+    border-color: ${sys.color.cyan};
+    &::before { transform: scaleX(1); }
   }
 
-  &:hover {
-    transform: translateY(-8px);
-    border-color: ${SYS.cyan};
-    box-shadow:
-      0 0 22px rgba(56, 189, 248, 0.28),
-      0 26px 60px rgba(2, 6, 16, 0.6),
-      inset 0 0 26px rgba(56, 189, 248, 0.1);
-
-    &::before { opacity: 1; }
-    &::after {
-      ${props => !props.$reduced && css`animation: ${sweep} 0.85s ease;`}
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: ${sys.color.cyan};
+      &::before { transform: scaleX(1); }
     }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover { transform: translateY(-3px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &::before { transition: none; }
   }
 
   @media (max-width: 768px) {
     padding: 1.6rem 1.4rem 1.5rem;
-    &:hover { transform: translateY(-4px); }
   }
 `;
 
@@ -236,8 +220,6 @@ const PrivateTag = styled.span`
   padding: 0.6rem 0;
 `;
 
-const parseDelay = (delayStr) => parseFloat(String(delayStr).replace('s', '')) || 0;
-
 const ProjectCard = ({
   id,
   title,
@@ -246,23 +228,13 @@ const ProjectCard = ({
   url,
   status,
   category,
-  delay = '0s',
   buttonText = 'View Project',
   statusLabel
 }) => {
-  const prefersReducedMotion = useReducedMotion();
-  const delaySeconds = parseDelay(delay);
   const level = getProjectLevel({ title, date, status });
 
   return (
-    <Card
-      id={id}
-      $reduced={prefersReducedMotion}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, ease: [0, 0.2, 0.2, 1], delay: prefersReducedMotion ? 0 : delaySeconds }}
-    >
+    <Card id={id}>
       <CornerTag>LV.{level}</CornerTag>
       <HeaderRow>
         <StatusBadge $status={status}>

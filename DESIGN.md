@@ -83,6 +83,12 @@ const r = useReducedMotion();
 </SystemPanel>
 ```
 
+## Movimiento de portada y proyectos
+
+La portada conserva el nombre y el texto visibles desde la primera pintura. Framer Motion amplía una sola vez la línea de acento. Las tarjetas muestran un riel al recibir foco o puntero. En equipos con puntero fino se elevan 3 px al pasar encima. Los botones desplazan la flecha al recibir foco y responden al presionar.
+
+Con movimiento reducido, el estado visual aparece de inmediato. El foco conserva el contorno y el subrayado. Las acciones táctiles conservan al menos 44 px de alto. [Guía de movimiento de Chrome](https://developer.chrome.com/docs/modern-web-guidance)
+
 ## 6. Transferencia a otras landings (CC / Vayla / Studio Link)
 
 La **técnica** System transfiere (bevel `clip-path`, glow-border, mono labels,

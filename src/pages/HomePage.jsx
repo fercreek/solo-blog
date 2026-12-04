@@ -1,30 +1,18 @@
-import styled, { keyframes, css } from 'styled-components';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import styled from 'styled-components';
+import { motion, useReducedMotion } from 'framer-motion';
 import { soloLevelingTheme } from '../styles/soloLevelingTheme';
 import { PageContainer } from '../components/PageComponents';
-import { SectionTitle } from '../styles/designSystem';
+import { StaticSectionTitle } from '../styles/designSystem';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../hooks/useTranslation';
 import ProjectCard from '../components/ProjectCard';
-import Button from '../components/Button';
 import SystemButton from '../components/SystemButton';
 import { SystemNotice, SystemPanel, sys } from '../components/system';
 import { systemSnapshot, isSnapshotStale } from '../data/systemSnapshot';
-import { TypeAnimation } from 'react-type-animation';
 import PageHead from '../components/PageHead';
 
-const glowPulse = keyframes`
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.6), 0 0 40px rgba(56, 189, 248, 0.2);
-  }
-`;
-
-const orbFloat = keyframes`
-  0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
-  50% { transform: translateY(-18px) scale(1.1); opacity: 1; }
+const HomeContainer = styled(PageContainer)`
+  animation: none;
 `;
 
 const GridOverlay = styled.div`
@@ -40,16 +28,6 @@ const GridOverlay = styled.div`
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 0%, transparent 75%);
 `;
 
-const GlowOrb = styled.div`
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(26px);
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.72), transparent 68%);
-  ${props => !props.$reduced && css`animation: ${orbFloat} ${props.$dur || '7s'} ease-in-out infinite;`}
-`;
-
 const HeroWrapper = styled.section`
   position: relative;
   margin-bottom: 4rem;
@@ -61,31 +39,15 @@ const HeroWrapper = styled.section`
   }
 `;
 
-const ParallaxLayerStyles = styled(motion.div)`
-  position: absolute;
-  top: -20%;
-  left: -10%;
-  width: 120%;
-  height: 140%;
-  pointer-events: none;
-  will-change: transform;
-  z-index: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
-              radial-gradient(ellipse 80% 50% at 80% 60%, rgba(109, 93, 211, 0.12) 0%, transparent 50%);
-`;
-
 const HeroSection = styled.section`
   text-align: center;
   padding: 4rem 2rem;
-  background:
-    linear-gradient(135deg, rgba(56, 189, 248, 0.07), transparent 45%),
-    rgba(10, 18, 34, 0.78);
+  background: ${sys.color.panelSolid};
   clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
   border: 1px solid rgba(56, 189, 248, 0.32);
   box-shadow: 0 0 26px rgba(56, 189, 248, 0.12), 0 20px 60px -15px rgba(0, 0, 0, 0.55);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(18px);
 
   &::before {
     content: '';
@@ -118,51 +80,13 @@ const Kicker = styled.div`
   &::before { content: '▸ '; opacity: 0.8; }
 `;
 
-const Avatar = styled.div`
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  margin: 0 auto 2rem;
-  background: ${soloLevelingTheme.colors.gradients.gold};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  font-weight: ${soloLevelingTheme.typography.fontWeight.bold};
-  color: ${soloLevelingTheme.colors.gradients.gold};
-  animation: ${glowPulse} 3s ease-in-out infinite;
-  position: relative;
-  z-index: 1;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    background: ${soloLevelingTheme.colors.gradients.primary};
-    border-radius: 50%;
-    z-index: -1;
-  }
-  
-  @media (max-width: 768px) {
-    width: 120px;
-    height: 120px;
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-  }
-`;
-
 const Name = styled.h1`
   font-size: clamp(2.25rem, 6vw, 4rem);
   margin-bottom: 0.75rem;
   font-family: ${soloLevelingTheme.typography.fontFamily.heading};
   font-weight: ${soloLevelingTheme.typography.fontWeight.bold};
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 50%, #E8F1FF 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.3));
+  color: ${sys.color.cyanBright};
   position: relative;
   z-index: 1;
   
@@ -182,16 +106,20 @@ const Title = styled.h2`
   opacity: 0.95;
   position: relative;
   z-index: 1;
-  
-  &::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 2px;
-    margin: 1.25rem auto 0;
-    background: linear-gradient(90deg, #38BDF8, #7DD3FC);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
-    opacity: 0.85;
+`;
+
+const HeroAccent = styled(motion.span)`
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 0 auto 1.25rem;
+  background: ${sys.color.cyan};
+  transform-origin: center;
+  position: relative;
+  z-index: 1;
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none !important;
   }
 `;
 
@@ -386,19 +314,23 @@ const PostCard = styled.article.withConfig({
     z-index: 1;
   }
 
-  &:hover {
-    transform: translateY(-8px) ${props => props.$isLarge ? 'scale(1.04)' : ''};
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.25), 0 22px 50px rgba(2, 6, 16, 0.55);
-    border-color: #38BDF8;
+  &:focus-within { border-color: ${sys.color.cyan}; }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-3px) ${props => props.$isLarge ? 'scale(1.04)' : ''};
+      border-color: ${sys.color.cyan};
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 
   @media (max-width: 768px) {
     padding: 1.5rem;
     transform: scale(1);
 
-    &:hover {
-      transform: translateY(-4px);
-    }
   }
 
   @media (max-width: 480px) {
@@ -555,50 +487,38 @@ const HomePage = () => {
   ];
 
   const prefersReducedMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const parallaxY = useTransform(scrollY, (v) => (prefersReducedMotion ? 0 : v * 0.25));
 
   return (
-    <PageContainer>
+    <HomeContainer>
       <PageHead title={t('home.hero.title')} description={t('home.hero.description')} />
       <HeroWrapper>
         <HeroSection>
-        <ParallaxLayerStyles style={{ y: parallaxY }} />
-        <GridOverlay />
-        <GlowOrb $reduced={prefersReducedMotion} $dur="7s" style={{ width: 220, height: 220, top: '8%', left: '-4%' }} />
-        <GlowOrb $reduced={prefersReducedMotion} $dur="9s" style={{ width: 160, height: 160, bottom: '6%', right: '-2%' }} />
-        <SystemNotice reduced={prefersReducedMotion} style={{ position: 'relative', zIndex: 1, marginBottom: '1.4rem' }}>
-          {prefersReducedMotion ? (
-            'Operator online'
-          ) : (
-            <TypeAnimation
-              sequence={[
-                'Operator detected: Fernando', 1800,
-                'Systems running in production', 1800,
-                'Domain online', 1800,
-                'Access granted', 2200,
-              ]}
-              speed={55}
-              repeat={Infinity}
-              cursor
-            />
-          )}
-        </SystemNotice>
-        <Kicker>{t('home.hero.kicker')}</Kicker>
-        <Name>{t('home.hero.name')}</Name>
-        <Title>{t('home.hero.title')}</Title>
-        <Description>
-          {t('home.hero.description')}
-        </Description>
-        <HeroActions>
-          <SystemButton to="/projects" variant="primary">{t('home.hero.ctaPrimary')}</SystemButton>
-          <SystemButton to="/about" variant="secondary">{t('home.hero.ctaSecondary')}</SystemButton>
-        </HeroActions>
-      </HeroSection>
+          <GridOverlay />
+          <SystemNotice reduced style={{ position: 'relative', zIndex: 1, marginBottom: '1.4rem' }}>
+            {t('home.hero.status')}
+          </SystemNotice>
+          <Kicker>{t('home.hero.kicker')}</Kicker>
+          <Name>{t('home.hero.name')}</Name>
+          <Title>{t('home.hero.title')}</Title>
+          <HeroAccent
+            aria-hidden="true"
+            data-hero-accent=""
+            initial={prefersReducedMotion ? false : { scaleX: 0.35 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <Description>
+            {t('home.hero.description')}
+          </Description>
+          <HeroActions>
+            <SystemButton to="/projects" variant="primary">{t('home.hero.ctaPrimary')}</SystemButton>
+            <SystemButton to="/about" variant="secondary">{t('home.hero.ctaSecondary')}</SystemButton>
+          </HeroActions>
+        </HeroSection>
       </HeroWrapper>
 
       <SystemTeaserSection>
-        <SystemPanel $interactive={false} $reduced={prefersReducedMotion}>
+        <SystemPanel $interactive={false} $reduced>
           <TeaserLabel>{t('home.system.label')}</TeaserLabel>
           <TeaserText>{t('home.system.text')}</TeaserText>
           {!isSnapshotStale() && (
@@ -618,7 +538,7 @@ const HomePage = () => {
       </SystemTeaserSection>
 
       <PostsSection>
-        <SectionTitle>{t('home.sections.featuredPosts')}</SectionTitle>
+        <StaticSectionTitle>{t('home.sections.featuredPosts')}</StaticSectionTitle>
         <PostsGrid>
           {featuredPosts.map((post) => {
             const isStudioLink = post.id === 1;
@@ -644,9 +564,9 @@ const HomePage = () => {
       </PostsSection>
 
       <RecentProjectsSection>
-        <SectionTitle>{t('home.sections.recentProjects2025')}</SectionTitle>
+        <StaticSectionTitle>{t('home.sections.recentProjects2025')}</StaticSectionTitle>
         <RecentProjectsGrid>
-          {recentProjects2025.map((project, index) => (
+          {recentProjects2025.map((project) => (
             <ProjectCard
               key={project.id}
               title={project.title}
@@ -655,14 +575,13 @@ const HomePage = () => {
               url={project.url}
               status={project.status}
               category={project.category}
-              delay={`${index * 0.1}s`}
               buttonText={t('common.buttons.viewProject')}
               statusLabel={project.status === 'production' ? t('common.status.inProduction') : t('common.status.mvp')}
             />
           ))}
         </RecentProjectsGrid>
       </RecentProjectsSection>
-    </PageContainer>
+    </HomeContainer>
   );
 };
 

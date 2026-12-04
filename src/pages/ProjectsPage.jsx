@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import styled from 'styled-components';
-import { useReducedMotion } from 'framer-motion';
 import {
   PageContainer,
   PageHeader,
@@ -9,7 +8,7 @@ import {
   PageDescription
 } from '../components/PageComponents';
 import {
-  SectionTitle
+  StaticSectionTitle
 } from '../styles/designSystem';
 import { FaGlobe, FaCode, FaRocket, FaBox, FaDollarSign, FaTools, FaClock } from 'react-icons/fa';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -19,6 +18,17 @@ import ProjectCard from '../components/ProjectCard';
 import PageHead from '../components/PageHead';
 import { SystemPanel } from '../components/system';
 import { sys } from '../styles/systemTokens';
+
+const ProjectPageContainer = styled(PageContainer)`
+  animation: none;
+`;
+
+const ProjectPageTitle = styled(PageTitle)`
+  animation: none;
+  background: none;
+  color: ${sys.color.text};
+  -webkit-text-fill-color: currentColor;
+`;
 
 const RecentProjectsGrid = styled.div`
   display: grid;
@@ -71,6 +81,10 @@ const HackathonGrid = styled.div`
   }
 `;
 
+const HackathonPanel = styled(SystemPanel)`
+  &:focus-within, &:hover { border-color: ${sys.color.cyan}; }
+`;
+
 const HackathonCardIcon = styled.div`
   font-size: 1.65rem;
   color: ${sys.color.cyan};
@@ -119,7 +133,6 @@ const ProjectLink = styled.a`
 const ProjectsPage = () => {
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const prefersReducedMotion = useReducedMotion();
 
   const mainProjects = useMemo(() => [
     {
@@ -290,19 +303,19 @@ const ProjectsPage = () => {
   };
 
   return (
-    <PageContainer>
+    <ProjectPageContainer>
       <PageHead title={t('projects.title')} description={t('projects.description')} />
       <PageHeader>
-        <PageTitle>{t('projects.title')}</PageTitle>
+        <ProjectPageTitle>{t('projects.title')}</ProjectPageTitle>
         <PageDescription>
           {t('projects.description')}
         </PageDescription>
       </PageHeader>
       
       <ContentWrapper>
-        <SectionTitle>{t('projects.mainProjects') || 'Main Projects'}</SectionTitle>
+        <StaticSectionTitle>{t('projects.mainProjects') || 'Main Projects'}</StaticSectionTitle>
         <RecentProjectsGrid>
-          {mainProjects.map((project, index) => (
+          {mainProjects.map((project) => (
             <ProjectCard
               key={project.id}
               id={project.id}
@@ -312,7 +325,6 @@ const ProjectsPage = () => {
               url={project.url}
               status={project.status}
               category={project.category}
-              delay={`${index * 0.1}s`}
               buttonText={t('common.buttons.viewProject')}
               statusLabel={t(`common.status.${project.status === 'production' ? 'inProduction' : project.status}`)}
             />
@@ -321,18 +333,10 @@ const ProjectsPage = () => {
 
         {hackathonProjects.length > 0 && (
           <HackathonProjectsSection>
-            <SectionTitle>{t('projects.hackathonProjects') || 'Hackathon Projects'}</SectionTitle>
+            <StaticSectionTitle>{t('projects.hackathonProjects') || 'Hackathon Projects'}</StaticSectionTitle>
             <HackathonGrid>
-              {hackathonProjects.map((project, index) => (
-                <SystemPanel
-                  key={project.title}
-                  $compact
-                  $reduced={prefersReducedMotion}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, ease: [0, 0.2, 0.2, 1], delay: prefersReducedMotion ? 0 : index * 0.08 }}
-                >
+              {hackathonProjects.map((project) => (
+                <HackathonPanel key={project.title} $compact $reduced $interactive={false}>
                   <HackathonCardIcon>{getProjectIcon(project.title)}</HackathonCardIcon>
                   <HackathonCardTitle>{project.title}</HackathonCardTitle>
                   <HackathonCardDescription>{project.description}</HackathonCardDescription>
@@ -347,13 +351,13 @@ const ProjectsPage = () => {
                       {t('common.buttons.viewProject')}
                     </ProjectLink>
                   )}
-                </SystemPanel>
+                </HackathonPanel>
               ))}
             </HackathonGrid>
           </HackathonProjectsSection>
         )}
       </ContentWrapper>
-    </PageContainer>
+    </ProjectPageContainer>
   );
 };
 
