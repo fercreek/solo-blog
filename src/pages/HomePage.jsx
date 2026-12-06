@@ -7,6 +7,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../hooks/useTranslation';
 import ProjectCard from '../components/ProjectCard';
 import SystemButton from '../components/SystemButton';
+import CcAccess from '../components/CcAccess';
 import { SystemNotice, SystemPanel, sys } from '../components/system';
 import { systemSnapshot, isSnapshotStale } from '../data/systemSnapshot';
 import PageHead from '../components/PageHead';
@@ -201,7 +202,7 @@ const TeaserNumber = styled.span`
 const TeaserUnit = styled.span`
   display: block;
   font-family: ${sys.font.mono};
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: ${sys.color.muted};
@@ -361,7 +362,7 @@ const PostExcerpt = styled.p`
   flex: 1;
 
   @media (max-width: 768px) {
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.5;
     margin-bottom: 1rem;
   }
@@ -372,7 +373,7 @@ const PostMeta = styled.div`
   justify-content: space-between;
   align-items: center;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: #94A8C4;
 
@@ -391,7 +392,7 @@ const PostCategory = styled.span`
   border: 1px solid rgba(56, 189, 248, 0.4);
   padding: 0.25rem 0.7rem;
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -514,6 +515,7 @@ const HomePage = () => {
             <SystemButton to="/projects" variant="primary">{t('home.hero.ctaPrimary')}</SystemButton>
             <SystemButton to="/about" variant="secondary">{t('home.hero.ctaSecondary')}</SystemButton>
           </HeroActions>
+          <CcAccess />
         </HeroSection>
       </HeroWrapper>
 

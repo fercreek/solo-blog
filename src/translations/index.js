@@ -1,5 +1,16 @@
 export const translations = {
   en: {
+    cc: {
+      kicker: 'Contreras Code',
+      text: 'Custom software for your operation. We build a first version, your team tries it, and we agree how to support it month to month.',
+      cases: 'See cases',
+      monthly: 'See how monthly support works',
+      talk: 'Tell me what you want to solve',
+      note: 'First 15-minute call, free.',
+      casesUrl: 'https://www.contrerascode.com/en/casos',
+      monthlyUrl: 'https://www.contrerascode.com/en#mensualidad',
+      talkUrl: 'https://www.contrerascode.com/en#contacto'
+    },
     common: {
       nav: {
         home: 'Home',
@@ -268,6 +279,17 @@ export const translations = {
     }
   },
   es: {
+    cc: {
+      kicker: 'Contreras Code',
+      text: 'Software a la medida para tu operación. Construimos una primera versión, tu equipo la prueba y acordamos cómo darle soporte mes a mes.',
+      cases: 'Ver casos',
+      monthly: 'Ver cómo funciona la mensualidad',
+      talk: 'Cuéntame qué quieres resolver',
+      note: 'Primera llamada de 15 minutos, sin costo.',
+      casesUrl: 'https://www.contrerascode.com/casos',
+      monthlyUrl: 'https://www.contrerascode.com/#mensualidad',
+      talkUrl: 'https://www.contrerascode.com/#contacto'
+    },
     common: {
       nav: {
         home: 'Inicio',

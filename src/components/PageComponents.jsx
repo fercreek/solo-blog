@@ -30,6 +30,10 @@ export const PageContainer = styled.div`
   padding: 2rem 1rem;
   overflow-x: clip;
   animation: ${fadeInUp} 0.8s ease-out;
+
+  @media (max-width: 480px) {
+    padding: 1.5rem 0.5rem;
+  }
 `;
 
 // Header de página con efectos visuales
@@ -53,6 +57,10 @@ export const PageHeader = styled.header`
     bottom: 0;
     background: radial-gradient(circle at center, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
     pointer-events: none;
+  }
+
+  @media (max-width: 480px) {
+    padding: 2rem 1rem;
   }
 `;
 
@@ -122,6 +130,10 @@ export const ContentWrapper = styled.div`
   
   @media (max-width: 768px) {
     padding: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1.25rem 0.75rem;
   }
 `;
 
@@ -246,6 +258,7 @@ const MarkdownH3 = styled.h3`
 `;
 
 const MarkdownParagraph = styled.p`
+  max-width: 62ch;
   font-size: 1rem;
   line-height: 1.7;
   color: ${soloLevelingTheme.colors.text.primary};
@@ -326,6 +339,7 @@ const MarkdownList = styled.ul`
 
 // Descripción de página reutilizable
 export const PageDescription = styled.p`
+  max-width: 62ch;
   text-align: center;
   color: ${soloLevelingTheme.colors.text.secondary};
   font-size: clamp(1rem, 2.5vw, 1.2rem);

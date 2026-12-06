@@ -32,7 +32,7 @@ const CardTitle = styled.h3`
 
 const CardDescription = styled.p`
   font-family: ${sys.font.body};
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: ${sys.color.muted};
   margin: 0;
@@ -41,7 +41,7 @@ const CardDescription = styled.p`
 
 const MetaLabel = styled.span`
   font-family: ${sys.font.mono};
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: ${sys.color.cyanBright};

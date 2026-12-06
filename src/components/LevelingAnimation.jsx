@@ -108,7 +108,7 @@ const LevelDisplay = styled.div`
     font-size: ${props => props.$compact ? '1.5rem' : '2.5rem'};
     
     &::before {
-      font-size: 0.4rem;
+      font-size: 0.75rem;
       top: -0.6rem;
     }
   }

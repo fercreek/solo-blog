@@ -56,6 +56,10 @@ const Main = styled.main`
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
+
+  @media (max-width: 480px) {
+    padding: 0.75rem 0.5rem;
+  }
 `;
 
 const Layout = ({ children }) => {

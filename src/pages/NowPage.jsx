@@ -45,7 +45,7 @@ const LocationBadge = styled.div`
   align-items: center;
   gap: 0.55rem;
   font-family: ${sys.font.mono};
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -59,6 +59,7 @@ const LocationBadge = styled.div`
 `;
 
 const HighlightText = styled.p`
+  max-width: 62ch;
   font-family: ${sys.font.body};
   color: ${sys.color.text};
   font-size: 1.05rem;
@@ -66,7 +67,7 @@ const HighlightText = styled.p`
   margin: 0;
 
   @media (max-width: 768px) {
-    font-size: 0.97rem;
+    font-size: 1rem;
     line-height: 1.7;
   }
 `;
@@ -107,7 +108,7 @@ const FocusIcon = styled.div`
 
 const FocusText = styled.p`
   font-family: ${sys.font.body};
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: ${sys.color.text};
   line-height: 1.55;
   margin: 0;
@@ -128,7 +129,7 @@ const LastUpdated = styled.div`
   gap: 0.6rem;
   margin-top: 3rem;
   font-family: ${sys.font.mono};
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: ${sys.color.muted};

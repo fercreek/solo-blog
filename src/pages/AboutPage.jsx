@@ -17,6 +17,7 @@ import {
   CardIcon,
   AnimatedListItem
 } from '../styles/designSystem';
+import CcAccess from '../components/CcAccess';
 import { FaCode, FaTrophy, FaMapMarkerAlt, FaDumbbell, FaPenFancy, FaCoins, FaMusic, FaChevronDown, FaChevronRight, FaServer, FaBox } from 'react-icons/fa';
 import { processMarkdownText } from '../utils/contentParser';
 import { useTranslation } from '../hooks/useTranslation';
@@ -73,13 +74,14 @@ const SysCardName = styled.h3`
 `;
 
 const SysCardDetail = styled.p`
-  font-size: 0.85rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: ${sys.color.muted};
   margin: 0;
 `;
 
 const BioText = styled.p`
+  max-width: 62ch;
   color: ${sys.color.text};
   font-size: 1.1rem;
   line-height: 1.8;
@@ -413,6 +415,7 @@ const AboutPage = () => {
           <SystemButton variant="secondary" href="https://blog.fercontreras.com/posts/del-primer-commit-al-dia-de-competencia/">
             {t('about.bio.article')}
           </SystemButton>
+          <CcAccess />
         </BioSection>
 
         <SystemsSection>

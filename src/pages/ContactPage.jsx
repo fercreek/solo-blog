@@ -25,7 +25,7 @@ const HeroCtaWrapper = styled.div`
 
 const HeroCtaNote = styled.span`
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: ${soloLevelingTheme.colors.accent.blue};
@@ -91,7 +91,7 @@ const ContactAction = styled.span`
   align-items: center;
   gap: 0.4rem;
   font-family: ${sys.font.mono};
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: ${sys.color.muted};
@@ -99,7 +99,7 @@ const ContactAction = styled.span`
   transition: color 0.2s ease;
 
   svg {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 `;
 
@@ -176,7 +176,7 @@ const ContactContent = styled.div`
 const ContactLabel = styled.span`
   display: block;
   font-family: ${sys.font.mono};
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: ${sys.color.muted};
   font-weight: 500;
   margin-bottom: 0.4rem;
