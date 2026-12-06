@@ -81,7 +81,6 @@ const SysCardDetail = styled.p`
 `;
 
 const BioText = styled.p`
-  max-width: 62ch;
   color: ${sys.color.text};
   font-size: 1.1rem;
   line-height: 1.8;

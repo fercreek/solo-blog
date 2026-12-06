@@ -258,7 +258,6 @@ const MarkdownH3 = styled.h3`
 `;
 
 const MarkdownParagraph = styled.p`
-  max-width: 62ch;
   font-size: 1rem;
   line-height: 1.7;
   color: ${soloLevelingTheme.colors.text.primary};
@@ -339,7 +338,6 @@ const MarkdownList = styled.ul`
 
 // Descripción de página reutilizable
 export const PageDescription = styled.p`
-  max-width: 62ch;
   text-align: center;
   color: ${soloLevelingTheme.colors.text.secondary};
   font-size: clamp(1rem, 2.5vw, 1.2rem);

@@ -20,7 +20,6 @@ const Kicker = styled.p`
 
 const Text = styled.p`
   margin: 0;
-  max-width: 62ch;
   font-size: 1.0625rem;
   line-height: 1.7;
   color: ${sys.color.text};

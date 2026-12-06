@@ -59,7 +59,6 @@ const LocationBadge = styled.div`
 `;
 
 const HighlightText = styled.p`
-  max-width: 62ch;
   font-family: ${sys.font.body};
   color: ${sys.color.text};
   font-size: 1.05rem;
