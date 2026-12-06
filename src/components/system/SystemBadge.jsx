@@ -9,7 +9,7 @@ export const SystemBadge = styled.span`
   gap: 0.35rem;
   padding: 0.3rem 0.7rem;
   font-family: ${sys.font.mono};
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;

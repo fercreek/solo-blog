@@ -117,6 +117,10 @@ export const HighlightCard = styled.div`
     padding: 2rem;
     margin-bottom: 3rem;
   }
+
+  @media (max-width: 480px) {
+    padding: 1.5rem 1rem;
+  }
 `;
 
 export const GradientBadge = styled.div`
@@ -296,6 +300,10 @@ export const FeatureCard = styled.div`
   @media (max-width: 768px) {
     padding: 2rem;
   }
+
+  @media (max-width: 480px) {
+    padding: 1.5rem 1rem;
+  }
 `;
 
 export const CardIcon = styled.div`
@@ -377,7 +385,7 @@ export const CardDescription = styled.p`
   }
   
   @media (max-width: 768px) {
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.6;
   }
 `;

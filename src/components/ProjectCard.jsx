@@ -110,7 +110,7 @@ const CornerTag = styled.span`
   top: 0.85rem;
   right: 1.1rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: ${SYS.cyanBright};
@@ -130,7 +130,7 @@ export const StatusBadge = styled.span`
   gap: 0.35rem;
   padding: 0.3rem 0.7rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -160,7 +160,7 @@ export const StatusBadge = styled.span`
 
 const Category = styled.span`
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -181,13 +181,13 @@ const Title = styled.h3`
 const Excerpt = styled.p`
   color: ${SYS.muted};
   line-height: 1.65;
-  font-size: 0.97rem;
+  font-size: 1rem;
   margin: 0 0 1.5rem;
   flex: 1;
   word-wrap: break-word;
   overflow-wrap: break-word;
 
-  @media (max-width: 768px) { font-size: 0.92rem; line-height: 1.55; }
+  @media (max-width: 768px) { font-size: 1rem; line-height: 1.55; }
 `;
 
 const Meta = styled.div`
@@ -195,7 +195,7 @@ const Meta = styled.div`
   align-items: center;
   gap: 0.55rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: ${SYS.muted};
   margin-bottom: 1.1rem;
@@ -213,7 +213,7 @@ const PrivateTag = styled.span`
   align-items: center;
   gap: 0.45rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: ${SYS.muted};

@@ -12,7 +12,7 @@ const baseSystem = css`
   padding: 0.85rem 1.6rem;
   min-height: 48px;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -52,7 +52,7 @@ const baseSystem = css`
 
   .marker {
     display: inline-block;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     transition: transform ${sys.motion.feedback} ${sys.motion.ease};
   }
 

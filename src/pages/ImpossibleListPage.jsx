@@ -62,7 +62,7 @@ const StatNumber = styled.div`
 
 const StatLabel = styled.div`
   font-family: ${sys.font.mono};
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -128,7 +128,7 @@ const RecentTitle = styled.h3`
 const RecentSubtitle = styled.p`
   margin: 0;
   font-family: ${sys.font.mono};
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: ${sys.color.muted};
 `;
@@ -268,7 +268,7 @@ const SystemFilterButton = styled.button`
   gap: 0.4rem;
   padding: 0.45rem 0.9rem;
   font-family: ${sys.font.mono};
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;

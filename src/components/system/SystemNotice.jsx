@@ -14,7 +14,7 @@ const Bar = styled.div`
   gap: 0.6rem;
   padding: 0.45rem 0.9rem;
   font-family: ${sys.font.mono};
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: ${sys.color.cyanBright};

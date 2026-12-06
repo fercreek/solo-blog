@@ -36,7 +36,7 @@ const LayerGrid = styled.div`
 
 const LayerName = styled.h3`
   font-family: ${sys.font.mono};
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -71,7 +71,7 @@ const LayerText = styled.p`
 
 const LayerStat = styled.p`
   font-family: ${sys.font.mono};
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: ${sys.color.muted};
   margin: 0;
@@ -95,7 +95,7 @@ const LoopStep = styled.li`
 const LoopIndex = styled.span`
   display: block;
   font-family: ${sys.font.mono};
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: ${sys.color.cyan};
   margin-bottom: 0.4rem;

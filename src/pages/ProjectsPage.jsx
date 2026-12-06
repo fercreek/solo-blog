@@ -101,7 +101,7 @@ const HackathonCardTitle = styled.h4`
 `;
 
 const HackathonCardDescription = styled.p`
-  font-size: 0.82rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: ${sys.color.muted};
   margin: 0;
@@ -114,7 +114,7 @@ const ProjectLink = styled.a`
   gap: 0.5rem;
   margin-top: 1rem;
   font-family: ${sys.font.mono};
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;

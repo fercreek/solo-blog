@@ -32,12 +32,8 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   
-  /* Mobile-first font size */
-  font-size: 14px;
-  
-  @media (min-width: 768px) {
-    font-size: 16px;
-  }
+  /* Reading size: 16px base on every width (was 14px on phones) */
+  font-size: 16px;
 }
 
 body {

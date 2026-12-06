@@ -95,3 +95,9 @@ La **técnica** System transfiere (bevel `clip-path`, glow-border, mono labels,
 glass blur) pero **el color NO**: cada marca usa su paleta (CC azul `#1f4bff`,
 SL su azul/slate, Vayla su kit). El cian es exclusivo de fercontreras.
 Contexto detallado: `apocalipsis/angels/_LANDING-KNOWLEDGE-BRIDGE.md`.
+
+## 7. Reading typography and access (2026-12-05)
+
+- Root font size is 16px on every width (it was 14px below 768px). Body copy is at least 16px; labels and mono meta never go below 12px (0.75rem).
+- Prose paragraphs cap at `62ch` (about 65-70 characters per line); on phones the nested wrappers lose horizontal padding below 480px so text gets the width.
+- `CcAccess` (Home hero and About bio) links straight to the Contreras Code cases, the monthly support section and the contact form, using the copy already published on contrerascode.com.
