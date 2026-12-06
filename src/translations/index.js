@@ -2,11 +2,11 @@ export const translations = {
   en: {
     cc: {
       kicker: 'Contreras Code',
-      text: 'Custom software for your operation. We build a first version, your team tries it, and we agree how to support it month to month.',
-      cases: 'See cases',
+      text: 'Custom software for your operations. We build a first version, your team tries it, and we agree on how to support it month to month.',
+      cases: 'See the case studies',
       monthly: 'See how monthly support works',
       talk: 'Tell me what you want to solve',
-      note: 'First 15-minute call, free.',
+      note: 'The first 15-minute call is free.',
       casesUrl: 'https://www.contrerascode.com/en/casos',
       monthlyUrl: 'https://www.contrerascode.com/en#mensualidad',
       talkUrl: 'https://www.contrerascode.com/en#contacto'
