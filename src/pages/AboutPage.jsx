@@ -22,7 +22,7 @@ import { FaCode, FaTrophy, FaMapMarkerAlt, FaDumbbell, FaPenFancy, FaCoins, FaMu
 import { processMarkdownText } from '../utils/contentParser';
 import { useTranslation } from '../hooks/useTranslation';
 import PageHead from '../components/PageHead';
-import { danceEvents, getDanceStats } from '../data/danceEvents';
+import { danceEvents, getDanceStats, improvEvents } from '../data/danceEvents';
 import { SystemPanel, SystemBadge, SystemButton } from '../components/system';
 import { sys } from '../styles/systemTokens';
 
@@ -585,6 +585,27 @@ const AboutPage = () => {
                 );
               })}
             </EventList>
+          </CategoryCard>
+
+          <CategoryCard>
+            <CategoryTitle>
+              <FaMusic />
+              {t('about.exhibitions.improv')}
+            </CategoryTitle>
+            <DanceStatsSummary>{t('about.exhibitions.improvSummary')}</DanceStatsSummary>
+            <SubEventList style={{ marginBottom: 0 }}>
+              {improvEvents.map((event) => (
+                <SubEventItem key={event.id}>
+                  <strong>{event.title}</strong>
+                  {' · '}
+                  {event.href ? (
+                    <a href={event.href} target="_blank" rel="noopener noreferrer">{event.result}</a>
+                  ) : (
+                    event.result
+                  )}
+                </SubEventItem>
+              ))}
+            </SubEventList>
           </CategoryCard>
         </ExhibitionsSection>
       </ContentWrapper>
