@@ -134,7 +134,9 @@ export const translations = {
         danceStats: '{congresses} congresses · 🥇 {gold} · 🥈 {silver} · 🥉 {bronze}',
         danceExpand: 'Click to view details',
         danceResults: '{count} results',
-        programmingCount: '{count} presentations'
+        programmingCount: '{count} presentations',
+        improv: 'Improvisation',
+        improvSummary: '1 vs 1 battles: the song is revealed when the round starts'
       }
     },
     projects: {
@@ -413,7 +415,9 @@ export const translations = {
         danceStats: '{congresses} congresos · 🥇 {gold} · 🥈 {silver} · 🥉 {bronze}',
         danceExpand: 'Clic para ver detalles',
         danceResults: '{count} resultados',
-        programmingCount: '{count} presentaciones'
+        programmingCount: '{count} presentaciones',
+        improv: 'Improvisación',
+        improvSummary: 'Batallas 1 vs 1: la canción se conoce al empezar la ronda'
       }
     },
     projects: {

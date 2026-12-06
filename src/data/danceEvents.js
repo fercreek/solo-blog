@@ -141,6 +141,29 @@ export const danceEvents = [
   }
 ];
 
+// Improvisation results (1 vs 1, music unknown until the round starts).
+// Source: kb wiki/professional-project-register.md, "Trayectoria artistica".
+export const improvEvents = [
+  {
+    id: 'viva-latino-2026',
+    title: 'Viva Latino 3er Aniversario 2026',
+    result: '🥇 Salsa improvisación 1 vs 1',
+    href: 'https://www.vayla.dance/socials/monterrey/viva-latino-tercer-aniversario-2026'
+  },
+  {
+    id: 'brisa-2026',
+    title: 'Brisa Latin Cup 2026',
+    result: 'Final · Bachata improvisación 1 vs 1',
+    href: 'https://www.podiumsystem.mx/eventos/brisaLatinCup26.htm'
+  },
+  {
+    id: 'red-bull-dys-2026',
+    title: 'Red Bull Dance Your Style 2026',
+    result: 'Clasificatoria Monterrey',
+    href: null
+  }
+];
+
 const countMedal = (str) => ({
   gold: (str.match(/🥇/g) || []).length,
   silver: (str.match(/🥈/g) || []).length,
