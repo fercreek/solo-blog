@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './components/Layout'
@@ -7,7 +7,7 @@ import { LanguageProvider } from './contexts/LanguageContext'
 import './App.css'
 
 // Lazy load pages for better performance
-const HomePage = lazy(() => import('./pages/HomePage'))
+import HomePage from './pages/HomePage'
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
 const ImpossibleListPage = lazy(() => import('./pages/ImpossibleListPage'))
@@ -15,7 +15,8 @@ const NowPage = lazy(() => import('./pages/NowPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const SystemPage = lazy(() => import('./pages/SystemPage'))
 
-function App() {
+function App({ router = BrowserRouter }) {
+  const Router = router
   return (
     <HelmetProvider>
       <LanguageProvider>

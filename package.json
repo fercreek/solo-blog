@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run check:measure && vite build && node scripts/prerender.mjs",
+    "build": "npm run check:measure && vite build && node scripts/prerender.mjs && node scripts/build-home.mjs",
     "build:fast": "vite build",
     "lint": "eslint .",
     "validate": "npm run lint && npm run check:measure && npm run build:fast",
