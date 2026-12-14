@@ -1,0 +1,117 @@
+/* Color and motion for Fernando Contreras. The sleeve stays green in either OS theme. */
+:root {
+  color-scheme: light dark;
+  --stage: #041d19;
+  --stage-glow: #09523d;
+  --flash: #bdedac;
+  --sleeve: #c6f0af;
+  --print: #042d21;
+  --light: #fbfff8;
+  --haze: #c0d7ca;
+  --rule: #e6ffea4a;
+  --forest: #0d654c;
+  --groove: #65b594;
+  --mint: #91d2a8;
+  --c-text: #091b16;
+  --c-bg: #f8fbf4;
+  --c-muted: #465a52;
+  --c-line: #bfcec5;
+  --c-primary: #145537;
+  --c-surface: #fff;
+  --c-surface-2: #e2efe5;
+  --c-primary-strong: #063322;
+  --c-primary-soft: #def2e1;
+  --c-done: var(--c-primary);
+  --accent: var(--c-primary);
+  --font-display: Archivo, var(--font-sans);
+  --font-script: Instrument, Georgia, serif;
+
+  /* Shared type scale. Artwork uses container units. */
+  --weight-400: 400;
+  --weight-500: 500;
+  --weight-600: 600;
+  --weight-700: 700;
+  --weight-800: 800;
+  --weight-850: 850;
+  --weight-900: 900;
+  --size-10: 0.625rem;
+  --size-11: 0.6875rem;
+  --size-12: 0.75rem;
+  --size-13: 0.8125rem;
+  --size-14: 0.875rem;
+  --size-15: 0.9375rem;
+  --size-16: 1rem;
+  --size-17: 1.0625rem;
+  --size-18: 1.125rem;
+  --size-19: 1.1875rem;
+  --size-22: 1.375rem;
+  --size-24: 1.5rem;
+  --size-26: 1.625rem;
+  --size-30: 1.875rem;
+  --size-32: 2rem;
+  --size-40: 2.5rem;
+  --size-56: 3.5rem;
+  --size-60: 3.75rem;
+  --size-article: clamp(2.4375rem,6vw,5rem);
+  --size-chapter: clamp(1.625rem, 2.6vw, 2.375rem);
+  --size-contact: clamp(1.0625rem,1.8vw,1.625rem);
+  --size-control: clamp(1rem, 1.45vw, 1.1875rem);
+  --size-empty: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --size-feature: clamp(2.3125rem,4.4vw,3.75rem);
+  --size-hero: clamp(3rem, 7vw, 5.9375rem);
+  --size-lead: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  --size-masthead: clamp(2.75rem,5.1vw,4.25rem);
+  --size-mobile-control: clamp(0.875rem, 3.9vw, 1.0625rem);
+  --size-mobile-index: clamp(0.6375rem, 2.75vw, 0.75rem);
+  --size-mobile-profile: clamp(2.875rem,13.4vw,4.25rem);
+  --size-mobile-subhead: clamp(1.875rem, 8.6vw, 2.5rem);
+  --size-mobile-track: clamp(0.9375rem, 4.4vw, 1.1875rem);
+  --size-nav: clamp(0.7875rem,3.65vw,0.9375rem);
+  --size-profile: clamp(3.4375rem,6.5vw,5.5625rem);
+  --size-section: clamp(2.25rem, 4.1vw, 3.5rem);
+  --size-subhead: clamp(2.1875rem, 3.65vw, 3rem);
+  --type-data: var(--weight-400) var(--size-13)/1.4 var(--font-mono);
+  --type-label: var(--weight-700) var(--size-12)/1.4 var(--font-mono);
+  --type-lead: var(--weight-400) var(--size-lead)/1.5 var(--font-sans);
+  --type-summary: var(--weight-400) var(--size-control)/1.6 var(--font-sans);
+  --type-heading: var(--weight-800) var(--size-chapter)/1.1 var(--font-display);
+  --beat: 460ms;
+  --half: 230ms;
+  --ease-step: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nav-height: 76px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --read-measure: 64ch;
+  --read-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.1875rem);
+  --read-leading: 1.75;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --container: 1120px;
+  --motion-fast: 150ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #071713;
+    --c-text: #e9f6ed;
+    --c-muted: #b4cabe;
+    --c-primary: var(--flash);
+    --c-primary-strong: #e2ffd9;
+    --c-surface: #0d261e;
+    --c-line: #385448;
+    --c-surface-2: #183b30;
+    --c-primary-soft: #12352b;
+  }
+}
+@media (max-width: 710px) {
+  :root {
+    --nav-height: 100px;
+  }
+}

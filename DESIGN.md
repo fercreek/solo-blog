@@ -1,3 +1,14 @@
+# Fernando Contreras · Portafolio verde
+
+14 de diciembre de 2026. Esta edición comparte los planos del Cerro de la Silla y las fuentes Archivo, Instrument Serif, Inter y JetBrains Mono con el blog. Los datos siguen en el perfil de React. Los artículos y el currículum de baile se enlazan en blog.fercontreras.com.
+
+- La portada distingue productos, proyectos para clientes, servicios y Agencia Cero. El enlace de trayectoria sigue en /projects. El bloque del sistema conserva sus reglas de vigencia.
+- La paleta está en src/styles/profileTokens.css. El mapa de compatibilidad para las páginas interiores sigue en systemTokens.js y soloLevelingTheme.js. Los nombres de las propiedades históricas siguen siendo compatibles con sus componentes.
+- Los movimientos de src/styles/monterrey.css dependen del soporte de animaciones al desplazar la página y respetan la preferencia de movimiento reducido.
+- El idioma inicial es español. La elección de ES o EN persiste entre las siete rutas. Los textos de navegación y el acceso al blog respetan ese idioma.
+
+## Referencia histórica del sistema anterior
+
 # DESIGN.md — Solo Leveling "System" design language
 
 > Fuente única de verdad del rediseño de fercontreras.com.

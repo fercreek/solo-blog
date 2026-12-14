@@ -1,42 +1,21 @@
-# Fernando Contreras - Strategic Operator
+# Fernando Contreras · Professional portfolio
 
-*Last updated: January 2026*
+[fercontreras.com](https://fercontreras.com/) is Fernando Contreras's professional front door. The apex domain redirects to [www.fercontreras.com](https://www.fercontreras.com/), the canonical host for this React app. The homepage separates products, client projects, software services and Agencia Cero. It links to the original sites for each offering.
 
-Personal site built with React, positioned around the **6FE methodology**: from "Senior Dev CV" to proof of an **Independent Operator with systemic discipline**. Live at [fercontreras.com](https://fercontreras.com)
+[blog.fercontreras.com](https://blog.fercontreras.com/) is the editorial site. Articles and the [dance résumé](https://blog.fercontreras.com/dance/) live there. The English links use [/en/](https://blog.fercontreras.com/en/) and [/en/dance/](https://blog.fercontreras.com/en/dance/). The two sites share the green visual identity but deploy independently. Publish changes to this repository through the Vercel project `personal-blog` only.
 
-**Core idea:** *Engineering is a precision system, like a financial market or a bachata choreography.* Trading (risk) and dancing (discipline, rhythm) support the narrative, not as curiosities but as evidence of how I operate.
+## Routes and verification
 
-## 🚀 Features
-
-- **6FE Positioning**: Strategic Operator, Stack→Output→Outcome, no skill lists
-- **Bilingual**: English and Spanish for all content
-- **Responsive**: Mobile-first, Solo Leveling–inspired UI
-- **Modern Stack**: React 19, Vite, Styled Components
-- **Performance**: Lazy loading, code splitting
-- **Rich Content**: Markdown with syntax highlighting
-
-## 📐 6FE Methodology
-
-- **Positioning**: Strategic Operator instead of "senior developer CV"
-- **Framework**: Stack → Output → Outcome for experience and projects
-- **No skill lists**: Emphasis on Professional Systems and execution
-- **Dancer & Trader**: Discipline, rhythm, risk analysis as proof of how I work
-- **Language**: Relief, certainty, precision, outcomes
-- **Tone**: Direct, minimal, high authority
-
-## 📄 Pages
-
-- **Home**: Hero, featured projects, recent work
-- **About**: Professional profile, experience (Stack→Output→Outcome), Beyond the Code
-- **Projects**: Portfolio with leveling-style cards and status badges
-- **Impossible List**: Personal goals tracker
-- **Now**: Current activities and focus areas
-- **Contact**: Email, GitHub, LinkedIn
+- `/` introduces Fernando and links to the different kinds of work.
+- `/about`, `/projects` and `/system` show experience, work and the operating system.
+- `/impossible-list`, `/now` and `/contact` cover goals, current focus and contact.
+- Spanish is the default. ES and EN persist across navigation. Check both languages and the external blog links when changing navigation.
+- Run `npm run validate`, then `npm run build` to generate the seven route documents. Confirm direct requests serve each route's title and canonical URL. See [DESIGN.md](DESIGN.md) for the green design tokens.
 
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, React Router DOM
-- **Styling**: Styled Components with custom Solo Leveling theme
+- **Styling**: CSS tokens and Styled Components
 - **Internationalization**: Custom translation system (English/Spanish)
 - **Build Tool**: Vite for fast development and optimized builds
 - **Markdown**: React Markdown with syntax highlighting

@@ -5,10 +5,10 @@ import { sys } from './systemTokens';
 
 export const glowPulse = keyframes`
   0%, 100% {
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3), 0 0 40px rgba(56, 189, 248, 0.2);
+    box-shadow: 0 0 20px rgba(145, 210, 168, 0.3), 0 0 40px rgba(145, 210, 168, 0.2);
   }
   50% {
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.5), 0 0 60px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 30px rgba(145, 210, 168, 0.5), 0 0 60px rgba(145, 210, 168, 0.3);
   }
 `;
 
@@ -53,7 +53,7 @@ export const slideIn = keyframes`
 `;
 
 export const HighlightCard = styled.div`
-  background: linear-gradient(135deg, rgba(26, 26, 46, 0.98), rgba(22, 33, 62, 0.98));
+  background: linear-gradient(135deg, rgba(4, 45, 33, 0.98), rgba(7, 56, 44, 0.98));
   border: 2px solid ${soloLevelingTheme.colors.border.accent};
   border-radius: ${soloLevelingTheme.borderRadius.xl};
   padding: 3rem;
@@ -73,7 +73,7 @@ export const HighlightCard = styled.div`
   &:focus-visible {
     outline: 2px solid ${soloLevelingTheme.colors.accent.purple};
     outline-offset: 2px;
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 20px rgba(145, 210, 168, 0.4);
   }
   
   &::before {
@@ -92,7 +92,7 @@ export const HighlightCard = styled.div`
       ${soloLevelingTheme.colors.accent.orange}
     );
     background-size: 200% 100%;
-    box-shadow: 0 0 25px rgba(56, 189, 248, 0.6), 0 0 50px rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 25px rgba(145, 210, 168, 0.6), 0 0 50px rgba(145, 210, 168, 0.4);
     animation: ${shimmer} 3s linear infinite;
   }
   
@@ -106,7 +106,7 @@ export const HighlightCard = styled.div`
     background: radial-gradient(
       circle,
       rgba(14, 165, 233, 0.15) 0%,
-      rgba(56, 189, 248, 0.1) 30%,
+      rgba(145, 210, 168, 0.1) 30%,
       transparent 70%
     );
     pointer-events: none;
@@ -138,11 +138,11 @@ export const GradientBadge = styled.div`
   position: relative;
   z-index: 1;
   transition: all 0.3s ease;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(145, 210, 168, 0.3);
   
   &:hover {
     transform: scale(1.08) translateY(-2px);
-    box-shadow: 0 0 40px rgba(56, 189, 248, 0.7), 0 6px 20px rgba(14, 165, 233, 0.5);
+    box-shadow: 0 0 40px rgba(145, 210, 168, 0.7), 0 6px 20px rgba(14, 165, 233, 0.5);
     animation: ${pulse} 1.5s ease-in-out infinite;
   }
   
@@ -164,11 +164,11 @@ export const SectionTitle = styled.h2`
   font-family: ${soloLevelingTheme.typography.fontFamily.heading};
   text-align: center;
   position: relative;
-  background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 100%);
+  background: linear-gradient(135deg, #bdedac 0%, #91d2a8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
+  text-shadow: 0 0 30px rgba(145, 210, 168, 0.35);
   animation: ${fadeInUp} 0.8s ease-out;
   
   &::before {
@@ -182,7 +182,7 @@ export const SectionTitle = styled.h2`
     height: 120%;
     background: radial-gradient(
       circle,
-      rgba(56, 189, 248, 0.1) 0%,
+      rgba(145, 210, 168, 0.1) 0%,
       transparent 70%
     );
     z-index: -1;
@@ -197,9 +197,9 @@ export const SectionTitle = styled.h2`
     transform: translateX(-50%);
     width: 120px;
     height: 3px;
-    background: linear-gradient(90deg, #38BDF8, #7DD3FC);
+    background: linear-gradient(90deg, #91d2a8, #bdedac);
     border-radius: ${soloLevelingTheme.borderRadius.full};
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6), 0 0 40px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 20px rgba(145, 210, 168, 0.6), 0 0 40px rgba(145, 210, 168, 0.3);
     animation: ${glowPulse} 2s ease-in-out infinite;
   }
   
@@ -238,7 +238,7 @@ export const SectionDivider = styled.div`
 `;
 
 export const FeatureCard = styled.div`
-  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(10, 10, 15, 0.95));
+  background: linear-gradient(135deg, rgba(4, 45, 33, 0.95), rgba(10, 10, 15, 0.95));
   border: 2px solid ${soloLevelingTheme.colors.border.primary};
   border-radius: ${soloLevelingTheme.borderRadius.xl};
   padding: 2.5rem;
@@ -262,7 +262,7 @@ export const FeatureCard = styled.div`
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.5s ease;
-    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 15px rgba(145, 210, 168, 0.5);
   }
   
   &::after {
@@ -274,7 +274,7 @@ export const FeatureCard = styled.div`
     height: 200%;
     background: radial-gradient(
       circle,
-      rgba(56, 189, 248, 0.1) 0%,
+      rgba(145, 210, 168, 0.1) 0%,
       transparent 60%
     );
     opacity: 0;
@@ -284,7 +284,7 @@ export const FeatureCard = styled.div`
   
   &:hover {
     transform: translateY(-12px) scale(1.03);
-    box-shadow: ${soloLevelingTheme.shadows.glow}, 0 12px 40px rgba(56, 189, 248, 0.3);
+    box-shadow: ${soloLevelingTheme.shadows.glow}, 0 12px 40px rgba(145, 210, 168, 0.3);
     border-color: ${soloLevelingTheme.colors.accent.purple};
     
     &::before {
@@ -310,7 +310,7 @@ export const CardIcon = styled.div`
   font-size: 3rem;
   color: ${soloLevelingTheme.colors.accent.gold};
   margin-bottom: 1.75rem;
-  filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.7));
+  filter: drop-shadow(0 0 15px rgba(145, 210, 168, 0.7));
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: inline-block;
   position: relative;
@@ -325,7 +325,7 @@ export const CardIcon = styled.div`
     height: 80px;
     background: radial-gradient(
       circle,
-      rgba(56, 189, 248, 0.2) 0%,
+      rgba(145, 210, 168, 0.2) 0%,
       transparent 70%
     );
     border-radius: 50%;
@@ -335,7 +335,7 @@ export const CardIcon = styled.div`
   
   ${FeatureCard}:hover & {
     transform: scale(1.15) rotate(8deg);
-    filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.9));
+    filter: drop-shadow(0 0 25px rgba(145, 210, 168, 0.9));
     
     &::before {
       opacity: 1;
@@ -391,7 +391,7 @@ export const CardDescription = styled.p`
 `;
 
 export const StatCard = styled.div`
-  background: rgba(26, 26, 46, 0.85);
+  background: rgba(4, 45, 33, 0.85);
   border: 1px solid ${soloLevelingTheme.colors.border.primary};
   border-radius: ${soloLevelingTheme.borderRadius.lg};
   border-top: 3px solid ${props => {
@@ -445,7 +445,7 @@ export const StatLabel = styled.div`
 `;
 
 export const AnimatedListItem = styled.li`
-  background: linear-gradient(135deg, rgba(26, 26, 46, 0.85), rgba(10, 10, 15, 0.85));
+  background: linear-gradient(135deg, rgba(4, 45, 33, 0.85), rgba(10, 10, 15, 0.85));
   border: 1px solid ${soloLevelingTheme.colors.border.primary};
   border-left: 5px solid ${soloLevelingTheme.colors.accent.orange};
   border-radius: ${soloLevelingTheme.borderRadius.lg};
@@ -478,21 +478,21 @@ export const AnimatedListItem = styled.li`
     left: 0;
     width: 0;
     height: 100%;
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), transparent);
+    background: linear-gradient(90deg, rgba(145, 210, 168, 0.2), transparent);
     transition: width 0.4s ease;
     z-index: 0;
   }
   
   &:hover {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(26, 26, 46, 0.95));
+    background: linear-gradient(135deg, rgba(145, 210, 168, 0.2), rgba(4, 45, 33, 0.95));
     transform: translateX(12px) translateY(-3px);
     border-left-color: ${soloLevelingTheme.colors.accent.gold};
-    box-shadow: 0 6px 25px rgba(56, 189, 248, 0.4), 0 0 15px rgba(56, 189, 248, 0.2);
+    box-shadow: 0 6px 25px rgba(145, 210, 168, 0.4), 0 0 15px rgba(145, 210, 168, 0.2);
     
     &::before {
       transform: translateX(6px) scale(1.2);
       color: ${soloLevelingTheme.colors.accent.gold};
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8));
+      filter: drop-shadow(0 0 10px rgba(145, 210, 168, 0.8));
     }
     
     &::after {
@@ -509,7 +509,7 @@ export const AnimatedListItem = styled.li`
 export const SearchInput = styled.input`
   width: 100%;
   padding: 0.875rem 1rem 0.875rem 3rem;
-  background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(10, 10, 15, 0.9));
+  background: linear-gradient(135deg, rgba(4, 45, 33, 0.9), rgba(10, 10, 15, 0.9));
   border: 2px solid ${soloLevelingTheme.colors.border.primary};
   border-radius: ${soloLevelingTheme.borderRadius.lg};
   color: ${soloLevelingTheme.colors.text.primary};
@@ -524,8 +524,8 @@ export const SearchInput = styled.input`
   &:focus {
     outline: none;
     border-color: ${soloLevelingTheme.colors.accent.purple};
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2), 0 0 20px rgba(56, 189, 248, 0.3);
-    background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(10, 10, 15, 0.95));
+    box-shadow: 0 0 0 3px rgba(145, 210, 168, 0.2), 0 0 20px rgba(145, 210, 168, 0.3);
+    background: linear-gradient(135deg, rgba(4, 45, 33, 0.95), rgba(10, 10, 15, 0.95));
   }
   
   &:focus-visible {
@@ -538,7 +538,7 @@ export const FilterButton = styled.button`
   padding: 0.75rem 1.5rem;
   background: ${props => props.$active 
     ? `linear-gradient(135deg, ${soloLevelingTheme.colors.accent.orange}, ${soloLevelingTheme.colors.accent.gold})`
-    : `linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(10, 10, 15, 0.9))`
+    : `linear-gradient(135deg, rgba(4, 45, 33, 0.9), rgba(10, 10, 15, 0.9))`
   };
   border: 2px solid ${props => props.$active 
     ? soloLevelingTheme.colors.accent.gold
@@ -580,12 +580,12 @@ export const FilterButton = styled.button`
   &:focus-visible {
     outline: 2px solid ${soloLevelingTheme.colors.accent.purple};
     outline-offset: 2px;
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 20px rgba(145, 210, 168, 0.4);
   }
   
   svg {
     filter: drop-shadow(0 0 4px ${props => props.$active 
-      ? 'rgba(56, 189, 248, 0.6)'
+      ? 'rgba(145, 210, 168, 0.6)'
       : 'rgba(255, 255, 255, 0.3)'
     });
   }

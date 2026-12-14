@@ -4,50 +4,50 @@ export const soloLevelingTheme = {
   // Primary Colors - Dark purples and deep blues
   colors: {
     // Background colors
-    primary: '#0A0A0F', // Deep dark background
-    secondary: '#1A1A2E', // Slightly lighter dark
-    tertiary: '#16213E', // Dark blue-purple
+    primary: '#041d19', // Deep dark background
+    secondary: '#042d21', // Slightly lighter dark
+    tertiary: '#07382c', // Dark blue-purple
     
     // Accent colors — System cyan migration (purple token now points to cyan)
     accent: {
-      purple: '#38BDF8', // (legacy name) → System cyan core
-      gold: '#7DD3FC', // (legacy name) → cyan bright
-      orange: '#0EA5E9', // (legacy name) → cyan deep
-      blue: '#7DD3FC', // cyan bright
+      purple: '#91d2a8', // (legacy name) → System cyan core
+      gold: '#bdedac', // (legacy name) → cyan bright
+      orange: '#65b594', // (legacy name) → cyan deep
+      blue: '#bdedac', // cyan bright
       silver: '#B2BEC3', // Silver-gray (metal/weapons)
     },
 
     // Text colors
     text: {
-      primary: '#E8F1FF', // off-white (never pure white)
-      secondary: '#C2D4EC', // light blue-white
-      muted: '#94A8C4', // muted blue-gray
-      accent: '#7DD3FC', // cyan for highlights
+      primary: '#fbfff8', // off-white (never pure white)
+      secondary: '#c0d7ca', // light blue-white
+      muted: '#c0d7ca', // muted blue-gray
+      accent: '#bdedac', // cyan for highlights
     },
 
     // UI Elements
     border: {
-      primary: '#1E2A42', // dark blue-gray
-      accent: '#38BDF8', // cyan
-      glow: '#38BDF8', // cyan glow
+      primary: '#385448', // dark blue-gray
+      accent: '#91d2a8', // cyan
+      glow: '#91d2a8', // cyan glow
     },
 
     // Status colors
     status: {
       success: '#34D399', // Green
-      warning: '#7DD3FC', // Amber
+      warning: '#bdedac', // Amber
       error: '#FC8181', // Red
-      info: '#38BDF8', // Cyan
+      info: '#91d2a8', // Cyan
     },
 
     // Gradients
     gradients: {
-      primary: 'linear-gradient(135deg, #05070D 0%, #0A1222 50%, #0F1B30 100%)',
-      secondary: 'linear-gradient(135deg, #0A1222 0%, #0F1B30 50%, #05070D 100%)',
-      purple: 'linear-gradient(135deg, #38BDF8 0%, #7DD3FC 100%)', // (legacy name) → cyan
-      gold: 'linear-gradient(135deg, #7DD3FC 0%, #0EA5E9 100%)',
-      mana: 'linear-gradient(135deg, #7DD3FC 0%, #0EA5E9 100%)',
-      shadow: 'linear-gradient(180deg, rgba(56, 189, 248, 0.3) 0%, rgba(10, 18, 34, 0.8) 100%)',
+      primary: 'linear-gradient(135deg, #041d19 0%, #042d21 50%, #07382c 100%)',
+      secondary: 'linear-gradient(135deg, #042d21 0%, #07382c 50%, #041d19 100%)',
+      purple: 'linear-gradient(135deg, #91d2a8 0%, #bdedac 100%)', // (legacy name) → cyan
+      gold: 'linear-gradient(135deg, #bdedac 0%, #65b594 100%)',
+      mana: 'linear-gradient(135deg, #bdedac 0%, #65b594 100%)',
+      shadow: 'linear-gradient(180deg, rgba(145, 210, 168, 0.3) 0%, rgba(4, 45, 33, 0.8) 100%)',
     }
   },
   
@@ -55,7 +55,7 @@ export const soloLevelingTheme = {
   typography: {
     fontFamily: {
       primary: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-      heading: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      heading: "'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       mono: "'JetBrains Mono', 'Fira Code', monospace",
     },
     fontSize: {
@@ -104,13 +104,13 @@ export const soloLevelingTheme = {
   
   // Shadows
   shadows: {
-    sm: '0 1px 2px 0 rgba(56, 189, 248, 0.05)',
-    md: '0 4px 6px -1px rgba(56, 189, 248, 0.1), 0 2px 4px -1px rgba(56, 189, 248, 0.06)',
-    lg: '0 10px 15px -3px rgba(56, 189, 248, 0.1), 0 4px 6px -2px rgba(56, 189, 248, 0.05)',
-    xl: '0 20px 25px -5px rgba(56, 189, 248, 0.1), 0 10px 10px -5px rgba(56, 189, 248, 0.04)',
-    glow: '0 0 20px rgba(56, 189, 248, 0.35), 0 0 40px rgba(56, 189, 248, 0.2)',
-    purple: '0 0 30px rgba(56, 189, 248, 0.4)',
-    gold: '0 0 30px rgba(56, 189, 248, 0.4)',
+    sm: '0 1px 2px 0 rgba(145, 210, 168, 0.05)',
+    md: '0 4px 6px -1px rgba(145, 210, 168, 0.1), 0 2px 4px -1px rgba(145, 210, 168, 0.06)',
+    lg: '0 10px 15px -3px rgba(145, 210, 168, 0.1), 0 4px 6px -2px rgba(145, 210, 168, 0.05)',
+    xl: '0 20px 25px -5px rgba(145, 210, 168, 0.1), 0 10px 10px -5px rgba(145, 210, 168, 0.04)',
+    glow: '0 0 20px rgba(145, 210, 168, 0.35), 0 0 40px rgba(145, 210, 168, 0.2)',
+    purple: '0 0 30px rgba(145, 210, 168, 0.4)',
+    gold: '0 0 30px rgba(145, 210, 168, 0.4)',
   },
   
   // Animations
@@ -123,8 +123,8 @@ export const soloLevelingTheme = {
     keyframes: {
       glow: `
         @keyframes glow {
-          0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
-          50% { box-shadow: 0 0 30px rgba(56, 189, 248, 0.6), 0 0 40px rgba(125, 211, 252, 0.3); }
+          0%, 100% { box-shadow: 0 0 20px rgba(145, 210, 168, 0.3); }
+          50% { box-shadow: 0 0 30px rgba(145, 210, 168, 0.6), 0 0 40px rgba(189, 237, 172, 0.3); }
         }
       `,
       pulse: `
