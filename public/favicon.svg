@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1A1A2E"/>
-      <stop offset="100%" style="stop-color:#0A0A0F"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FDCB6E"/>
-      <stop offset="100%" style="stop-color:#6C5CE7"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="6" fill="url(#bg)"/>
-  <path d="M10 8h8v2h-4v4h3v2h-3v8h-4V8z" fill="url(#accent)"/>
-  <rect x="8" y="26" width="16" height="1.5" rx="1" fill="#2D3748"/>
-  <rect x="8" y="26" width="11" height="1.5" rx="1" fill="url(#accent)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#041d19" rx="8"/><path fill="#fbfff8" d="M7 32V20H4v-5h3v-2Q7 6 14 6h5v5h-3q-3 0-3 3v1h4v5h-4v12zM32 22h-6c-1-4-5-3-5 1s4 6 5 2h6c-2 10-17 9-17-2s16-12 17-1"/><path fill="#bdedac" d="M32 27h5v5h-5z"/></svg>

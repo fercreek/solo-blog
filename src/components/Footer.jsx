@@ -107,6 +107,7 @@ const Footer = () => {
         <FooterLink to="/about">{t('common.nav.about')}</FooterLink>
         <FooterLink to="/projects">{t('common.nav.projects')}</FooterLink>
         <FooterLink to="/impossible-list">{t('common.nav.impossibleList')}</FooterLink>
+        <FooterLink to="/system">{t('common.nav.system')}</FooterLink>
         <FooterLink to="/now">{t('common.nav.now')}</FooterLink>
         <FooterLink to="/contact">{t('common.nav.contact')}</FooterLink>
       </FooterLinks>

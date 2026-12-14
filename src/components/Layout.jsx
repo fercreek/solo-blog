@@ -1,4 +1,6 @@
 import styled from 'styled-components';
+import { useLocation } from 'react-router-dom';
+import '../styles/profile.css';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import { soloLevelingTheme } from '../styles/soloLevelingTheme';
@@ -20,9 +22,9 @@ const LayoutContainer = styled.div`
     left: 0;
     right: 0;
     bottom: 0;
-    background: radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(116, 185, 255, 0.05) 0%, transparent 50%);
+    background: radial-gradient(circle at 20% 80%, rgba(145, 210, 168, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(145, 210, 168, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(101, 181, 148, 0.05) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
   }
@@ -37,7 +39,7 @@ const Main = styled.main`
   box-sizing: border-box;
   position: relative;
   z-index: 1;
-  background: rgba(26, 26, 46, 0.3);
+  background: rgba(4, 45, 33, 0.3);
   backdrop-filter: blur(10px);
   border-radius: ${soloLevelingTheme.borderRadius.xl};
   border: 1px solid ${soloLevelingTheme.colors.border.primary};
@@ -63,10 +65,12 @@ const Main = styled.main`
 `;
 
 const Layout = ({ children }) => {
+  const { pathname } = useLocation();
+  const Content = pathname === '/' ? 'main' : Main;
   return (
     <LayoutContainer>
       <Navbar />
-      <Main>{children}</Main>
+      <Content>{children}</Content>
       <Footer />
       <Analytics />
     </LayoutContainer>

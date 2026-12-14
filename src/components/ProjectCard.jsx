@@ -4,14 +4,14 @@ import { sys } from '../styles/systemTokens';
 
 // ── Solo Leveling "System" palette ──────────────────────────────
 const SYS = {
-  bg: 'rgba(10, 18, 34, 0.72)',
-  cyan: '#38BDF8',
-  cyanBright: '#7DD3FC',
-  cyanDeep: '#0EA5E9',
-  amber: '#7DD3FC',
+  bg: 'rgba(4, 45, 33, 0.72)',
+  cyan: '#91d2a8',
+  cyanBright: '#bdedac',
+  cyanDeep: '#65b594',
+  amber: '#bdedac',
   shadow: '#6D5DD3',
-  text: '#E8F1FF',
-  muted: '#94A8C4',
+  text: '#fbfff8',
+  muted: '#c0d7ca',
 };
 
 export const getProjectAnimationType = (project) => {
@@ -52,16 +52,16 @@ const Card = styled.article`
   flex-direction: column;
   padding: 2rem 1.9rem 1.8rem;
   background:
-    linear-gradient(135deg, rgba(56, 189, 248, 0.06), transparent 42%),
+    linear-gradient(135deg, rgba(145, 210, 168, 0.06), transparent 42%),
     ${SYS.bg};
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  border: 1px solid rgba(145, 210, 168, 0.32);
   /* System window cut */
   clip-path: polygon(${BEVEL} 0, 100% 0, 100% calc(100% - ${BEVEL}), calc(100% - ${BEVEL}) 100%, 0 100%, 0 ${BEVEL});
   box-shadow:
-    0 0 0 1px rgba(56, 189, 248, 0.05),
+    0 0 0 1px rgba(145, 210, 168, 0.05),
     0 18px 40px rgba(2, 6, 16, 0.55),
-    inset 0 0 22px rgba(56, 189, 248, 0.05);
+    inset 0 0 22px rgba(145, 210, 168, 0.05);
   transition:
     transform ${sys.motion.feedback} ${sys.motion.ease},
     border-color ${sys.motion.feedback} ease;
@@ -114,7 +114,7 @@ const CornerTag = styled.span`
   font-weight: 700;
   letter-spacing: 0.12em;
   color: ${SYS.cyanBright};
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+  text-shadow: 0 0 10px rgba(145, 210, 168, 0.55);
 `;
 
 const HeaderRow = styled.div`
@@ -146,15 +146,15 @@ export const StatusBadge = styled.span`
   ${props => props.$status === 'production' && css`
     color: #03121b;
     background: linear-gradient(135deg, ${SYS.cyan}, ${SYS.cyanDeep});
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 14px rgba(145, 210, 168, 0.45);
     &::before { background: #03121b; box-shadow: 0 0 6px rgba(3, 18, 27, 0.6); }
   `}
 
   ${props => props.$status !== 'production' && css`
     color: ${SYS.amber};
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    &::before { background: ${SYS.amber}; box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); }
+    background: rgba(145, 210, 168, 0.1);
+    border: 1px solid rgba(145, 210, 168, 0.45);
+    &::before { background: ${SYS.amber}; box-shadow: 0 0 8px rgba(145, 210, 168, 0.7); }
   `}
 `;
 
@@ -168,7 +168,7 @@ const Category = styled.span`
 `;
 
 const Title = styled.h3`
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.2;
