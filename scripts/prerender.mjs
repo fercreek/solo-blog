@@ -55,7 +55,7 @@ try {
     preview.kill('SIGTERM');
     process.exit(0);
   }
-  for (const route of ROUTES) {
+  for (const route of ROUTES.slice(1)) {
     const page = await browser.newPage();
     await page.setRequestInterception(true);
     page.on('request', request => request.url().startsWith(`http://127.0.0.1:${PORT}/`) ? request.continue() : request.abort());

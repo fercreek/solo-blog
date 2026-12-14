@@ -10,12 +10,12 @@ export default function HomePage() {
   const txt = (es, en) => language === 'es' ? es : en;
   const blog = 'https://blog.fercontreras.com/' + txt('', 'en/');
   const intro = txt(
-    'Dirijo un equipo de ingeniería en Monterrey. Desarrollo software para empresas y productos para la comunidad de baile. También escribo y bailo salsa y bachata.',
-    'I lead an engineering team in Monterrey. I build software for businesses and products for the dance community. I also write and dance salsa and bachata.'
+    'Dirijo un equipo de ingeniería de software en Monterrey. Desarrollo software para empresas y productos para la comunidad de baile. También escribo y bailo salsa y bachata.',
+    'I lead a software engineering team in Monterrey. I build software for businesses and products for the dance community. I also write and dance salsa and bachata.'
   );
   const areas = [
     ['products', txt('Productos', 'Products'),
-      txt('Plataformas para academias, competencias de danza y Jack & Jill.', 'Platforms for dance studios, dance competitions and Jack & Jill.'),
+      txt('Studio Link gestiona academias de baile. Vayla reúne las calificaciones de los jueces en competencias de danza. Dance Leveling organiza competencias de improvisación Jack & Jill.', 'Studio Link manages dance studios. Vayla collects judges’ scores at dance competitions. Dance Leveling runs Jack & Jill improvisation contests.'),
       [['Studio Link', 'https://studiolink.online/'], ['Vayla', 'https://www.vayla.dance/'], ['Dance Leveling', 'https://danceleveling.com/']]],
     ['projects', t('common.nav.projects'),
       txt('Software hecho para un cliente. En Litebox Parcel trabajé en la arquitectura del sistema de envíos.', 'Software built for a client. I worked on the architecture of the Litebox Parcel shipping system.'),
