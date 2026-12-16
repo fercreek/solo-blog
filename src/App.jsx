@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { lazy } from 'react'
+import { createElement, lazy } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './components/Layout'
 import LazyPageLoader from './components/LazyPageLoader'
@@ -8,29 +8,23 @@ import './App.css'
 
 // Lazy load pages for better performance
 import HomePage from './pages/HomePage'
-const AboutPage = lazy(() => import('./pages/AboutPage'))
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
-const ImpossibleListPage = lazy(() => import('./pages/ImpossibleListPage'))
-const NowPage = lazy(() => import('./pages/NowPage'))
-const ContactPage = lazy(() => import('./pages/ContactPage'))
-const SystemPage = lazy(() => import('./pages/SystemPage'))
+import NotFoundPage from './pages/NotFoundPage'
+import { pageLoaders } from './pages/loaders'
+const lazyPages = Object.fromEntries(Object.entries(pageLoaders).map(([path, load]) => [path, lazy(load)]))
 
-function App({ router = BrowserRouter }) {
+// `pages` overrides lazy pages with already loaded ones (prerender and first paint).
+function App({ router = BrowserRouter, pages, helmetContext }) {
   const Router = router
+  const routes = { '/': HomePage, ...lazyPages, ...pages }
   return (
-    <HelmetProvider>
+    <HelmetProvider context={helmetContext}>
       <LanguageProvider>
         <Router>
         <Layout>
           <LazyPageLoader>
             <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/impossible-list" element={<ImpossibleListPage />} />
-              <Route path="/system" element={<SystemPage />} />
-              <Route path="/now" element={<NowPage />} />
-              <Route path="/contact" element={<ContactPage />} />
+              {Object.entries(routes).map(([path, page]) => <Route key={path} path={path} element={createElement(page)} />)}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </LazyPageLoader>
         </Layout>
