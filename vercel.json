@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "headers": [
     { "source": "/", "headers": [
       { "key": "Link", "value": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"" }
@@ -10,7 +11,6 @@
     { "source": "/system", "destination": "/system/index.html" },
     { "source": "/now", "destination": "/now/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/impossible-list", "destination": "/impossible-list/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/impossible-list", "destination": "/impossible-list/index.html" }
   ]
 }
