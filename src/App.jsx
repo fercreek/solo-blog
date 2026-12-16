@@ -8,6 +8,7 @@ import './App.css'
 
 // Lazy load pages for better performance
 import HomePage from './pages/HomePage'
+import NotFoundPage from './pages/NotFoundPage'
 import { pageLoaders } from './pages/loaders'
 const lazyPages = Object.fromEntries(Object.entries(pageLoaders).map(([path, load]) => [path, lazy(load)]))
 
@@ -23,6 +24,7 @@ function App({ router = BrowserRouter, pages, helmetContext }) {
           <LazyPageLoader>
             <Routes>
               {Object.entries(routes).map(([path, page]) => <Route key={path} path={path} element={createElement(page)} />)}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </LazyPageLoader>
         </Layout>
