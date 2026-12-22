@@ -141,7 +141,7 @@ export const translations = {
     },
     projects: {
       title: 'Projects',
-      description: 'Systems and automation I\'ve delivered for businesses: enrollment, revenue visibility, and infrastructure that scales. Each project turns operational friction into measurable outcomes.',
+      description: 'I build software for dance studios, competitions and logistics. Here is my role in each project and the people I worked with.',
       mainProjects: 'Main Projects',
       danceLeveling: 'Live scoring and results for Jack & Jill dance competitions.',
       liteTrack: 'GPS fleet tracking for vehicle locations, routes and geofences.',
@@ -422,7 +422,7 @@ export const translations = {
     },
     projects: {
       title: 'Proyectos',
-      description: 'Sistemas y automatización que he entregado para negocios: inscripciones, visibilidad de ingresos e infraestructura que escala. Cada proyecto convierte fricción operativa en resultados medibles.',
+      description: 'Desarrollo software para academias, competencias y logística. Aquí cuento qué hice en cada proyecto y con quién trabajé.',
       mainProjects: 'Proyectos Principales',
       danceLeveling: 'Calificaciones y resultados en vivo para competencias de baile Jack & Jill.',
       liteTrack: 'Rastreo GPS de flotillas para consultar ubicaciones, recorridos y geocercas.',

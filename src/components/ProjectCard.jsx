@@ -105,18 +105,6 @@ const Card = styled.article`
   }
 `;
 
-const CornerTag = styled.span`
-  position: absolute;
-  top: 0.85rem;
-  right: 1.1rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: ${SYS.cyanBright};
-  text-shadow: 0 0 10px rgba(145, 210, 168, 0.55);
-`;
-
 const HeaderRow = styled.div`
   display: flex;
   align-items: center;
@@ -231,11 +219,8 @@ const ProjectCard = ({
   buttonText = 'View Project',
   statusLabel
 }) => {
-  const level = getProjectLevel({ title, date, status });
-
   return (
     <Card id={id}>
-      <CornerTag>LV.{level}</CornerTag>
       <HeaderRow>
         <StatusBadge $status={status}>
           {statusLabel || (status === 'production' ? 'In Production' : 'MVP')}
