@@ -1,7 +1,8 @@
 @import './profileTokens.css';
 
-@font-face {font-family:Archivo;src:url(/fonts/archivo.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face {font-family:Instrument;src:url(/fonts/instrument-italic.ttf);font-weight:400;font-style:italic;font-display:swap}
+@font-face {font-family:Archivo;src:url(/fonts/archivo-normal.woff) format("woff"), url(/fonts/archivo.ttf);font-weight:100 900;font-stretch:100%;font-display:swap}
+@font-face {font-family:Archivo;src:url(/fonts/archivo-signature.woff) format("woff"), url(/fonts/archivo.ttf);font-weight:900;font-stretch:75%;font-display:swap}
+@font-face {font-family:Instrument;src:url(/fonts/instrument-italic.woff) format("woff"), url(/fonts/instrument-italic.ttf);font-weight:400;font-style:italic;font-display:swap}
 @font-face {font-family:Inter;src:url(/fonts/inter-latin-400-normal.woff2);font-weight:400;font-display:swap}
 @font-face {font-family:Inter;src:url(/fonts/inter-latin-500-normal.woff2);font-weight:500;font-display:swap}
 @font-face {font-family:Inter;src:url(/fonts/inter-latin-700-normal.woff2);font-weight:700;font-display:swap}

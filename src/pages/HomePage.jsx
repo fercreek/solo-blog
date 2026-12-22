@@ -27,6 +27,23 @@ export default function HomePage() {
       txt('En Agencia Cero trabajamos el contenido de redes y la atención por WhatsApp.', 'At Agencia Cero we work on social media content and WhatsApp customer service.'),
       [['Agencia Cero', 'https://www.agenciacero.com.mx/']]]
   ];
+  const guide = [
+    {
+      id: 'products',
+      question: txt('¿Qué herramienta necesito para mi evento?', 'Which tool fits my event?'),
+      answer: txt('Para evaluar coreografías con tu reglamento uso Vayla. Para una competencia de improvisación en formato Jack & Jill uso Dance Leveling.', 'I use Vayla to score choreographies under your rules and Dance Leveling for improvised Jack & Jill competitions.'),
+      link: ['#products', txt('Ver productos', 'Explore products')]
+    },
+    {
+      id: 'blog',
+      question: txt('¿Dónde puedo ver cómo trabajas?', 'Where can I see how you work?'),
+      answer: txt('En mi trayectoria reúno los proyectos. En el blog cuento cómo pasé de programar en Python a crear software para academias y competencias.', 'My portfolio covers the projects. On the blog I explain how I went from writing Python to building software for studios and competitions.'),
+      link: [blog + 'posts/del-primer-commit-al-dia-de-competencia/', txt('Leer la historia', 'Read the story')]
+    }
+  ];
+  const questions = guide.map(({ question, answer }) => ({
+    '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer }
+  }));
   return <div className="profile-home">
     <PageHead title={txt('Ingeniería y productos', 'Engineering and products')} description={intro} />
     <section className="stage home">
@@ -64,6 +81,13 @@ export default function HomePage() {
           </article>
         )}
       </div>
+    </section>
+    <section className="profile-wrap reader-guide" aria-label={txt('Preguntas','Questions')}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions})}} />
+      {guide.map(({ id, question, answer, link: [href, label] }) => <details key={id}>
+        <summary>{question}</summary><p>{answer}</p>
+        <a href={href}>{label} ↗</a>
+      </details>)}
     </section>
     <aside className="profile-wrap profile-system">
       <p className="kicker">{t('home.system.label')}</p>

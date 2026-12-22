@@ -23,6 +23,19 @@ const ProjectPageContainer = styled(PageContainer)`
   animation: none;
 `;
 
+const Intro = styled(PageHeader)`
+  && { background: none; box-shadow: none; border: none; margin: 0; padding: 1.5rem .5rem; }
+  &&::before { display: none; }
+`;
+
+const ProjectLinks = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.4rem;
+  a { color: var(--flash); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+`;
+
 const ProjectPageTitle = styled(PageTitle)`
   animation: none;
   background: none;
@@ -138,41 +151,41 @@ const ProjectsPage = () => {
     {
       id: 'studio-link',
       title: 'Studio Link',
-      excerpt: t('home.featured.studioLink.excerpt'),
+      excerpt: language === 'es' ? 'Diseñé los flujos de inscripción, cobro y asistencia para que una academia pueda seguir el recorrido de cada alumno.' : 'I designed enrollment, billing and attendance workflows so studios can follow each student’s progress.',
       date: '2023',
       url: 'https://studiolink.online/',
       status: 'production',
-      category: t('common.status.project'),
+      category: language === 'es' ? 'Producto' : 'Product',
       gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(116, 185, 255, 0.2))'
     },
     {
       id: 'contreras-code',
       title: 'Contreras Code',
-      excerpt: t('home.recent.contrerasCode.excerpt'),
+      excerpt: language === 'es' ? 'En Contreras Code desarrollamos software a la medida y acompañamos al equipo que lo usa en su operación diaria.' : 'At Contreras Code we build custom software and support the teams that use it every day.',
       date: '2025',
       url: 'https://www.contrerascode.com/',
       status: 'production',
-      category: t('common.status.project'),
+      category: language === 'es' ? 'Servicios' : 'Services',
       gradient: 'linear-gradient(135deg, rgba(31, 75, 255, 0.3), rgba(56, 189, 248, 0.2))'
     },
     {
       id: 'vayla-dance',
       title: 'Vayla Dance',
-      excerpt: t('home.featured.vaylaDance.excerpt'),
+      excerpt: language === 'es' ? 'Construí un sistema de jueceo de coreografías que aplica el reglamento de cada competencia y calcula el podio por categoría.' : 'I built a choreography scoring system that applies each competition’s rules and calculates results by category.',
       date: '2022',
       url: 'https://www.vayla.dance/',
       status: 'production',
-      category: t('common.status.project'),
+      category: language === 'es' ? 'Producto' : 'Product',
       gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
     },
     {
       id: 'dance-leveling',
       title: 'Dance Leveling',
-      excerpt: t('projects.danceLeveling'),
+      excerpt: language === 'es' ? 'Desarrollé el flujo de rondas, evaluación y resultados en vivo para competencias de improvisación Jack & Jill.' : 'I built the rounds, scoring and live results workflow for Jack & Jill improvisation competitions.',
       date: '2026',
       url: 'https://www.contrerascode.com/casos/dance-leveling',
       status: 'production',
-      category: t('common.status.project')
+      category: language === 'es' ? 'Producto' : 'Product'
     },
     {
       id: 'cargo-control',
@@ -187,19 +200,19 @@ const ProjectsPage = () => {
     {
       id: 'lite-track',
       title: 'Lite Track',
-      excerpt: t('projects.liteTrack'),
+      excerpt: language === 'es' ? 'Diseñé un receptor GPS en Go para GT06 y VL103. El plan de migración incluyó pruebas de respaldo y restauración.' : 'I designed a GPS receiver in Go for GT06 and VL103. The migration plan included backup and restore tests.',
       date: '2026',
       status: 'development',
-      category: t('common.status.project')
+      category: language === 'es' ? 'Alianza' : 'Partnership'
     },
     {
       id: 'litebox-parcel',
       title: 'Litebox Parcel',
-      excerpt: t('home.recent.liteboxParcel.excerpt'),
+      excerpt: language === 'es' ? 'Trabajé en la arquitectura de un sistema que conecta la recepción de paquetes en Estados Unidos con el seguimiento de la entrega en México.' : 'I worked on a system that connects package intake in the US with delivery tracking in Mexico.',
       date: '2025',
       url: 'https://www.liteboxparcel.com/',
       status: 'production',
-      category: t('common.status.project'),
+      category: language === 'es' ? 'Alianza' : 'Partnership',
       gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
     },
     {
@@ -242,7 +255,7 @@ const ProjectsPage = () => {
       category: t('common.status.project'),
       gradient: 'linear-gradient(135deg, rgba(116, 185, 255, 0.3), rgba(56, 189, 248, 0.2))'
     }
-  ], [t]);
+  ], [t, language]);
 
   const hackathonProjects = useMemo(() => {
     const projectsData = getProjectsData(language);
@@ -305,12 +318,16 @@ const ProjectsPage = () => {
   return (
     <ProjectPageContainer>
       <PageHead title={t('projects.title')} description={t('projects.description')} />
-      <PageHeader>
+      <Intro>
         <ProjectPageTitle>{t('projects.title')}</ProjectPageTitle>
         <PageDescription>
           {t('projects.description')}
         </PageDescription>
-      </PageHeader>
+        <ProjectLinks aria-label={language === 'es' ? 'Trayectoria' : 'Experience'}>
+          <a href={'https://www.contrerascode.com/' + (language === 'es' ? 'trayectoria' : 'en/track-record')}>{language === 'es' ? 'Ver casos de ingeniería' : 'Explore engineering work'} ↗</a>
+          <a href={'https://blog.fercontreras.com/' + (language === 'es' ? '' : 'en/') + 'posts/del-primer-commit-al-dia-de-competencia/'}>{language === 'es' ? 'Cómo empecé a construirlos' : 'How I started building them'} ↗</a>
+        </ProjectLinks>
+      </Intro>
       
       <ContentWrapper>
         <StaticSectionTitle>{t('projects.mainProjects') || 'Main Projects'}</StaticSectionTitle>
@@ -326,7 +343,7 @@ const ProjectsPage = () => {
               status={project.status}
               category={project.category}
               buttonText={t('common.buttons.viewProject')}
-              statusLabel={t(`common.status.${project.status === 'production' ? 'inProduction' : project.status}`)}
+              statusLabel={project.id === 'lite-track' ? (language === 'es' ? 'Flotillas' : 'Fleets') : t(`common.status.${project.status === 'production' ? 'inProduction' : project.status}`)}
             />
           ))}
         </RecentProjectsGrid>
