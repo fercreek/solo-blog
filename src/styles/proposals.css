@@ -20,6 +20,7 @@
 [data-layout=b] .pg .pg-row {display:flex;flex-direction:column;align-items:start;gap:14px;min-height:clamp(240px,25vw,470px);padding:var(--cell);border:0;background:var(--stage)}
 [data-layout=b] .pg .pg-row:nth-child(4n+2),[data-layout=b] .pg .pg-row:nth-child(4n+3) {background:var(--print)}
 [data-layout=b] .pg .pg-row h3,[data-layout=b] .pg .pg-row:not(:has(p)) h3 {margin-top:auto;font-size:clamp(1.375rem,2vw,3rem)}
+[data-layout=b] .pg .pg-row.is-text:not(:has(p)) h3 {font-size:clamp(1.25rem,2.05vw,2.75rem)}
 [data-layout=b] .pg-row .pg-meta {text-align:left;justify-self:start}
 [data-layout=b] .pg-row::after {background:var(--flash)}
 [data-layout=b] :is(a,button).pg-row:is(:hover,:focus-visible) {--c-muted:var(--print);--accent:var(--forest);color:var(--stage)}
