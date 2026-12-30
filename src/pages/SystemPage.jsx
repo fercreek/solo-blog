@@ -30,7 +30,7 @@ const SectionLabel = styled.h2`
 
 const LayerGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 1.25rem;
 `;
 
@@ -67,14 +67,6 @@ const LayerText = styled.p`
   line-height: 1.6;
   color: ${sys.color.text};
   margin: 0 0 0.75rem;
-`;
-
-const LayerStat = styled.p`
-  font-family: ${sys.font.mono};
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: ${sys.color.muted};
-  margin: 0;
 `;
 
 const LoopSteps = styled.ol`
@@ -147,8 +139,8 @@ const PlainItem = styled.li`
 const PRODUCTS = [
   { id: 'studioLink', name: 'Studio Link', href: 'https://studiolink.online/' },
   { id: 'vayla', name: 'Vayla', href: 'https://www.vayla.dance/' },
+  { id: 'danceLeveling', name: 'Dance Leveling', href: 'https://danceleveling.com/' },
   { id: 'litebox', name: 'Litebox Parcel', href: 'https://www.liteboxparcel.com/' },
-  { id: 'cargoControl', name: 'Cargo Control' },
 ];
 
 const SystemPage = () => {
@@ -162,29 +154,10 @@ const SystemPage = () => {
   };
 
   const layers = [
-    {
-      id: 'agents',
-      number: snap.agents,
-      stat: t('system.layers.agents.stat', {
-        launches: snap.launches30d,
-        own: snap.ownLaunches30d,
-      }),
-    },
+    { id: 'agents', number: snap.agents },
     { id: 'skills', number: snap.skills },
-    {
-      id: 'guardrails',
-      number: snap.hooks,
-      stat: t('system.layers.guardrails.stat', {
-        blocked: snap.blocked30d,
-        attempts: snap.attempts30d,
-      }),
-    },
-    { id: 'board', number: snap.boardChecks },
-    {
-      id: 'memory',
-      number: snap.lessons,
-      stat: t('system.layers.memory.stat', { repos: snap.lessonRepos }),
-    },
+    { id: 'guardrails', number: snap.guardrails },
+    { id: 'memory', number: snap.lessons },
   ];
 
   const loop = ['mistake', 'lesson', 'skill', 'agent'];
@@ -209,11 +182,10 @@ const SystemPage = () => {
             <SystemPanel key={layer.id} $compact {...reveal}>
               <LayerName>{t(`system.layers.${layer.id}.name`)}</LayerName>
               <LayerNumber>
-                {layer.number}
+                {layer.number.toLocaleString('en-US')}
                 <LayerUnit>{t(`system.layers.${layer.id}.unit`)}</LayerUnit>
               </LayerNumber>
               <LayerText>{t(`system.layers.${layer.id}.text`)}</LayerText>
-              {layer.stat && <LayerStat>{layer.stat}</LayerStat>}
             </SystemPanel>
           ))}
         </LayerGrid>
@@ -237,11 +209,7 @@ const SystemPage = () => {
           <PlainList>
             {PRODUCTS.map((product) => (
               <PlainItem key={product.id}>
-                {product.href ? (
-                  <a href={product.href} target="_blank" rel="noopener noreferrer">{product.name}</a>
-                ) : (
-                  <strong>{product.name}</strong>
-                )}
+                <a href={product.href} target="_blank" rel="noopener noreferrer">{product.name}</a>
                 {' · '}
                 {t(`system.runs.${product.id}`)}
               </PlainItem>

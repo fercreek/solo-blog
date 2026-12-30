@@ -188,16 +188,6 @@ const ProjectsPage = () => {
       category: language === 'es' ? 'Producto' : 'Product'
     },
     {
-      id: 'cargo-control',
-      title: 'Cargo Control',
-      excerpt: t('home.recent.cargoControl.excerpt'),
-      date: '2026',
-      url: '',
-      status: 'production',
-      category: t('common.status.project'),
-      gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
-    },
-    {
       id: 'lite-track',
       title: 'Lite Track',
       excerpt: language === 'es' ? 'Diseñé un receptor GPS en Go para GT06 y VL103. El plan de migración incluyó pruebas de respaldo y restauración.' : 'I designed a GPS receiver in Go for GT06 and VL103. The migration plan included backup and restore tests.',
@@ -224,26 +214,6 @@ const ProjectsPage = () => {
       status: 'production',
       category: t('common.status.project'),
       gradient: 'linear-gradient(135deg, rgba(100, 116, 139, 0.3), rgba(71, 85, 105, 0.2))'
-    },
-    {
-      id: 'encontreras',
-      title: 'Encontreras',
-      excerpt: t('home.recent.encontreras.excerpt'),
-      date: '2025',
-      url: 'https://github.com/fercreek/encontreras',
-      status: 'production',
-      category: t('common.status.project'),
-      gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
-    },
-    {
-      id: 'progreso',
-      title: 'Progreso Personal Finance',
-      excerpt: t('home.recent.progreso.excerpt'),
-      date: '2025',
-      url: 'https://v0-progreso-personal-finance-ui.vercel.app/',
-      status: 'mvp',
-      category: t('common.status.project'),
-      gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(116, 185, 255, 0.2))'
     },
     {
       id: 'sin-bronca',

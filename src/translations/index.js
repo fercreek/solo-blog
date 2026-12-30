@@ -77,20 +77,11 @@ export const translations = {
         liteboxParcel: {
           excerpt: 'Autonomous logistics 0-to-1. Full operability and profitability in 30 days. Proof that agentic speed is the new standard.'
         },
-        progreso: {
-          excerpt: 'Take control of your personal finances. Progreso helps you see where your money goes, create budgets, and better understand your financial situation. Designed to be simple and intuitive.'
-        },
         sinBronca: {
           excerpt: 'Simple solutions for everyday problems. Sin Bronca offers practical tools with a clean, easy-to-use interface. Designed for those who seek efficiency without complications.'
         },
         chronoDev: {
           excerpt: 'Estimate your development hours from GitHub commits. No signup, 100% free. Metrics per repo, weekly charts, CSV export, and AI insights with Gemini.'
-        },
-        encontreras: {
-          excerpt: 'Agentic open-source pipeline. Stop buying cold databases: it extracts from Maps, analyzes web presence, scores prospects, and writes AI icebreakers — all from your own machine.'
-        },
-        cargoControl: {
-          excerpt: 'Logistics control for a real cross-border operation (McAllen→Monterrey). Telegram bot + OCR scanning + QR labels + financial reconciliation. Live with a paying client.'
         },
         contrerasCode: {
           excerpt: 'My digitalization & automation studio. AI WhatsApp agents and custom systems that turn manual operations into measurable outcomes for non-technical businesses.'
@@ -117,7 +108,6 @@ export const translations = {
         subtitle: 'Not side projects — products with paying clients.',
         studioLink: { name: 'Studio Link', detail: 'SaaS for academies — billing, attendance & WhatsApp comms. Live with real clients.' },
         vayla: { name: 'Vayla', detail: 'Real-time judge scoring for live competitions. Used at StarCup, Impulso & Summer Cup — dance and gymnastics.' },
-        cargoControl: { name: 'Cargo Control', detail: 'Cross-border logistics control system — Telegram bot, OCR scanning, QR labels & reconciliation. Live with a paying client.' },
         litebox: { name: 'Litebox Parcel', detail: 'Parcel platform for cross-border shipping — quoting, onboarding & payments. Live at liteboxparcel.com.' }
       },
       hobbies: {
@@ -209,10 +199,10 @@ export const translations = {
     system: {
       title: 'The System',
       description: 'The product I work on most is the one that builds the others: a team of AI agents that I direct, measure and correct every day.',
-      descriptionSeo: 'How one operator runs four products in production with a team of AI agents: specialists, skills, guardrails, a board and a written memory.',
+      descriptionSeo: 'How one operator runs four products in production with a team of AI agents: specialists, skills, guardrails and a written memory.',
       snapshot: 'Snapshot · {date}',
       sections: {
-        layers: 'Five layers',
+        layers: 'Four layers',
         loop: 'How it improves',
         runs: 'What it runs',
         openSource: 'Open source'
@@ -221,8 +211,7 @@ export const translations = {
         agents: {
           name: 'Agents',
           unit: 'specialists',
-          text: 'An analyst, a risk reviewer, an infra monitor and one orchestrator per product. Each has a written role and a list of things it must never do.',
-          stat: '{launches} agent launches in the last 30 days, {own} of them to these specialists and the rest to general-purpose agents.'
+          text: 'An analyst, a risk reviewer, an infra monitor and one orchestrator per product. Each has a written role and a list of things it must never do.'
         },
         skills: {
           name: 'Skills',
@@ -232,19 +221,12 @@ export const translations = {
         guardrails: {
           name: 'Guardrails',
           unit: 'hooks',
-          text: 'Small programs that stop a risky action before it runs, instead of trusting the agent to remember a rule.',
-          stat: '{blocked} of {attempts} launch attempts were stopped in the last 30 days.'
-        },
-        board: {
-          name: 'Board',
-          unit: 'automated checks',
-          text: 'A local dashboard where every session reports what it did, and where I answer pending decisions with clicks.'
+          text: 'Small programs that stop a risky action before it runs, instead of trusting the agent to remember a rule.'
         },
         memory: {
           name: 'Memory',
           unit: 'lessons',
-          text: 'Every mistake becomes a written lesson: what looked true, what was true, and how to check it in ten seconds.',
-          stat: 'Collected across {repos} repos.'
+          text: 'Every mistake becomes a written lesson: what looked true, what was true, and how to check it in ten seconds.'
         }
       },
       loop: {
@@ -257,8 +239,8 @@ export const translations = {
       runs: {
         studioLink: 'SaaS for dance and sports academies: billing, attendance, WhatsApp communication.',
         vayla: 'Real-time judge scoring for live competitions, dance and gymnastics.',
-        litebox: 'Cross-border parcel platform: quoting, onboarding, payments.',
-        cargoControl: 'Logistics control for a McAllen to Monterrey operation.'
+        danceLeveling: 'Live judging for Jack & Jill dance competitions.',
+        litebox: 'Cross-border parcel platform: quoting, onboarding, payments.'
       },
       openSource: {
         focusAdhd: 'ADHD-friendly responses for Claude Code. Length scales with your decisions, not the agent\'s effort.',
@@ -358,20 +340,11 @@ export const translations = {
         liteboxParcel: {
           excerpt: 'Logística Autónoma 0-a-1. Operatividad total y rentabilidad en 30 días. La prueba de que la velocidad agéntica es el nuevo estándar.'
         },
-        progreso: {
-          excerpt: 'Toma control de tus finanzas personales. Progreso te ayuda a ver dónde gastas tu dinero, crear presupuestos y entender mejor tu situación financiera. Diseñado para ser simple e intuitivo.'
-        },
         sinBronca: {
           excerpt: 'Soluciones simples para problemas cotidianos. Sin Bronca ofrece herramientas prácticas con una interfaz limpia y fácil de usar. Pensado para quienes buscan eficiencia sin complicaciones.'
         },
         chronoDev: {
           excerpt: 'Estima horas de desarrollo a partir de commits de GitHub. Sin registro, 100% gratis. Métricas por repo, gráficas semanales, export CSV e insights con IA (Gemini).'
-        },
-        encontreras: {
-          excerpt: 'Pipeline agéntico open-source. Deja de comprar bases frías: extrae de Maps, analiza presencia web, califica prospectos y redacta rompehielos con IA — todo desde tu propia máquina.'
-        },
-        cargoControl: {
-          excerpt: 'Control logístico para una operación transfronteriza real (McAllen→Monterrey). Bot de Telegram + escaneo OCR + etiquetas QR + conciliación financiera. En producción con cliente de pago.'
         },
         contrerasCode: {
           excerpt: 'Mi estudio de digitalización y automatización. Agentes de WhatsApp con IA y sistemas a la medida que convierten operaciones manuales en resultados medibles para negocios no técnicos.'
@@ -398,7 +371,6 @@ export const translations = {
         subtitle: 'No son side projects — productos con clientes de pago.',
         studioLink: { name: 'Studio Link', detail: 'SaaS para academias — cobros, asistencia y comunicación por WhatsApp. En producción con clientes reales.' },
         vayla: { name: 'Vayla', detail: 'Calificación de jueces en tiempo real para competencias en vivo. Usado en StarCup, Impulso y Summer Cup — baile y gimnasia.' },
-        cargoControl: { name: 'Cargo Control', detail: 'Sistema de control logístico transfronterizo — bot de Telegram, escaneo OCR, etiquetas QR y conciliación. En producción con cliente de pago.' },
         litebox: { name: 'Litebox Parcel', detail: 'Plataforma de paquetería transfronteriza — cotización, onboarding y pagos. En vivo en liteboxparcel.com.' }
       },
       hobbies: {
@@ -490,10 +462,10 @@ export const translations = {
     system: {
       title: 'El Sistema',
       description: 'El producto en el que más trabajo es el que construye a los demás: un equipo de agentes de IA que dirijo, mido y corrijo todos los días.',
-      descriptionSeo: 'Cómo un solo operador corre cuatro productos en producción con un equipo de agentes de IA: especialistas, skills, candados, un tablero y una memoria escrita.',
+      descriptionSeo: 'Cómo un solo operador corre cuatro productos en producción con un equipo de agentes de IA: especialistas, skills, candados y una memoria escrita.',
       snapshot: 'Foto del {date}',
       sections: {
-        layers: 'Cinco capas',
+        layers: 'Cuatro capas',
         loop: 'Cómo mejora',
         runs: 'Qué corre',
         openSource: 'Código abierto'
@@ -502,8 +474,7 @@ export const translations = {
         agents: {
           name: 'Agentes',
           unit: 'especialistas',
-          text: 'Un analista, un revisor de riesgos, un monitor de infraestructura y un orquestador por producto. Cada uno tiene su rol escrito y la lista de lo que nunca debe hacer.',
-          stat: '{launches} lanzamientos de agentes en los últimos 30 días, {own} a estos especialistas y el resto a agentes de uso general.'
+          text: 'Un analista, un revisor de riesgos, un monitor de infraestructura y un orquestador por producto. Cada uno tiene su rol escrito y la lista de lo que nunca debe hacer.'
         },
         skills: {
           name: 'Skills',
@@ -513,19 +484,12 @@ export const translations = {
         guardrails: {
           name: 'Candados',
           unit: 'hooks',
-          text: 'Programas chicos que frenan una acción riesgosa antes de que corra, en vez de confiar en que el agente recuerde una regla.',
-          stat: '{blocked} de {attempts} intentos de lanzamiento se frenaron en los últimos 30 días.'
-        },
-        board: {
-          name: 'Tablero',
-          unit: 'revisiones automáticas',
-          text: 'Un tablero local donde cada sesión reporta lo que hizo, y donde contesto con clics las decisiones pendientes.'
+          text: 'Programas chicos que frenan una acción riesgosa antes de que corra, en vez de confiar en que el agente recuerde una regla.'
         },
         memory: {
           name: 'Memoria',
           unit: 'lecciones',
-          text: 'Cada error se vuelve una lección escrita: qué parecía cierto, qué era cierto y cómo comprobarlo en diez segundos.',
-          stat: 'Reunidas en {repos} repos.'
+          text: 'Cada error se vuelve una lección escrita: qué parecía cierto, qué era cierto y cómo comprobarlo en diez segundos.'
         }
       },
       loop: {
@@ -538,8 +502,8 @@ export const translations = {
       runs: {
         studioLink: 'SaaS para academias de baile y deporte: cobros, asistencia, comunicación por WhatsApp.',
         vayla: 'Calificación de jueces en tiempo real para competencias en vivo, de baile y gimnasia.',
-        litebox: 'Plataforma de paquetería transfronteriza: cotización, alta y pagos.',
-        cargoControl: 'Control de logística para una operación de McAllen a Monterrey.'
+        danceLeveling: 'Jueceo en vivo para competencias de baile Jack & Jill.',
+        litebox: 'Plataforma de paquetería transfronteriza: cotización, alta y pagos.'
       },
       openSource: {
         focusAdhd: 'Respuestas amigables con el TDAH para Claude Code. La extensión depende de lo que tienes que decidir, no del esfuerzo del agente.',

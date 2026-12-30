@@ -187,9 +187,6 @@ src/
 
 ### MVP Projects
 
-- **Progreso Personal Finance**: [v0-progreso-personal-finance-ui.vercel.app](https://v0-progreso-personal-finance-ui.vercel.app/)  
-  Personal finance management tool with payment plans, progress visualization, and savings goals.
-
 - **Sin Bronca**: [sin-bronca.vercel.app](https://sin-bronca.vercel.app/)  
   Simple utility for splitting restaurant bills fairly between friends, eliminating disputes and manual calculations.
 

@@ -68,7 +68,7 @@ reinventa estilos.
 | 1 | **Projects** | ✅ hecho | ProjectCard + hackathon cards = SystemPanel. LV badges, mono, cian. |
 | 2 | **About** | ✅ v2 | Bio + hobbies + Systems-in-Production = SystemPanel. Accordion dance/exhibitions migrado a System (bevel, mono triggers, cyan stats). |
 | 3 | **Contact** | ✅ | CTA System + cards de canal migradas (cian, bevel, mono labels, glow hover). |
-| 4 | **Home** | ✅ | Hero = System window (kicker mono, name cian, rail). Copy reframed a PRESENTACIÓN (no venta / no job-seeking). CTAs → /projects + /about. Featured = 3 productos (Studio Link, Vayla, Cargo·Litebox) en PostCard System. |
+| 4 | **Home** | ✅ | Hero = System window (kicker mono, name cian, rail). Copy reframed a PRESENTACIÓN (no venta / no job-seeking). CTAs → /projects + /about. Featured = 3 productos (Studio Link, Vayla, Litebox) en PostCard System. |
 | 5 | **Now** | ✅ | Activity cards + focus = SystemPanel, SystemBadge (DEV/ACTIVE/TRADING/DANCE), mono meta, location badge mono cian. |
 | 6 | **Impossible List** | ✅ | Stats = mini System windows, items con accent stripe + SystemBadge (done cyan / in-progress shadow), search/filtros System. |
 

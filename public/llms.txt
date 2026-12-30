@@ -1,7 +1,7 @@
 # Fernando Contreras
 
-> Fernando Contreras dirige un equipo de ingeniería de software en Monterrey, Nuevo León, México. Desarrolla software para empresas y productos para la comunidad de baile.
-> Fernando Contreras leads a software engineering team in Monterrey, Mexico. He builds software for businesses and the dance community.
+> Fernando Contreras es Agentic AI Architect en Monterrey, Nuevo León, México. Construye productos con agentes de IA y los opera en producción, para academias, competencias de baile y logística.
+> Fernando Contreras is an Agentic AI Architect in Monterrey, Mexico. He builds AI-native products and runs them in production, for dance studios, competitions and logistics.
 
 ## Productos para baile
 - [Studio Link](https://studiolink.online/): gestión de academias de baile.

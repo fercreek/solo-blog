@@ -1,19 +1,14 @@
 // Dated snapshot of the agent system. The numbers are measured on the local
 // machine (the repos behind them are private) and committed by hand, so the
 // page always shows the date and the home teaser hides them once they go stale.
+// Same day and same numbers as the GitHub profile (github.com/fercreek). guardrails: hook programs that run before a tool.
 export const systemSnapshot = {
-  takenOn: '2026-10-08',
+  takenOn: '2026-12-30',
   staleAfterDays: 30,
-  agents: 16,
-  launches30d: 734,
-  ownLaunches30d: 168,
-  skills: 102,
-  hooks: 26,
-  blocked30d: 74,
-  attempts30d: 812,
-  boardChecks: 21,
-  lessons: 380,
-  lessonRepos: 9,
+  agents: 47,
+  skills: 182,
+  guardrails: 34,
+  lessons: 1148,
 };
 
 export const isSnapshotStale = (now = new Date()) => {

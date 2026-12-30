@@ -10,8 +10,8 @@ export default function HomePage() {
   const txt = (es, en) => language === 'es' ? es : en;
   const blog = 'https://blog.fercontreras.com/' + txt('', 'en/');
   const intro = txt(
-    'Dirijo un equipo de ingeniería de software en Monterrey. Desarrollo software para empresas y productos para la comunidad de baile. También escribo y bailo salsa y bachata.',
-    'I lead a software engineering team in Monterrey. I build software for businesses and products for the dance community. I also write and dance salsa and bachata.'
+    'Agentic AI Architect en Monterrey. Construyo productos con agentes de IA y los opero en producción, para academias, competencias de baile y logística. También escribo y bailo salsa y bachata.',
+    'Agentic AI Architect in Monterrey. I build AI-native products and run them in production, for dance studios, competitions and logistics. I also write and dance salsa and bachata.'
   );
   const areas = [
     ['products', txt('Productos', 'Products'),
@@ -45,7 +45,7 @@ export default function HomePage() {
     '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer }
   }));
   return <div className="profile-home">
-    <PageHead title={txt('Ingeniería y productos', 'Engineering and products')} description={intro} />
+    <PageHead title="Agentic AI Architect" description={intro} />
     <section className="stage home">
       <Monterrey />
       <div className="profile-wrap inner">
