@@ -5,13 +5,17 @@ import {
   PageContainer,
   PageHeader,
   PageTitle,
+  ContentWrapper,
   PageDescription,
-  ContentWrapper
+  BadgeRow,
+  SectionLabel,
+  CardGrid
 } from '../components/PageComponents';
 import { soloLevelingTheme } from '../styles/soloLevelingTheme';
 import { useTranslation } from '../hooks/useTranslation';
 import PageHead from '../components/PageHead';
 import SystemButton from '../components/SystemButton';
+import { SystemBadge } from '../components/system';
 import { sys } from '../styles/systemTokens';
 import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaPhone, FaCopy, FaExternalLinkAlt } from 'react-icons/fa';
 
@@ -21,45 +25,6 @@ const HeroCtaWrapper = styled.div`
   align-items: center;
   gap: 0.6rem;
   margin: 0 auto 2.5rem;
-`;
-
-const HeroCtaNote = styled.span`
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: ${soloLevelingTheme.colors.accent.blue};
-  opacity: 0.85;
-`;
-
-const ContactGridWrapper = styled.div`
-  padding: 2rem;
-  background:
-    linear-gradient(135deg, rgba(56, 189, 248, 0.05), transparent 45%),
-    ${sys.color.panel};
-  backdrop-filter: blur(12px);
-  border: 1px solid ${sys.color.line};
-  clip-path: ${sys.windowClip()};
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: ${sys.bevel};
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, ${sys.color.cyan}, ${sys.color.cyanBright}, transparent);
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
-  }
-`;
-
-const ContactGrid = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  justify-content: center;
 `;
 
 const ContactIcon = styled.div`
@@ -78,10 +43,11 @@ const ContactIcon = styled.div`
 `;
 
 const ContactValue = styled.span`
-  font-size: 1.0625rem;
+  display: block;
+  font-size: 1rem;
   font-weight: 600;
   color: ${sys.color.cyanBright};
-  word-break: break-word;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
   text-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
 `;
@@ -106,11 +72,8 @@ const ContactAction = styled.span`
 const CardBase = styled(motion.div)`
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
-  padding: 1.75rem;
-  width: 100%;
-  max-width: 340px;
-  min-width: 280px;
+  gap: 1rem;
+  padding: 1.35rem 1.25rem;
   background:
     linear-gradient(135deg, rgba(56, 189, 248, 0.06), transparent 42%),
     ${sys.color.panel};
@@ -230,6 +193,9 @@ const ContactPage = () => {
         <PageDescription>{t('contact.description')}</PageDescription>
       </PageHeader>
       <ContentWrapper>
+        <BadgeRow>
+          <SystemBadge $variant="amber">{t('contact.ctaReply')}</SystemBadge>
+        </BadgeRow>
         <HeroCtaWrapper>
           <SystemButton
             variant="primary"
@@ -237,10 +203,9 @@ const ContactPage = () => {
           >
             {t('contact.ctaAudit')}
           </SystemButton>
-          <HeroCtaNote>{t('contact.ctaReply')}</HeroCtaNote>
         </HeroCtaWrapper>
-        <ContactGridWrapper>
-          <ContactGrid>
+        <SectionLabel>{t('contact.channels')}</SectionLabel>
+        <CardGrid $cols={3}>
           {channels.map((channel, index) => (
             channel.isButton ? (
               <ContactCardButton
@@ -307,8 +272,7 @@ const ContactPage = () => {
               </ContactCard>
             )
           ))}
-          </ContactGrid>
-        </ContactGridWrapper>
+        </CardGrid>
       </ContentWrapper>
     </PageContainer>
   );

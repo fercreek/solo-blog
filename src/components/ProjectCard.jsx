@@ -50,7 +50,7 @@ const Card = styled.article`
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 2rem 1.9rem 1.8rem;
+  padding: 1.5rem 1.35rem;
   background:
     linear-gradient(135deg, rgba(145, 210, 168, 0.06), transparent 42%),
     ${SYS.bg};
@@ -107,7 +107,8 @@ const Card = styled.article`
 
 const HeaderRow = styled.div`
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.6rem;
   margin-bottom: 1.1rem;
 `;

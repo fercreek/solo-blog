@@ -4,35 +4,16 @@ import {
   PageContainer,
   PageHeader,
   PageTitle,
+  ContentWrapper,
   PageDescription,
-  ContentWrapper
+  BadgeRow,
+  SectionLabel,
+  CardGrid
 } from '../components/PageComponents';
 import { SystemPanel, SystemBadge, sys } from '../components/system';
 import { useTranslation } from '../hooks/useTranslation';
 import PageHead from '../components/PageHead';
 import { systemSnapshot as snap, snapshotDateLabel } from '../data/systemSnapshot';
-
-const SnapshotRow = styled.div`
-  display: flex;
-  justify-content: center;
-  margin: 0 auto 2.5rem;
-`;
-
-const SectionLabel = styled.h2`
-  font-family: ${sys.font.mono};
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: ${sys.color.cyanBright};
-  margin: 3rem 0 1.25rem;
-`;
-
-const LayerGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-  gap: 1.25rem;
-`;
 
 const LayerName = styled.h3`
   font-family: ${sys.font.mono};
@@ -69,13 +50,8 @@ const LayerText = styled.p`
   margin: 0 0 0.75rem;
 `;
 
-const LoopSteps = styled.ol`
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 1rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
+const LoopSteps = styled(CardGrid).attrs({ as: 'ol', $cols: 4 })`
+  margin-bottom: 1.25rem;
 `;
 
 const LoopStep = styled.li`
@@ -170,14 +146,14 @@ const SystemPage = () => {
         <PageDescription>{t('system.description')}</PageDescription>
       </PageHeader>
       <ContentWrapper>
-        <SnapshotRow>
+        <BadgeRow>
           <SystemBadge $variant="amber">
             {t('system.snapshot', { date: snapshotDateLabel(language) })}
           </SystemBadge>
-        </SnapshotRow>
+        </BadgeRow>
 
         <SectionLabel>{t('system.sections.layers')}</SectionLabel>
-        <LayerGrid>
+        <CardGrid $cols={4}>
           {layers.map((layer) => (
             <SystemPanel key={layer.id} $compact {...reveal}>
               <LayerName>{t(`system.layers.${layer.id}.name`)}</LayerName>
@@ -188,7 +164,7 @@ const SystemPage = () => {
               <LayerText>{t(`system.layers.${layer.id}.text`)}</LayerText>
             </SystemPanel>
           ))}
-        </LayerGrid>
+        </CardGrid>
 
         <SectionLabel>{t('system.sections.loop')}</SectionLabel>
         <SystemPanel $interactive={false} {...reveal}>

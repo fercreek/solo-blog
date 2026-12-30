@@ -77,6 +77,15 @@ reinventa estilos.
 Globales migrados: **Navbar** ✅ (mono + `▸` + glass), **Footer** ✅ (riel cian + mono).
 Deuda técnica menor: `ProjectCard.jsx` tiene chrome propio (ya System) — podría basarse en `SystemPanel`. Accordion dance de About = About v2 pendiente.
 
+## 4b. Un solo layout para las páginas interiores (30-dic-2026)
+
+Modelo: `/system`. Todas usan las piezas de `src/components/PageComponents.jsx`, sin versiones propias:
+
+1. `PageHeader` con `PageTitle` y `PageDescription`: siempre en panel.
+2. `ContentWrapper`; arriba, `BadgeRow` con el dato de contexto (fecha, lugar), si lo hay.
+3. `SectionLabel` para cada sección: mono, chico, a la izquierda. Nunca un título grande centrado.
+4. `CardGrid $cols={3|4}` para tarjetas: 1 columna en móvil, 2 en tablet y la última fila se estira.
+
 ## 5. Snippets canónicos
 
 ```js

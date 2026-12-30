@@ -93,6 +93,7 @@ export const translations = {
       description: 'I’m a software engineer from Monterrey and the founder of Contreras Code. I build products for academies, dance competitions and logistics teams.',
       location: 'Monterrey, Nuevo León, México',
       bio: {
+        title: 'Background',
         intro: 'I started in 2014 building web interfaces and reports for healthcare. I went on to work on GPS tracking, build backend services, lead engineering teams and run operations as a COO.',
         background: 'I started building Vayla in 2022. Today I lead engineering teams and develop products in parallel, including Studio Link, Dance Leveling and Litebox Parcel. I’m also developing Lite Track for GPS fleet tracking.',
         article: 'From my first commit to competition day'
@@ -108,6 +109,7 @@ export const translations = {
         subtitle: 'Not side projects — products with paying clients.',
         studioLink: { name: 'Studio Link', detail: 'SaaS for academies — billing, attendance & WhatsApp comms. Live with real clients.' },
         vayla: { name: 'Vayla', detail: 'Real-time judge scoring for live competitions. Used at StarCup, Impulso & Summer Cup — dance and gymnastics.' },
+        danceLeveling: { name: 'Dance Leveling', detail: 'Live judging for Jack & Jill competitions — rounds, scoring and results. Live with real events.' },
         litebox: { name: 'Litebox Parcel', detail: 'Parcel platform for cross-border shipping — quoting, onboarding & payments. Live at liteboxparcel.com.' }
       },
       hobbies: {
@@ -248,6 +250,7 @@ export const translations = {
       }
     },
     contact: {
+      channels: 'Channels',
       title: 'Contact',
       description: 'Is your operation bleeding money? Request a 15-minute Operations Audit. Let\'s identify where AI can save you 20 hours of manual work this week.',
       email: 'Email',
@@ -356,6 +359,7 @@ export const translations = {
       description: 'Soy ingeniero de software en Monterrey y fundador de Contreras Code. Construyo productos para academias, competencias de baile y equipos de logística.',
       location: 'Monterrey, Nuevo León, México',
       bio: {
+        title: 'Trayectoria',
         intro: 'Empecé en 2014 construyendo interfaces web y reportes para el sector salud. Después trabajé con rastreo GPS, construí servicios de backend, dirigí equipos de ingeniería y coordiné operaciones como COO.',
         background: 'Empecé a construir Vayla en 2022. Hoy lidero equipos de ingeniería y desarrollo productos en paralelo, entre ellos Studio Link, Dance Leveling y Litebox Parcel. También estoy desarrollando Lite Track para rastrear flotillas por GPS.',
         article: 'Del primer commit al día de competencia'
@@ -371,6 +375,7 @@ export const translations = {
         subtitle: 'No son side projects — productos con clientes de pago.',
         studioLink: { name: 'Studio Link', detail: 'SaaS para academias — cobros, asistencia y comunicación por WhatsApp. En producción con clientes reales.' },
         vayla: { name: 'Vayla', detail: 'Calificación de jueces en tiempo real para competencias en vivo. Usado en StarCup, Impulso y Summer Cup — baile y gimnasia.' },
+        danceLeveling: { name: 'Dance Leveling', detail: 'Jueceo en vivo para competencias Jack & Jill — rondas, calificación y resultados. En eventos reales.' },
         litebox: { name: 'Litebox Parcel', detail: 'Plataforma de paquetería transfronteriza — cotización, onboarding y pagos. En vivo en liteboxparcel.com.' }
       },
       hobbies: {
@@ -511,6 +516,7 @@ export const translations = {
       }
     },
     contact: {
+      channels: 'Canales',
       title: 'Contacto',
       description: '¿Tu operación está sangrando dinero? Solicita una Auditoría Operativa de 15 minutos. Identifiquemos dónde la IA puede ahorrarte 20 horas de labor manual esta misma semana.',
       email: 'Correo',

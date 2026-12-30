@@ -1,5 +1,6 @@
 import styled, { keyframes } from 'styled-components';
 import { soloLevelingTheme } from '../styles/soloLevelingTheme';
+import { sys } from '../styles/systemTokens';
 import { parseMarkdownContent, processMarkdownText } from '../utils/contentParser';
 
 // Animaciones reutilizables
@@ -137,7 +138,54 @@ export const ContentWrapper = styled.div`
   }
 `;
 
-export { SectionTitle } from '../styles/designSystem';
+// One layout for every inner page: PageHeader, then ContentWrapper with BadgeRow, SectionLabel and CardGrid.
+export const BadgeRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 auto 2.5rem;
+`;
+
+export const SectionLabel = styled.h2`
+  font-family: ${sys.font.mono};
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: ${sys.color.cyanBright};
+  margin: 3rem 0 1.25rem;
+
+  &:first-child { margin-top: 0.5rem; }
+`;
+
+export const SectionNote = styled.p`
+  margin: -0.5rem 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: ${sys.color.muted};
+`;
+
+// Cards stretch to fill the last row, so no row ends with a gap on the right.
+export const CardGrid = styled.div`
+  --cols: 1;
+  --gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > * {
+    flex: 1 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - 1px);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 640px) { --cols: 2; }
+  @media (min-width: 1024px) { --cols: ${props => props.$cols || 4}; }
+`;
 
 // Contenedor de grid para tarjetas
 export const GridContainer = styled.div`

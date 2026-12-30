@@ -1,62 +1,22 @@
 import styled from 'styled-components';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import {
   PageContainer,
   PageHeader,
   PageTitle,
   ContentWrapper,
-  PageDescription
+  PageDescription,
+  BadgeRow,
+  SectionLabel,
+  CardGrid
 } from '../components/PageComponents';
 import { SystemPanel, SystemBadge, sys } from '../components/system';
-import { FaClock, FaMapMarkerAlt, FaCode, FaDumbbell, FaChartLine, FaUsers, FaBullseye, FaLaptopCode, FaProjectDiagram, FaCoins, FaMusic, FaRocket, FaCalendarAlt } from 'react-icons/fa';
+import { FaCode, FaDumbbell, FaChartLine, FaUsers, FaBullseye, FaLaptopCode, FaProjectDiagram, FaCoins, FaMusic, FaRocket, FaCalendarAlt } from 'react-icons/fa';
 import { useTranslation } from '../hooks/useTranslation';
 import { useLanguage } from '../contexts/LanguageContext';
 import PageHead from '../components/PageHead';
 import NowCard from '../components/NowCard';
 import { formatDate } from '../utils/formatDate';
-
-// ─── section title ────────────────────────────────────────────────────────────
-const SectionTitle = styled.h2`
-  font-family: ${sys.font.heading};
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: ${sys.color.cyanBright};
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  margin: 3.5rem 0 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-
-  &::before {
-    content: '▸';
-    color: ${sys.color.cyan};
-    font-size: 1rem;
-  }
-`;
-
-// ─── highlight (location / intro) ────────────────────────────────────────────
-const HighlightSection = motion(styled.div`
-  /* SystemPanel provides most of the look; this adds a slight amber accent strip */
-`);
-
-const LocationBadge = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: ${sys.font.mono};
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: ${sys.color.cyan};
-  margin-bottom: 1.25rem;
-
-  svg {
-    color: ${sys.color.cyan};
-    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.7));
-  }
-`;
 
 const HighlightText = styled.p`
   font-family: ${sys.font.body};
@@ -68,30 +28,6 @@ const HighlightText = styled.p`
   @media (max-width: 768px) {
     font-size: 1rem;
     line-height: 1.7;
-  }
-`;
-
-// ─── activities grid ──────────────────────────────────────────────────────────
-const ActivitiesGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-// ─── focus section ────────────────────────────────────────────────────────────
-const FocusList = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-  margin-top: 0.5rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
   }
 `;
 
@@ -118,25 +54,6 @@ const FocusRow = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-`;
-
-// ─── last updated bar ─────────────────────────────────────────────────────────
-const LastUpdated = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-top: 3rem;
-  font-family: ${sys.font.mono};
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: ${sys.color.muted};
-
-  svg {
-    color: ${sys.color.cyan};
-    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.5));
-  }
 `;
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
@@ -216,27 +133,27 @@ const NowPage = () => {
       </PageHeader>
 
       <ContentWrapper>
-        {/* ── Location / highlight panel ───────────────────────── */}
+        <BadgeRow>
+          <SystemBadge $variant="amber">{t('now.location')}</SystemBadge>
+          <SystemBadge $variant="amber">{t('now.lastUpdated', { date: formatDate(NOW_LAST_UPDATED, language) })}</SystemBadge>
+        </BadgeRow>
+
+        {/* ── Highlight panel ───────────────────────── */}
         <SystemPanel
           $reduced={r}
           initial={r ? false : { opacity: 0, y: 24 }}
           whileInView={r ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: [0, 0.2, 0.2, 1] }}
-          style={{ marginBottom: '1rem' }}
         >
-          <LocationBadge>
-            <FaMapMarkerAlt />
-            {t('now.location')}
-          </LocationBadge>
           <HighlightText>
             {t('now.highlight')}
           </HighlightText>
         </SystemPanel>
 
         {/* ── Current activities ───────────────────────────────── */}
-        <SectionTitle>{t('now.currentActivities.title')}</SectionTitle>
-        <ActivitiesGrid>
+        <SectionLabel>{t('now.currentActivities.title')}</SectionLabel>
+        <CardGrid $cols={4}>
           {currentActivities.map((activity, index) => (
             <NowCard
               key={index}
@@ -247,14 +164,13 @@ const NowPage = () => {
               delay={`${index * 0.08}s`}
             />
           ))}
-        </ActivitiesGrid>
+        </CardGrid>
 
         {/* ── Current focus ────────────────────────────────────── */}
-        <SectionTitle>
-          <FaBullseye style={{ color: sys.color.cyan, marginRight: '0.3rem' }} />
+        <SectionLabel>
           {t('now.focus.title')}
-        </SectionTitle>
-        <FocusList>
+        </SectionLabel>
+        <CardGrid $cols={3}>
           {currentFocus.map((focus, index) => (
             <SystemPanel
               key={index}
@@ -271,13 +187,7 @@ const NowPage = () => {
               </FocusRow>
             </SystemPanel>
           ))}
-        </FocusList>
-
-        {/* ── Last updated ─────────────────────────────────────── */}
-        <LastUpdated>
-          <FaClock />
-          {t('now.lastUpdated', { date: formatDate(NOW_LAST_UPDATED, language) })}
-        </LastUpdated>
+        </CardGrid>
       </ContentWrapper>
     </PageContainer>
   );

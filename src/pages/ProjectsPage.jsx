@@ -5,11 +5,10 @@ import {
   PageHeader,
   PageTitle,
   ContentWrapper,
-  PageDescription
+  PageDescription,
+  SectionLabel,
+  CardGrid
 } from '../components/PageComponents';
-import {
-  StaticSectionTitle
-} from '../styles/designSystem';
 import { FaGlobe, FaCode, FaRocket, FaBox, FaDollarSign, FaTools, FaClock } from 'react-icons/fa';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../hooks/useTranslation';
@@ -19,79 +18,14 @@ import PageHead from '../components/PageHead';
 import { SystemPanel } from '../components/system';
 import { sys } from '../styles/systemTokens';
 
-const ProjectPageContainer = styled(PageContainer)`
-  animation: none;
-`;
-
-const Intro = styled(PageHeader)`
-  && { background: none; box-shadow: none; border: none; margin: 0; padding: 1.5rem .5rem; }
-  &&::before { display: none; }
-`;
-
 const ProjectLinks = styled.nav`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0 1.4rem;
+  position: relative;
+  z-index: 1;
   a { color: var(--flash); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
-`;
-
-const ProjectPageTitle = styled(PageTitle)`
-  animation: none;
-  background: none;
-  color: ${sys.color.text};
-  -webkit-text-fill-color: currentColor;
-`;
-
-const RecentProjectsGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  margin-bottom: 3rem;
-  
-  @media (min-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-  }
-  
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.5rem;
-  }
-  
-  @media (max-width: 768px) {
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-  }
-  
-  @media (max-width: 480px) {
-    gap: 1rem;
-  }
-`;
-
-const HackathonProjectsSection = styled.section`
-  margin-top: 3rem;
-  
-  @media (max-width: 768px) {
-    margin-top: 2rem;
-  }
-`;
-
-const HackathonGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin: 2rem 0;
-  
-  @media (min-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-  }
-  
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-  }
 `;
 
 const HackathonPanel = styled(SystemPanel)`
@@ -286,10 +220,10 @@ const ProjectsPage = () => {
   };
 
   return (
-    <ProjectPageContainer>
+    <PageContainer>
       <PageHead title={t('projects.title')} description={t('projects.description')} />
-      <Intro>
-        <ProjectPageTitle>{t('projects.title')}</ProjectPageTitle>
+      <PageHeader>
+        <PageTitle>{t('projects.title')}</PageTitle>
         <PageDescription>
           {t('projects.description')}
         </PageDescription>
@@ -297,11 +231,11 @@ const ProjectsPage = () => {
           <a href={'https://www.contrerascode.com/' + (language === 'es' ? 'trayectoria' : 'en/track-record')}>{language === 'es' ? 'Ver casos de ingeniería' : 'Explore engineering work'} ↗</a>
           <a href={'https://blog.fercontreras.com/' + (language === 'es' ? '' : 'en/') + 'posts/del-primer-commit-al-dia-de-competencia/'}>{language === 'es' ? 'Cómo empecé a construirlos' : 'How I started building them'} ↗</a>
         </ProjectLinks>
-      </Intro>
+      </PageHeader>
       
       <ContentWrapper>
-        <StaticSectionTitle>{t('projects.mainProjects') || 'Main Projects'}</StaticSectionTitle>
-        <RecentProjectsGrid>
+        <SectionLabel>{t('projects.mainProjects') || 'Main Projects'}</SectionLabel>
+        <CardGrid $cols={4}>
           {mainProjects.map((project) => (
             <ProjectCard
               key={project.id}
@@ -316,12 +250,12 @@ const ProjectsPage = () => {
               statusLabel={project.id === 'lite-track' ? (language === 'es' ? 'Flotillas' : 'Fleets') : t(`common.status.${project.status === 'production' ? 'inProduction' : project.status}`)}
             />
           ))}
-        </RecentProjectsGrid>
+        </CardGrid>
 
         {hackathonProjects.length > 0 && (
-          <HackathonProjectsSection>
-            <StaticSectionTitle>{t('projects.hackathonProjects') || 'Hackathon Projects'}</StaticSectionTitle>
-            <HackathonGrid>
+          <>
+            <SectionLabel>{t('projects.hackathonProjects') || 'Hackathon Projects'}</SectionLabel>
+            <CardGrid $cols={3}>
               {hackathonProjects.map((project) => (
                 <HackathonPanel key={project.title} $compact $reduced $interactive={false}>
                   <HackathonCardIcon>{getProjectIcon(project.title)}</HackathonCardIcon>
@@ -340,11 +274,11 @@ const ProjectsPage = () => {
                   )}
                 </HackathonPanel>
               ))}
-            </HackathonGrid>
-          </HackathonProjectsSection>
+            </CardGrid>
+          </>
         )}
       </ContentWrapper>
-    </ProjectPageContainer>
+    </PageContainer>
   );
 };
 

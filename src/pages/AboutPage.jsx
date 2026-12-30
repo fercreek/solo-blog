@@ -8,55 +8,20 @@ import {
   PageTitle,
   ContentWrapper,
   PageDescription,
+  BadgeRow,
+  SectionLabel,
+  SectionNote,
+  CardGrid
 } from '../components/PageComponents';
-import {
-  HighlightCard,
-  GradientBadge,
-  SectionTitle,
-  FeatureCard,
-  CardIcon,
-  AnimatedListItem
-} from '../styles/designSystem';
+import { AnimatedListItem } from '../styles/designSystem';
 import CcAccess from '../components/CcAccess';
-import { FaCode, FaTrophy, FaMapMarkerAlt, FaDumbbell, FaPenFancy, FaCoins, FaMusic, FaChevronDown, FaChevronRight, FaBox } from 'react-icons/fa';
+import { FaCode, FaTrophy, FaUsers, FaDumbbell, FaPenFancy, FaCoins, FaMusic, FaChevronDown, FaChevronRight, FaBox } from 'react-icons/fa';
 import { processMarkdownText } from '../utils/contentParser';
 import { useTranslation } from '../hooks/useTranslation';
 import PageHead from '../components/PageHead';
 import { danceEvents, getDanceStats, improvEvents } from '../data/danceEvents';
 import { SystemPanel, SystemBadge, SystemButton } from '../components/system';
 import { sys } from '../styles/systemTokens';
-
-const BioSection = styled(SystemPanel)`
-  margin-bottom: 3rem;
-`;
-
-const SystemsSection = styled.section`
-  margin-bottom: 3rem;
-`;
-
-const SystemsHead = styled.div`
-  margin-bottom: 1.5rem;
-`;
-
-const SystemsSubtitle = styled.p`
-  font-family: ${sys.font.mono};
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  color: ${sys.color.cyanBright};
-  margin: 0.4rem 0 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-`;
-
-const SystemsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 1.25rem;
-
-  @media (max-width: 768px) {
-    gap: 1rem;
-  }
-`;
 
 const SysCardIcon = styled.div`
   font-size: 1.5rem;
@@ -80,6 +45,10 @@ const SysCardDetail = styled.p`
   margin: 0;
 `;
 
+const PanelAction = styled.div`
+  margin-top: 1.5rem;
+`;
+
 const BioText = styled.p`
   color: ${sys.color.text};
   font-size: 1.1rem;
@@ -98,66 +67,8 @@ const BioText = styled.p`
   }
 `;
 
-const HobbiesGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin: 2rem 0;
-`;
-
-const HobbyCard = styled(SystemPanel)`
-  text-align: center;
-  align-items: center;
-`;
-
-const HobbyIcon = styled.div`
-  font-size: 2.2rem;
-  color: ${sys.color.cyan};
-  margin-bottom: 0.85rem;
-  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.5));
-
-  @media (max-width: 768px) {
-    font-size: 1.9rem;
-  }
-`;
-
-const HobbyName = styled.h3`
-  color: ${sys.color.text};
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin: 0;
-  font-family: ${sys.font.heading};
-`;
-
-const ExhibitionsSection = styled.div`
-  margin: 4rem 0;
-`;
-
-const CategoryCard = styled.div`
-  margin-bottom: 2.5rem;
-  padding: 2rem 1.9rem;
-  background:
-    linear-gradient(135deg, rgba(56, 189, 248, 0.05), transparent 45%),
-    ${sys.color.panel};
-  backdrop-filter: blur(12px);
-  border: 1px solid ${sys.color.line};
-  clip-path: ${sys.windowClip()};
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: ${sys.bevel};
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, ${sys.color.cyan}, ${sys.color.cyanBright}, transparent);
-    opacity: 0.55;
-  }
-
-  &:last-child {
-    margin-bottom: 0;
-  }
+const CategoryCard = styled(SystemPanel).attrs({ $interactive: false })`
+  & + & { margin-top: 1.25rem; }
 `;
 
 const CategoryTitle = styled.h3`
@@ -184,36 +95,12 @@ const EventList = styled.ul`
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 1rem;
   
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
-  }
-`;
-
-const EventListFullWidth = styled.li`
-  grid-column: 1 / -1;
-  list-style: none;
-`;
-
-const EventItem = styled(AnimatedListItem)`
-  padding: 1.25rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  line-height: 1.6;
-  
-  a {
-    color: ${soloLevelingTheme.colors.accent.orange};
-    text-decoration: none;
-    font-weight: ${soloLevelingTheme.typography.fontWeight.medium};
-    transition: all 0.3s ease;
-    
-    &:hover {
-      color: ${soloLevelingTheme.colors.accent.gold};
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
-    }
   }
 `;
 
@@ -363,11 +250,6 @@ const ProgrammingItem = styled(AnimatedListItem)`
   }
 `;
 
-const DanceSingleLineTrigger = styled(AccordionTrigger)`
-  padding: 1rem 1.25rem;
-  font-size: 0.95rem;
-`;
-
 const AboutPage = () => {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
@@ -385,6 +267,7 @@ const AboutPage = () => {
   const systems = [
     { icon: <FaCode />, name: t('about.systems.studioLink.name'), detail: t('about.systems.studioLink.detail') },
     { icon: <FaTrophy />, name: t('about.systems.vayla.name'), detail: t('about.systems.vayla.detail') },
+    { icon: <FaUsers />, name: t('about.systems.danceLeveling.name'), detail: t('about.systems.danceLeveling.detail') },
     { icon: <FaBox />, name: t('about.systems.litebox.name'), detail: t('about.systems.litebox.detail') }
   ];
 
@@ -399,29 +282,26 @@ const AboutPage = () => {
       </PageHeader>
       
       <ContentWrapper>
-        <BioSection id="professional-trajectory" $interactive={false} $reduced={prefersReducedMotion}>
-          <GradientBadge marginBottom="1.5rem">
-            <FaMapMarkerAlt />
-            {t('about.location')}
-          </GradientBadge>
-          <BioText>
-            {t('about.bio.intro')}
-          </BioText>
-          <BioText>
-            {t('about.bio.background')}
-          </BioText>
-          <SystemButton variant="secondary" href="https://blog.fercontreras.com/posts/del-primer-commit-al-dia-de-competencia/">
-            {t('about.bio.article')}
-          </SystemButton>
-          <CcAccess />
-        </BioSection>
+        <BadgeRow>
+          <SystemBadge $variant="amber">{t('about.location')}</SystemBadge>
+        </BadgeRow>
 
-        <SystemsSection>
-          <SystemsHead>
-            <SectionTitle margin="0">{t('about.systems.title')}</SectionTitle>
-            <SystemsSubtitle>{t('about.systems.subtitle')}</SystemsSubtitle>
-          </SystemsHead>
-          <SystemsGrid>
+        <SectionLabel>{t('about.bio.title')}</SectionLabel>
+        <SystemPanel id="professional-trajectory" $interactive={false} $reduced={prefersReducedMotion}>
+          <BioText>{t('about.bio.intro')}</BioText>
+          <BioText>{t('about.bio.background')}</BioText>
+          <PanelAction>
+            <SystemButton variant="secondary" href="https://blog.fercontreras.com/posts/del-primer-commit-al-dia-de-competencia/">
+              {t('about.bio.article')}
+            </SystemButton>
+          </PanelAction>
+        </SystemPanel>
+
+        <CcAccess />
+
+        <SectionLabel>{t('about.systems.title')}</SectionLabel>
+        <SectionNote>{t('about.systems.subtitle')}</SectionNote>
+        <CardGrid $cols={4}>
             {systems.map((s, i) => (
               <SystemPanel
                 key={s.name}
@@ -432,17 +312,16 @@ const AboutPage = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, ease: [0, 0.2, 0.2, 1], delay: prefersReducedMotion ? 0 : i * 0.08 }}
               >
-                <SystemBadge $variant="cyan">In Production</SystemBadge>
+                <SystemBadge $variant="cyan" style={{ alignSelf: 'flex-start' }}>{t('common.status.inProduction')}</SystemBadge>
                 <SysCardIcon style={{ marginTop: '0.9rem' }}>{s.icon}</SysCardIcon>
                 <SysCardName>{s.name}</SysCardName>
                 <SysCardDetail>{s.detail}</SysCardDetail>
               </SystemPanel>
             ))}
-          </SystemsGrid>
-        </SystemsSection>
+        </CardGrid>
 
-        <BioSection $interactive={false} $reduced={prefersReducedMotion}>
-          <SectionTitle margin="0 0 2rem 0">{t('about.closerLook.title')}</SectionTitle>
+        <SectionLabel>{t('about.closerLook.title')}</SectionLabel>
+        <SystemPanel $interactive={false} $reduced={prefersReducedMotion}>
           <BioText>
             {t('about.closerLook.text1')}
           </BioText>
@@ -452,12 +331,12 @@ const AboutPage = () => {
           <BioText>
             {t('about.closerLook.text3')}
           </BioText>
-        </BioSection>
+        </SystemPanel>
 
-        <SectionTitle>{t('about.hobbies.title')}</SectionTitle>
-        <HobbiesGrid>
+        <SectionLabel>{t('about.hobbies.title')}</SectionLabel>
+        <CardGrid $cols={4}>
           {hobbies.map((hobby, i) => (
-            <HobbyCard
+            <SystemPanel
               key={hobby.name}
               $compact
               $reduced={prefersReducedMotion}
@@ -466,14 +345,13 @@ const AboutPage = () => {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, ease: [0, 0.2, 0.2, 1], delay: prefersReducedMotion ? 0 : i * 0.08 }}
             >
-              <HobbyIcon>{hobby.icon}</HobbyIcon>
-              <HobbyName>{hobby.name}</HobbyName>
-            </HobbyCard>
+              <SysCardIcon>{hobby.icon}</SysCardIcon>
+              <SysCardName>{hobby.name}</SysCardName>
+            </SystemPanel>
           ))}
-        </HobbiesGrid>
+        </CardGrid>
 
-        <ExhibitionsSection>
-          <SectionTitle>{t('about.exhibitions.title')}</SectionTitle>
+          <SectionLabel>{t('about.exhibitions.title')}</SectionLabel>
           
           <CategoryCard>
             <AccordionTrigger
@@ -523,7 +401,7 @@ const AboutPage = () => {
                 if (event.singleLine) {
                   return (
                     <li key={event.id} style={{ listStyle: 'none' }}>
-                      <DanceSingleLineTrigger
+                      <AccordionTrigger
                         type="button"
                         onClick={() => setExpandedId(isExpanded ? null : event.id)}
                         aria-expanded={isExpanded}
@@ -534,7 +412,7 @@ const AboutPage = () => {
                           <AccordionPreview>{' · '}{event.summary}</AccordionPreview>
                         </span>
                         {isExpanded ? <FaChevronDown /> : <FaChevronRight />}
-                      </DanceSingleLineTrigger>
+                      </AccordionTrigger>
                       <AccordionContent
                         id={`dance-${event.id}`}
                         style={{ maxHeight: isExpanded ? '200px' : 0, opacity: isExpanded ? 1 : 0 }}
@@ -549,7 +427,7 @@ const AboutPage = () => {
                   );
                 }
                 return (
-                  <EventListFullWidth key={event.id}>
+                  <li key={event.id} style={{ listStyle: 'none' }}>
                     <AccordionTrigger
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : event.id)}
@@ -580,7 +458,7 @@ const AboutPage = () => {
                         </SubEventList>
                       </AccordionInner>
                     </AccordionContent>
-                  </EventListFullWidth>
+                  </li>
                 );
               })}
             </EventList>
@@ -592,7 +470,7 @@ const AboutPage = () => {
               {t('about.exhibitions.improv')}
             </CategoryTitle>
             <DanceStatsSummary>{t('about.exhibitions.improvSummary')}</DanceStatsSummary>
-            <SubEventList style={{ marginBottom: 0 }}>
+            <CardGrid as="ul" $cols={3}>
               {improvEvents.map((event) => (
                 <SubEventItem key={event.id}>
                   <strong>{event.title}</strong>
@@ -604,9 +482,8 @@ const AboutPage = () => {
                   )}
                 </SubEventItem>
               ))}
-            </SubEventList>
+            </CardGrid>
           </CategoryCard>
-        </ExhibitionsSection>
       </ContentWrapper>
     </PageContainer>
   );

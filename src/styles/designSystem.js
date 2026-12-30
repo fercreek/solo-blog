@@ -1,7 +1,6 @@
 import styled, { keyframes } from 'styled-components';
 import { soloLevelingTheme } from './soloLevelingTheme';
 import { fadeInUp } from './keyframes';
-import { sys } from './systemTokens';
 
 export const glowPulse = keyframes`
   0%, 100% {
@@ -150,74 +149,6 @@ export const GradientBadge = styled.div`
     filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
     animation: ${float} 3s ease-in-out infinite;
   }
-`;
-
-export const SectionTitle = styled.h2`
-  color: ${soloLevelingTheme.colors.text.primary};
-  font-size: clamp(1.45rem, 6vw, 2.5rem);
-  font-weight: ${soloLevelingTheme.typography.fontWeight.bold};
-  margin: ${props => props.margin || '4rem 0 3rem'};
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  padding: 0 0.75rem;
-  font-family: ${soloLevelingTheme.typography.fontFamily.heading};
-  text-align: center;
-  position: relative;
-  background: linear-gradient(135deg, #bdedac 0%, #91d2a8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 0 30px rgba(145, 210, 168, 0.35);
-  animation: ${fadeInUp} 0.8s ease-out;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    max-width: 100%;
-    height: 120%;
-    background: radial-gradient(
-      circle,
-      rgba(145, 210, 168, 0.1) 0%,
-      transparent 70%
-    );
-    z-index: -1;
-    animation: ${pulse} 3s ease-in-out infinite;
-  }
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 3px;
-    background: linear-gradient(90deg, #91d2a8, #bdedac);
-    border-radius: ${soloLevelingTheme.borderRadius.full};
-    box-shadow: 0 0 20px rgba(145, 210, 168, 0.6), 0 0 40px rgba(145, 210, 168, 0.3);
-    animation: ${glowPulse} 2s ease-in-out infinite;
-  }
-  
-  @media (max-width: 768px) {
-    font-size: 2rem;
-    margin: 3rem 0 2rem;
-  }
-`;
-
-export const StaticSectionTitle = styled(SectionTitle)`
-  animation: none;
-  background: none;
-  color: ${sys.color.cyanBright};
-  -webkit-text-fill-color: currentColor;
-  text-shadow: none;
-
-  &::before { display: none; }
-  &::after { animation: none; box-shadow: none; }
 `;
 
 export const SectionDivider = styled.div`
