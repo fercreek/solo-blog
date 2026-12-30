@@ -164,37 +164,44 @@ export const translations = {
       noResults: 'No goals found matching your criteria.'
     },
     now: {
-      title: 'Building in Public: The Agentic Era.',
-      description: 'A snapshot of my current activities and priorities. This page serves as a public declaration and personal reminder, inspired by {sivers} and {frank}.',
-      descriptionSeo: 'Agentic AI Architect. Running a team of AI agents that builds and operates my products. Scaling Studio Link\'s Revenue Protection engine to 0% capital leak. Perfecting 30-day MVP sprints with Agentic AI. Builder discipline in trading and bachata.',
+      title: 'What I’m doing now',
+      description: 'Most of my hours go into the products I build and run, and into the team of AI agents that builds and operates them. The idea of this page comes from {sivers} and {frank}.',
+      descriptionSeo: 'What Fernando Contreras is working on: a team of AI agents, Studio Link, Dance Leveling and Vayla, writing, trading and dance.',
       location: 'Monterrey, Nuevo León',
-      highlight: 'The system behind the products: I run a team of AI agents that builds and operates everything below, and every mistake it makes becomes a written lesson. Scaling Studio Link: I\'m injecting intelligence into our collection engine so every academy we serve has bulletproof financial health. We don\'t just manage students—we eliminate the human error that costs money. Agentic 0-to-1: My current obsession is speed. After Litebox (0 to operational in 30 days), I\'m refining agent processes so the next launches are even more autonomous and profitable.',
       currentActivities: {
-        title: 'Current Activities',
+        title: 'Current activities',
         agentSystem: {
-          title: 'Running a Team of AI Agents',
-          description: 'Most of my hours go into the system that builds and operates my products: specialist agents, written skills and guardrails that I measure and correct every day.'
+          title: 'A team of AI agents',
+          description: 'I run specialist agents, written skills and guardrails that I measure and correct every day.'
         },
-        sideProjects: {
-          title: 'Scaling Studio Link',
-          description: 'Strengthening the Revenue Protection engine so academies operate with 0% capital leak autonomously. No more manual gaps; we eliminate the human error that costs money.'
+        studioLink: {
+          title: 'Studio Link',
+          description: 'I am growing the platform dance and sports academies use for billing, attendance and WhatsApp reminders.'
+        },
+        judging: {
+          title: 'Dance Leveling and Vayla',
+          description: 'I build live judging for dance competitions.'
+        },
+        writing: {
+          title: 'Writing',
+          description: 'I write about how I build, starting with my first commit.'
         },
         trading: {
-          title: 'Crypto Trading',
-          description: 'Builder discipline. Applying analytical rigor to trading—a Problem Owner must master complex systems, whether markets or architecture.'
+          title: 'Trading',
+          description: 'I trade crypto with the same analytical rigor I use for software.'
         },
         dancing: {
-          title: 'Dancing',
-          description: 'Operational fluency in bachata. If a system isn\'t elegant and efficient, it\'s not mine.'
+          title: 'Dance',
+          description: 'I dance bachata and salsa, especially Jack & Jill and individual improvisation.'
         }
       },
       focus: {
-        title: 'Primary Focus Areas',
-        item1: 'Scaling Studio Link\'s Revenue Protection engine',
-        item2: 'Perfecting the 0-to-1 Framework (30-day MVPs)',
+        title: 'Primary focus',
+        item1: 'Studio Link’s collections, so every academy keeps its billing healthy without manual checks',
+        item2: 'Launching faster: from idea to running in about 30 days',
         item3: 'A team of AI agents that learns from its own mistakes',
         item4: 'Analytical rigor in trading',
-        item5: 'Builder discipline: elegant systems only'
+        item5: 'Improvising with a partner in Jack & Jill'
       },
       lastUpdated: 'Last updated: {date}'
     },
@@ -430,37 +437,44 @@ export const translations = {
       noResults: 'No se encontraron metas que coincidan con tus criterios.'
     },
     now: {
-      title: 'Construyendo en Público: La Era Agéntica.',
-      description: 'Una instantánea de mis actividades y prioridades actuales. Esta página sirve como una declaración pública y un recordatorio personal, inspirado por {sivers} y {frank}.',
-      descriptionSeo: 'Agentic AI Architect. Dirijo un equipo de agentes de IA que construye y opera mis productos. Escalando el motor de Revenue Protection de Studio Link hacia 0% de fuga de capital. Perfeccionando sprints de 30 días con IA Agéntica. Disciplina de Builder en trading y bachata.',
+      title: 'Qué hago ahora',
+      description: 'Dedico la mayor parte de mi tiempo a los productos que desarrollo y opero, y al equipo de agentes de IA que me ayuda con ambos trabajos. La idea de esta página viene de {sivers} y {frank}.',
+      descriptionSeo: 'En qué trabaja Fernando Contreras: un equipo de agentes de IA, Studio Link, Dance Leveling y Vayla, escritura, trading y baile.',
       location: 'Monterrey, Nuevo León',
-      highlight: 'El sistema detrás de los productos: dirijo un equipo de agentes de IA que construye y opera todo lo de abajo, y cada error que comete se vuelve una lección escrita. Protegiendo Ingresos con Studio Link: Estoy inyectando inteligencia a nuestro motor de cobranza para asegurar que cada academia bajo nuestra ala tenga una salud financiera blindada. No solo gestionamos alumnos; eliminamos el error humano que cuesta dinero. Arquitectura Agéntica 0-a-1: Mi obsesión actual es la velocidad. Tras el éxito de Litebox (30 días de 0 a operativo), estoy refinando los procesos de agentes de IA para que mis próximos lanzamientos sean aún más autónomos y rentables.',
       currentActivities: {
-        title: 'Actividades Actuales',
+        title: 'Actividades actuales',
         agentSystem: {
-          title: 'Dirigiendo un Equipo de Agentes de IA',
-          description: 'La mayor parte de mis horas se va en el sistema que construye y opera mis productos: agentes especialistas, skills escritos y candados que mido y corrijo todos los días.'
+          title: 'Un equipo de agentes de IA',
+          description: 'Dirijo agentes con distintas especialidades. Cada día reviso sus instrucciones y compruebo que respeten los límites que definí.'
         },
-        sideProjects: {
-          title: 'Escalando Studio Link',
-          description: 'Robusteciendo el motor de Revenue Protection para que las academias operen con 0% de fuga de capital de forma autónoma. Cero gestión manual; eliminamos el error humano que cuesta dinero.'
+        studioLink: {
+          title: 'Studio Link',
+          description: 'Estoy haciendo crecer la plataforma que usan academias de baile y deporte para cobrar, tomar asistencia y enviar recordatorios por WhatsApp.'
+        },
+        judging: {
+          title: 'Dance Leveling y Vayla',
+          description: 'Desarrollo sistemas de calificación en vivo para competencias de baile.'
+        },
+        writing: {
+          title: 'Escribir',
+          description: 'Escribo sobre cómo construyo, empezando por mi primer commit.'
         },
         trading: {
-          title: 'Trading de Criptomonedas',
-          description: 'Disciplina de Builder. Aplicando rigor analítico al trading—un Problem Owner debe dominar sistemas complejos, ya sean mercados o arquitectura.'
+          title: 'Trading',
+          description: 'Opero criptomonedas con el mismo rigor analítico que aplico al software.'
         },
         dancing: {
           title: 'Baile',
-          description: 'Fluidez operativa en la bachata. Si un sistema no es elegante y eficiente, no es mío.'
+          description: 'Bailo bachata y salsa, sobre todo Jack & Jill e improvisación individual.'
         }
       },
       focus: {
-        title: 'Áreas de Enfoque Principales',
-        item1: 'Escalar el motor de Revenue Protection de Studio Link',
-        item2: 'Perfeccionar el Framework 0-a-1 (MVPs en 30 días)',
-        item3: 'Un equipo de agentes de IA que aprende de sus errores',
-        item4: 'Rigor analítico en trading',
-        item5: 'Disciplina de Builder: solo sistemas elegantes'
+        title: 'En qué me enfoco',
+        item1: 'Mejorar la cobranza de Studio Link para que cada academia mantenga sus pagos al día sin revisiones manuales',
+        item2: 'Lanzar productos más rápido, de la idea a la operación en unos 30 días',
+        item3: 'Desarrollar un equipo de agentes de IA que aprenda de sus errores',
+        item4: 'Mantener el rigor analítico en el trading',
+        item5: 'Improvisar en pareja en Jack & Jill'
       },
       lastUpdated: 'Última actualización: {date}'
     },

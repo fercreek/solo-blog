@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import PageHead from './PageHead';
 import Monterrey from './Monterrey';
 import '../styles/monterrey.css';
@@ -74,7 +75,7 @@ export const Card = ({ icon, kicker, title, href, children }) => (
   <li className="pg-card">
     {icon && <span className="pg-icon" aria-hidden="true">{icon}</span>}
     {kicker && <p className="pg-kicker">{kicker}</p>}
-    {title && <h3>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{title}</a> : title}</h3>}
+    {title && <h3>{href ? href.startsWith('/') ? <Link to={href}>{title}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{title}</a> : title}</h3>}
     {children}
   </li>
 );

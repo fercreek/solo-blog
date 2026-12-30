@@ -85,7 +85,7 @@
 .pg .pg-row:not(:has(p)) h3 {grid-column:2/4;font-size:clamp(1.375rem,5vw,6.5rem)}
 .pg-meta {justify-self:end;text-align:right;font:500 .8125rem/1.6 var(--font-mono);color:var(--c-muted)}
 .pg-meta b {display:block;font:600 1rem/1.4 var(--font-display);color:var(--accent)}
-.pg .pg-row.is-text:not(:has(p)) h3 {grid-column:2/-1;font-size:clamp(1.25rem,3vw,3.75rem);line-height:1.12;letter-spacing:-.04em;font-weight:650}
+.pg .pg-row.is-text:not(:has(p)) h3 {grid-column:2/-1;font-size:clamp(1.25rem,3vw,3.75rem);line-height:1.12;letter-spacing:-.04em;font-weight:650;text-wrap:balance}
 :is(a,button).pg-row:is(:hover,:focus-visible,:target) {--c-muted:var(--haze);--accent:var(--flash);color:var(--light)}
 :is(a,button).pg-row:is(:hover,:focus-visible)::after {transform:none}
 :is(a,button).pg-row:is(:hover,:focus-visible) h3 {transform:translateX(clamp(6px,1vw,18px))}
