@@ -1,0 +1,72 @@
+/* Proposals B and C, on top of pages.css (A). Only on this branch. */
+.pick {position:fixed;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:40px;background:#fbfff8;box-shadow:0 10px 40px #0007}
+.pick button {min-height:44px;padding:0 18px;border:0;border-radius:40px;background:none;box-shadow:none;transform:none;color:#091b16;font:600 .9375rem/1 var(--font-display);white-space:nowrap}
+.pick button:hover {background:#def2e1;box-shadow:none;transform:none}
+.pick button[aria-pressed=true] {background:#063322;color:#fbfff8}
+
+/* B: mosaic, cells from edge to edge */
+[data-layout=b] .pg {--c-text:var(--light);--c-muted:var(--haze);--c-line:var(--rule);--accent:var(--flash);--c-bg:var(--stage);--c-surface:var(--print);--cell:var(--pad)}
+[data-layout=b] .pg-sec,[data-layout=b] .pg-sec:nth-of-type(even):not(.is-dark) {padding:0;background:var(--stage);border-top:1px solid var(--rule)}
+[data-layout=b] .pg-sec>.pg-wrap {padding:0}
+[data-layout=b] .pg-head {margin:0;padding:clamp(28px,3vw,56px) var(--pad)}
+[data-layout=b] .pg-head h2 {font-size:clamp(2rem,3.6vw,4.5rem)}
+[data-layout=b] .pg-cards,[data-layout=b] .pg-rows {margin:0;gap:1px;background:var(--rule);border-block:1px solid var(--rule)}
+[data-layout=b] .pg .pg-card {display:flex;flex-direction:column;justify-content:end;min-height:clamp(220px,25vw,460px);box-sizing:border-box;padding:var(--cell);background:var(--stage);transition:background var(--half)}
+[data-layout=b] .pg-card>:is(.pg-icon,.pg-num) {margin-bottom:auto}
+[data-layout=b] .pg-card::before,[data-layout=b] .pg-card::after,[data-layout=b] .pg-loop::after {display:none}
+[data-layout=b] .pg-card:nth-child(odd) {background:var(--print)}
+[data-layout=b] .pg-card:hover {--c-text:var(--stage);--c-muted:var(--print);--accent:var(--forest);background:var(--flash);color:var(--stage)}
+[data-layout=b] .pg-num {font-size:clamp(4rem,5.8vw,8rem)}
+[data-layout=b] .pg .pg-row {display:flex;flex-direction:column;align-items:start;gap:14px;min-height:clamp(240px,25vw,470px);padding:var(--cell);border:0;background:var(--stage)}
+[data-layout=b] .pg .pg-row:nth-child(4n+2),[data-layout=b] .pg .pg-row:nth-child(4n+3) {background:var(--print)}
+[data-layout=b] .pg .pg-row h3,[data-layout=b] .pg .pg-row:not(:has(p)) h3 {margin-top:auto;font-size:clamp(1.5rem,2.3vw,3.25rem)}
+[data-layout=b] .pg-row .pg-meta {text-align:left;justify-self:start}
+[data-layout=b] .pg-row::after {background:var(--flash)}
+[data-layout=b] :is(a,button).pg-row:is(:hover,:focus-visible) {--c-muted:var(--print);--accent:var(--forest);color:var(--stage)}
+[data-layout=b] .pg-body>:is(.pg-statement,.pg-actions,.pg-prose,.pg-acc,.pg-sub,.pg-goals) {padding-inline:var(--pad)}
+[data-layout=b] .pg-body>.pg-statement {padding-block:clamp(28px,4vw,72px)}
+[data-layout=b] .pg-body>.pg-actions {margin:0;padding-bottom:clamp(28px,4vw,72px)}
+[data-layout=b] .pg-tools {margin:0 0 40px;background:var(--stage)!important}
+[data-layout=b] .is-split .pg-body {padding-block:clamp(28px,3vw,56px)}
+[data-layout=b] .pg-acc {margin-bottom:0}
+@media (min-width:640px) {[data-layout=b] .pg-rows {display:grid;grid-template-columns:repeat(12,1fr)}[data-layout=b] .pg-row {grid-column:span 6}}
+@media (min-width:1000px) {
+  [data-layout=b] .pg-row {grid-column:span 3}
+  [data-layout=b] .pg-rows:has(>:nth-child(5):last-child)>* {grid-column:span 4}
+  [data-layout=b] .pg-rows:has(>:nth-child(5):last-child)>:nth-child(-n+2) {grid-column:span 6}
+  [data-layout=b] .pg-hero>.pg-wrap {display:grid;grid-template:1fr auto/minmax(0,1.75fr) minmax(0,1fr);padding:0;height:100%}
+  [data-layout=b] .pg-title {padding:var(--pad);align-self:end;font-size:clamp(3.5rem,9.4vw,12rem);max-width:none}
+  [data-layout=b] .pg-title.is-long {font-size:clamp(2.75rem,5.8vw,7.5rem)}
+  [data-layout=b] .pg-hero-text {display:flex;flex-direction:column;justify-content:end;align-items:start;margin:0;padding:var(--pad);border-left:1px solid var(--rule);background:#041d1999}
+  [data-layout=b] .pg-hero .lede {flex:none}
+  [data-layout=b] .pg-hero-foot {grid-column:1/-1;margin:0;padding-inline:var(--pad);background:var(--stage)}
+}
+/* A lone row or a count that leaves a hole takes the whole line */
+[data-layout=b] .pg-rows>:only-child {grid-column:1/-1;min-height:220px}
+
+/* C: two halves. The hero stays while the content scrolls */
+@media (min-width:1000px) {
+  [data-layout=c] .pg {display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);--pad:clamp(28px,3.2vw,72px)}
+  [data-layout=c] .pg>.pg-sec {grid-column:2;padding-block:clamp(48px,4.6vw,96px)}
+  [data-layout=c] .pg-hero {grid-column:1;grid-row:1/span 30;position:sticky;top:0;align-self:start;height:100svh;min-height:620px;border-right:1px solid var(--rule)}
+  [data-layout=c] .pg-hero .land {width:150%;right:-34%}
+  [data-layout=c] .pg-title {font-size:clamp(3.25rem,7.4vw,10rem)}
+  [data-layout=c] .pg-title.is-long {font-size:clamp(2.5rem,4.7vw,6rem);max-width:none}
+  [data-layout=c] .pg-hero-foot {display:grid;justify-content:stretch}
+  [data-layout=c] .pg-hero-foot nav {display:grid}
+  [data-layout=c] .pg-hero-foot nav a {justify-content:space-between;border-top:1px solid var(--rule);min-height:48px;font-size:1.0625rem}
+  [data-layout=c] .pg-head {margin-bottom:clamp(24px,2.6vw,44px)}
+  [data-layout=c] .pg-head h2 {font-size:clamp(2.25rem,4vw,5rem)}
+  [data-layout=c] .pg-cards {--cols:2}
+  [data-layout=c] .pg .pg-cards>:last-child:nth-child(odd) {grid-column:1/-1}
+  [data-layout=c] .pg-loop .pg-card:nth-child(2n)::before {right:0}
+  [data-layout=c] .pg-loop::after {display:none}
+  [data-layout=c] .pg-goals {--cols:2}
+  [data-layout=c] .pg .pg-row {grid-template-columns:2.4rem minmax(0,1fr) auto;padding-block:clamp(20px,2vw,36px)}
+  [data-layout=c] .pg .pg-row h3,[data-layout=c] .pg .pg-row:not(:has(p)) h3 {grid-column:2;font-size:clamp(1.5rem,2.7vw,3.25rem)}
+  [data-layout=c] .pg-row p {grid-column:2;grid-row:2}
+  [data-layout=c] .pg .pg-row.is-text:not(:has(p)) h3 {grid-column:2/-1;font-size:clamp(1.25rem,2vw,2.5rem)}
+  [data-layout=c] .pg-row .pg-meta {grid-column:3;grid-row:1}
+  [data-layout=c] .is-split>.pg-wrap {display:block}
+  [data-layout=c] .is-split .pg-head {position:static;margin-bottom:clamp(24px,2.6vw,44px)}
+}

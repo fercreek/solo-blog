@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import '../styles/profile.css';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import ProposalPicker from './ProposalPicker';
 import { Analytics } from '@vercel/analytics/react';
 
 const Layout = ({ children }) => {
@@ -19,6 +20,7 @@ const Layout = ({ children }) => {
       <Navbar />
       <main>{children}</main>
       <Footer />
+      {pathname !== '/' && <ProposalPicker />}
       <Analytics />
     </div>
   );
