@@ -159,8 +159,20 @@ export const SectionLabel = styled.h2`
   &:first-child { margin-top: 0.5rem; }
 `;
 
+// Sits on the same row as its label on wide screens.
+export const SectionHead = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin: 3rem 0 1.25rem;
+
+  h2, p { margin: 0; }
+`;
+
 export const SectionNote = styled.p`
-  margin: -0.5rem 0 1.25rem;
+  margin: 0;
   font-size: 1rem;
   line-height: 1.55;
   color: ${sys.color.muted};

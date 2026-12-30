@@ -112,6 +112,19 @@ const PlainItem = styled.li`
   }
 `;
 
+const ProductLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: ${sys.font.heading};
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: ${sys.color.cyanBright};
+  text-decoration: none;
+
+  &:hover, &:focus-visible { text-decoration: underline; }
+`;
+
 const PRODUCTS = [
   { id: 'studioLink', name: 'Studio Link', href: 'https://studiolink.online/' },
   { id: 'vayla', name: 'Vayla', href: 'https://www.vayla.dance/' },
@@ -181,17 +194,14 @@ const SystemPage = () => {
         </SystemPanel>
 
         <SectionLabel>{t('system.sections.runs')}</SectionLabel>
-        <SystemPanel $interactive={false} {...reveal}>
-          <PlainList>
-            {PRODUCTS.map((product) => (
-              <PlainItem key={product.id}>
-                <a href={product.href} target="_blank" rel="noopener noreferrer">{product.name}</a>
-                {' · '}
-                {t(`system.runs.${product.id}`)}
-              </PlainItem>
-            ))}
-          </PlainList>
-        </SystemPanel>
+        <CardGrid $cols={4}>
+          {PRODUCTS.map((product) => (
+            <SystemPanel key={product.id} $compact {...reveal}>
+              <ProductLink href={product.href} target="_blank" rel="noopener noreferrer">{product.name} ↗</ProductLink>
+              <LayerText>{t(`system.runs.${product.id}`)}</LayerText>
+            </SystemPanel>
+          ))}
+        </CardGrid>
 
         <SectionLabel>{t('system.sections.openSource')}</SectionLabel>
         <SystemPanel $interactive={false} {...reveal}>

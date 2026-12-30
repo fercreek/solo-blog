@@ -10,6 +10,7 @@ import {
   PageDescription,
   BadgeRow,
   SectionLabel,
+  SectionHead,
   SectionNote,
   CardGrid
 } from '../components/PageComponents';
@@ -299,8 +300,10 @@ const AboutPage = () => {
 
         <CcAccess />
 
-        <SectionLabel>{t('about.systems.title')}</SectionLabel>
-        <SectionNote>{t('about.systems.subtitle')}</SectionNote>
+        <SectionHead>
+          <SectionLabel>{t('about.systems.title')}</SectionLabel>
+          <SectionNote>{t('about.systems.subtitle')}</SectionNote>
+        </SectionHead>
         <CardGrid $cols={4}>
             {systems.map((s, i) => (
               <SystemPanel

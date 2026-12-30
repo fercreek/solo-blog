@@ -11,6 +11,16 @@ const Text = styled.p`
   color: ${sys.color.text};
 `;
 
+const Lead = styled.div`
+  display: grid;
+  gap: 0.75rem 2.5rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+`;
+
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -19,7 +29,7 @@ const Actions = styled.div`
 `;
 
 const Note = styled.p`
-  margin: 0.9rem 0 0;
+  margin: 0;
   font-size: 0.9375rem;
   color: ${sys.color.muted};
 `;
@@ -30,13 +40,15 @@ export default function CcAccess() {
     <>
       <SectionLabel>{t('cc.kicker')}</SectionLabel>
       <SystemPanel $interactive={false}>
-      <Text>{t('cc.text')}</Text>
+      <Lead>
+        <Text>{t('cc.text')}</Text>
+        <Note>{t('cc.note')}</Note>
+      </Lead>
       <Actions>
         <SystemButton variant="primary" href={t('cc.casesUrl')}>{t('cc.cases')}</SystemButton>
         <SystemButton variant="secondary" href={t('cc.monthlyUrl')}>{t('cc.monthly')}</SystemButton>
         <SystemButton variant="secondary" href={t('cc.talkUrl')}>{t('cc.talk')}</SystemButton>
       </Actions>
-      <Note>{t('cc.note')}</Note>
       </SystemPanel>
     </>
   );
