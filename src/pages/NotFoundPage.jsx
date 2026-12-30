@@ -1,5 +1,5 @@
-import { ContentWrapper, PageContainer, PageDescription, PageHeader, PageTitle } from '../components/PageComponents';
-import SystemButton from '../components/SystemButton';
+import { PillLink } from '../components/Page';
+import Monterrey from '../components/Monterrey';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const COPY = {
@@ -12,15 +12,18 @@ const NotFoundPage = () => {
   const { language } = useLanguage();
   const copy = COPY[language] || COPY.es;
   return (
-    <PageContainer>
-      <PageHeader>
-        <PageTitle>{copy.title}</PageTitle>
-        <PageDescription>{copy.text}</PageDescription>
-      </PageHeader>
-      <ContentWrapper style={{ textAlign: 'center' }}>
-        <SystemButton to="/">{copy.home}</SystemButton>
-      </ContentWrapper>
-    </PageContainer>
+    <div className="pg">
+      <header className="pg-hero stage">
+        <Monterrey />
+        <div className="pg-wrap" style={{ paddingBottom: 48 }}>
+          <h1 className="pg-title is-long">{copy.title}</h1>
+          <div className="pg-hero-text">
+            <p className="lede">{copy.text}</p>
+            <div className="pg-actions"><PillLink primary href="/">{copy.home}</PillLink></div>
+          </div>
+        </div>
+      </header>
+    </div>
   );
 };
 

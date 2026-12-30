@@ -77,14 +77,17 @@ reinventa estilos.
 Globales migrados: **Navbar** ✅ (mono + `▸` + glass), **Footer** ✅ (riel cian + mono).
 Deuda técnica menor: `ProjectCard.jsx` tiene chrome propio (ya System) — podría basarse en `SystemPanel`. Accordion dance de About = About v2 pendiente.
 
-## 4b. Un solo layout para las páginas interiores (30-dic-2026)
+## 4b. Inner pages: one full-width layout (30 Dec 2026)
 
-Modelo: `/system`. Todas usan las piezas de `src/components/PageComponents.jsx`, sin versiones propias:
+Every inner page (about, projects, system, now, contact, impossible list, 404) is built with `src/components/Page.jsx` and
+`src/styles/pages.css`. No page brings its own styles.
 
-1. `PageHeader` con `PageTitle` y `PageDescription`: siempre en panel.
-2. `ContentWrapper`; arriba, `BadgeRow` con el dato de contexto (fecha, lugar), si lo hay.
-3. `SectionLabel` para cada sección: mono, chico, a la izquierda. Nunca un título grande centrado.
-4. `CardGrid $cols={3|4}` para tarjetas: 1 columna en móvil, 2 en tablet y la última fila se estira.
+- **Page**: full-width green hero with the Monterrey landscape, a large title (last word in the script face), the lead, dated facts and links to the sections.
+- **Section**: a band that reaches both edges. Bands alternate by themselves; `dark` marks the green ones, `split` keeps the title still while the text scrolls.
+- **Rows** for lists of names (products, projects, channels), **Cards** for 2 to 4 columns, **CountUp** for figures, `pg-acc` for disclosures.
+- Side margin is `--gutter` on the whole site, header, home and footer included. There is no centered box with empty sides.
+- Colors are the tokens in `profileTokens.css`; light and dark follow the system. The old bevels, blue glow and panels are gone from these pages.
+- Motion: title rises on load, lines and text appear with scroll (`animation-timeline`), rows fill on hover, figures count once. Without support or with reduced motion everything is visible from the start.
 
 ## 5. Snippets canónicos
 

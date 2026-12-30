@@ -94,6 +94,7 @@
   --space-5: 40px;
   --space-6: 64px;
   --container: 1120px;
+  --gutter: clamp(20px, 4vw, 88px);
   --motion-fast: 150ms;
 }
 

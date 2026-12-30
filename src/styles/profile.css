@@ -10,7 +10,15 @@
 @font-face {font-family:'JetBrains Mono';src:url(/fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500;font-display:swap}
 @font-face {font-family:'JetBrains Mono';src:url(/fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700;font-display:swap}
 
-.profile-wrap {width:min(91%, 1220px);margin-inline:auto}
+.site {display:flex;flex-direction:column;min-height:100vh;overflow-x:clip;background:var(--stage)}
+.site>main {flex:1}
+.profile-wrap {width:calc(100% - 2*var(--gutter));margin-inline:auto}
+.profile-footer {background:var(--stage);color:var(--haze)}
+.profile-footer .profile-wrap {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:28px;border-top:1px solid var(--rule)}
+.profile-footer nav {display:flex;flex-wrap:wrap;gap:0 clamp(18px,2vw,36px)}
+.profile-footer a {color:var(--light);font:500 .9375rem/1.2 var(--font-display);text-shadow:none}
+.profile-footer a:hover {color:var(--flash)}
+.profile-footer p {margin:0;font:400 .8125rem/1.5 var(--font-mono)}
 .profile-header {background:var(--stage);color:var(--light);z-index:2;font:500 var(--size-nav)/1.2 var(--font-display)}
 .profile-header .profile-wrap,.profile-header nav,.profile-header [role=group] {display:flex;align-items:center;justify-content:space-between}
 .profile-header .profile-wrap {min-height:76px;gap:24px;border-bottom:1px solid var(--rule)}

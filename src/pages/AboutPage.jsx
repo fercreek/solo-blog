@@ -1,494 +1,90 @@
-import { useState } from 'react';
-import styled from 'styled-components';
-import { useReducedMotion } from 'framer-motion';
-import { soloLevelingTheme } from '../styles/soloLevelingTheme';
-import {
-  PageContainer,
-  PageHeader,
-  PageTitle,
-  ContentWrapper,
-  PageDescription,
-  BadgeRow,
-  SectionLabel,
-  SectionHead,
-  SectionNote,
-  CardGrid
-} from '../components/PageComponents';
-import { AnimatedListItem } from '../styles/designSystem';
+import { FaCoins, FaDumbbell, FaMusic, FaPenFancy } from 'react-icons/fa';
+import { Card, Cards, Page, PillLink, Row, Rows, Section } from '../components/Page';
 import CcAccess from '../components/CcAccess';
-import { FaCode, FaTrophy, FaUsers, FaDumbbell, FaPenFancy, FaCoins, FaMusic, FaChevronDown, FaChevronRight, FaBox } from 'react-icons/fa';
 import { processMarkdownText } from '../utils/contentParser';
 import { useTranslation } from '../hooks/useTranslation';
-import PageHead from '../components/PageHead';
 import { danceEvents, getDanceStats, improvEvents } from '../data/danceEvents';
-import { SystemPanel, SystemBadge, SystemButton } from '../components/system';
-import { sys } from '../styles/systemTokens';
 
-const SysCardIcon = styled.div`
-  font-size: 1.5rem;
-  color: ${sys.color.cyan};
-  margin-bottom: 0.7rem;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
-`;
-
-const SysCardName = styled.h3`
-  font-family: ${sys.font.heading};
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: ${sys.color.text};
-  margin: 0 0 0.5rem;
-`;
-
-const SysCardDetail = styled.p`
-  font-size: 1rem;
-  line-height: 1.55;
-  color: ${sys.color.muted};
-  margin: 0;
-`;
-
-const PanelAction = styled.div`
-  margin-top: 1.5rem;
-`;
-
-const BioText = styled.p`
-  color: ${sys.color.text};
-  font-size: 1.1rem;
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-  position: relative;
-  z-index: 1;
-  
-  &:last-child {
-    margin-bottom: 0;
-  }
-  
-  @media (max-width: 768px) {
-    font-size: 1rem;
-    line-height: 1.7;
-  }
-`;
-
-const CategoryCard = styled(SystemPanel).attrs({ $interactive: false })`
-  & + & { margin-top: 1.25rem; }
-`;
-
-const CategoryTitle = styled.h3`
-  color: ${soloLevelingTheme.colors.text.primary};
-  font-size: 1.5rem;
-  font-weight: ${soloLevelingTheme.typography.fontWeight.bold};
-  margin-bottom: 1.5rem;
-  font-family: ${soloLevelingTheme.typography.fontFamily.heading};
-  background: ${soloLevelingTheme.colors.gradients.purple};
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  
-  svg {
-    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
-  }
-`;
-
-const EventList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 1rem;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const SubEventList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0.75rem 0 0 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const SubEventItem = styled.li`
-  padding: 0.875rem 1.125rem;
-  background: rgba(10, 18, 34, 0.55);
-  border: 1px solid ${sys.color.line};
-  border-left: 3px solid ${sys.color.cyan};
-  clip-path: ${sys.windowClip('8px')};
-  color: ${sys.color.muted};
-  font-size: 1rem;
-  line-height: 1.5;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: rgba(56, 189, 248, 0.12);
-    border-left-color: ${sys.color.cyanBright};
-    transform: translateX(4px);
-  }
-  
-  a {
-    color: ${soloLevelingTheme.colors.accent.orange};
-    text-decoration: none;
-    font-weight: ${soloLevelingTheme.typography.fontWeight.medium};
-    
-    &:hover {
-      color: ${soloLevelingTheme.colors.accent.gold};
-    }
-  }
-`;
-
-const DanceStatsSummary = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid ${sys.color.line};
-  clip-path: ${sys.windowClip('10px')};
-  color: ${sys.color.cyanBright};
-  font-family: ${sys.font.mono};
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  font-weight: 500;
-`;
-
-const AccordionTrigger = styled.button`
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.25rem 1.5rem;
-  background: rgba(10, 18, 34, 0.7);
-  backdrop-filter: blur(8px);
-  border: 1px solid ${sys.color.line};
-  border-left: 4px solid ${sys.color.cyan};
-  clip-path: ${sys.windowClip('10px')};
-  color: ${sys.color.text};
-  font-family: ${sys.font.mono};
-  font-size: 0.92rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: rgba(56, 189, 248, 0.12);
-    border-left-color: ${sys.color.cyanBright};
-    box-shadow: ${sys.glow.soft};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${sys.color.cyanBright};
-    outline-offset: 2px;
-  }
-
-  span {
-    flex: 1;
-  }
-
-  svg {
-    flex-shrink: 0;
-    color: ${sys.color.cyan};
-    transition: transform 0.3s ease;
-  }
-`;
-
-const AccordionPreview = styled.span`
-  color: ${soloLevelingTheme.colors.text.secondary};
-  font-size: 0.9rem;
-  font-weight: ${soloLevelingTheme.typography.fontWeight.normal};
-`;
-
-const AccordionContent = styled.div`
-  overflow: hidden;
-  transition: max-height 0.35s ease-out, opacity 0.25s ease;
-`;
-
-const AccordionInner = styled.div`
-  padding: 0.5rem 0 0 1.5rem;
-  border-left: 2px solid ${soloLevelingTheme.colors.border.accent};
-  margin-left: 0.75rem;
-`;
-
-const ProgrammingGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin-top: 0.75rem;
-  
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const ProgrammingItem = styled(AnimatedListItem)`
-  padding: 1rem 1.25rem;
-  margin: 0;
-  
-  a {
-    color: ${soloLevelingTheme.colors.accent.orange};
-    text-decoration: none;
-    font-weight: ${soloLevelingTheme.typography.fontWeight.medium};
-    transition: all 0.3s ease;
-    
-    &:hover {
-      color: ${soloLevelingTheme.colors.accent.gold};
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
-    }
-  }
-`;
+const SYSTEMS = [
+  ['studioLink', 'https://studiolink.online/'],
+  ['vayla', 'https://www.vayla.dance/'],
+  ['danceLeveling', 'https://danceleveling.com/'],
+  ['litebox', 'https://www.liteboxparcel.com/'],
+];
+const HOBBIES = [['dancing', <FaMusic />], ['workingOut', <FaDumbbell />], ['writing', <FaPenFancy />], ['trading', <FaCoins />]];
+const TALKS = [
+  'FIME UANL September 4, 2015 - [Qué es git?](https://docs.google.com/presentation/d/1nM6y1TTKOk28Pk_Cv4lmCmLRpWqLJLozD6x__rvxN5Y/edit?usp=sharing)',
+  'Code Crafters MTY April 12, 2019 - [Lightning Talks - How to make a blog with Hugo and Github pages](https://docs.google.com/presentation/d/16Np6grMtFSlnfoJ-KsN91QPb_NESclMR3AWw9Jc6MFE/edit?usp=sharing)',
+];
+const markup = (text) => ({ __html: processMarkdownText(text) });
 
 const AboutPage = () => {
   const { t } = useTranslation();
-  const prefersReducedMotion = useReducedMotion();
-  const [expandedId, setExpandedId] = useState(null);
-  const [programmingExpanded, setProgrammingExpanded] = useState(false);
-  const danceStats = getDanceStats();
-
-  const hobbies = [
-    { icon: <FaMusic />, name: t('about.hobbies.dancing') },
-    { icon: <FaDumbbell />, name: t('about.hobbies.workingOut') },
-    { icon: <FaPenFancy />, name: t('about.hobbies.writing') },
-    { icon: <FaCoins />, name: t('about.hobbies.trading') }
-  ];
-
-  const systems = [
-    { icon: <FaCode />, name: t('about.systems.studioLink.name'), detail: t('about.systems.studioLink.detail') },
-    { icon: <FaTrophy />, name: t('about.systems.vayla.name'), detail: t('about.systems.vayla.detail') },
-    { icon: <FaUsers />, name: t('about.systems.danceLeveling.name'), detail: t('about.systems.danceLeveling.detail') },
-    { icon: <FaBox />, name: t('about.systems.litebox.name'), detail: t('about.systems.litebox.detail') }
-  ];
-
+  const { congresses, gold, silver, bronze } = getDanceStats();
   return (
-    <PageContainer>
-      <PageHead title={t('about.title')} description={t('about.description')} />
-      <PageHeader>
-        <PageTitle>{t('about.title')}</PageTitle>
-        <PageDescription>
-          {t('about.description')}
-        </PageDescription>
-      </PageHeader>
-      
-      <ContentWrapper>
-        <BadgeRow>
-          <SystemBadge $variant="amber">{t('about.location')}</SystemBadge>
-        </BadgeRow>
-
-        <SectionLabel>{t('about.bio.title')}</SectionLabel>
-        <SystemPanel id="professional-trajectory" $interactive={false} $reduced={prefersReducedMotion}>
-          <BioText>{t('about.bio.intro')}</BioText>
-          <BioText>{t('about.bio.background')}</BioText>
-          <PanelAction>
-            <SystemButton variant="secondary" href="https://blog.fercontreras.com/posts/del-primer-commit-al-dia-de-competencia/">
-              {t('about.bio.article')}
-            </SystemButton>
-          </PanelAction>
-        </SystemPanel>
-
-        <CcAccess />
-
-        <SectionHead>
-          <SectionLabel>{t('about.systems.title')}</SectionLabel>
-          <SectionNote>{t('about.systems.subtitle')}</SectionNote>
-        </SectionHead>
-        <CardGrid $cols={4}>
-            {systems.map((s, i) => (
-              <SystemPanel
-                key={s.name}
-                $compact
-                $reduced={prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, ease: [0, 0.2, 0.2, 1], delay: prefersReducedMotion ? 0 : i * 0.08 }}
-              >
-                <SystemBadge $variant="cyan" style={{ alignSelf: 'flex-start' }}>{t('common.status.inProduction')}</SystemBadge>
-                <SysCardIcon style={{ marginTop: '0.9rem' }}>{s.icon}</SysCardIcon>
-                <SysCardName>{s.name}</SysCardName>
-                <SysCardDetail>{s.detail}</SysCardDetail>
-              </SystemPanel>
-            ))}
-        </CardGrid>
-
-        <SectionLabel>{t('about.closerLook.title')}</SectionLabel>
-        <SystemPanel $interactive={false} $reduced={prefersReducedMotion}>
-          <BioText>
-            {t('about.closerLook.text1')}
-          </BioText>
-          <BioText>
-            {t('about.closerLook.text2')}
-          </BioText>
-          <BioText>
-            {t('about.closerLook.text3')}
-          </BioText>
-        </SystemPanel>
-
-        <SectionLabel>{t('about.hobbies.title')}</SectionLabel>
-        <CardGrid $cols={4}>
-          {hobbies.map((hobby, i) => (
-            <SystemPanel
-              key={hobby.name}
-              $compact
-              $reduced={prefersReducedMotion}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.45, ease: [0, 0.2, 0.2, 1], delay: prefersReducedMotion ? 0 : i * 0.08 }}
-            >
-              <SysCardIcon>{hobby.icon}</SysCardIcon>
-              <SysCardName>{hobby.name}</SysCardName>
-            </SystemPanel>
+    <Page
+      title={t('about.title')}
+      description={t('about.description')}
+      lead={t('about.description')}
+      facts={[t('about.location')]}
+      index={[
+        ['professional-trajectory', t('about.bio.title')],
+        ['systems', t('about.systems.title')],
+        ['beyond', t('about.closerLook.title')],
+        ['exhibitions', t('about.exhibitions.title')],
+      ]}
+    >
+      <Section id="professional-trajectory" title={t('about.bio.title')} split>
+        <div className="pg-prose">
+          <p>{t('about.bio.intro')}</p>
+          <p>{t('about.bio.background')}</p>
+        </div>
+        <div className="pg-actions">
+          <PillLink href="https://blog.fercontreras.com/posts/del-primer-commit-al-dia-de-competencia/">{t('about.bio.article')}</PillLink>
+        </div>
+      </Section>
+      <CcAccess />
+      <Section id="systems" title={t('about.systems.title')} note={t('about.systems.subtitle')}>
+        <Rows>
+          {SYSTEMS.map(([id, href]) => (
+            <Row key={id} title={t(`about.systems.${id}.name`)} text={t(`about.systems.${id}.detail`)} href={href} meta={t('common.status.inProduction')} />
           ))}
-        </CardGrid>
-
-          <SectionLabel>{t('about.exhibitions.title')}</SectionLabel>
-          
-          <CategoryCard>
-            <AccordionTrigger
-              type="button"
-              onClick={() => setProgrammingExpanded(!programmingExpanded)}
-              aria-expanded={programmingExpanded}
-              aria-controls="programming-list"
-            >
-              <span>
-                <FaCode style={{ marginRight: '0.75rem', verticalAlign: 'middle' }} />
-                <strong>{t('about.exhibitions.programming')}</strong>
-                <AccordionPreview>
-                  {' · '}{t('about.exhibitions.programmingCount', { count: 2 })}
-                </AccordionPreview>
-              </span>
-              {programmingExpanded ? <FaChevronDown /> : <FaChevronRight />}
-            </AccordionTrigger>
-            <AccordionContent
-              id="programming-list"
-              style={{ maxHeight: programmingExpanded ? '500px' : 0, opacity: programmingExpanded ? 1 : 0 }}
-            >
-              <AccordionInner>
-                <ProgrammingGrid>
-                  <ProgrammingItem delay="0s" dangerouslySetInnerHTML={{ __html: processMarkdownText('FIME UANL September 4, 2015 - [Qué es git?](https://docs.google.com/presentation/d/1nM6y1TTKOk28Pk_Cv4lmCmLRpWqLJLozD6x__rvxN5Y/edit?usp=sharing)') }} />
-                  <ProgrammingItem delay="0.05s" dangerouslySetInnerHTML={{ __html: processMarkdownText('Code Crafters MTY April 12, 2019 - [Lightning Talks - How to make a blog with Hugo and Github pages](https://docs.google.com/presentation/d/16Np6grMtFSlnfoJ-KsN91QPb_NESclMR3AWw9Jc6MFE/edit?usp=sharing)') }} />
-                </ProgrammingGrid>
-              </AccordionInner>
-            </AccordionContent>
-          </CategoryCard>
-
-          <CategoryCard>
-            <CategoryTitle>
-              <FaTrophy />
-              {t('about.exhibitions.dance')}
-            </CategoryTitle>
-            <DanceStatsSummary>
-              {t('about.exhibitions.danceStats', {
-                congresses: danceStats.congresses,
-                gold: danceStats.gold,
-                silver: danceStats.silver,
-                bronze: danceStats.bronze
-              })}
-            </DanceStatsSummary>
-            <EventList>
-              {danceEvents.map((event) => {
-                const isExpanded = expandedId === event.id;
-                if (event.singleLine) {
-                  return (
-                    <li key={event.id} style={{ listStyle: 'none' }}>
-                      <AccordionTrigger
-                        type="button"
-                        onClick={() => setExpandedId(isExpanded ? null : event.id)}
-                        aria-expanded={isExpanded}
-                        aria-controls={`dance-${event.id}`}
-                      >
-                        <span>
-                          <strong>{event.title}</strong>
-                          <AccordionPreview>{' · '}{event.summary}</AccordionPreview>
-                        </span>
-                        {isExpanded ? <FaChevronDown /> : <FaChevronRight />}
-                      </AccordionTrigger>
-                      <AccordionContent
-                        id={`dance-${event.id}`}
-                        style={{ maxHeight: isExpanded ? '200px' : 0, opacity: isExpanded ? 1 : 0 }}
-                      >
-                        <AccordionInner>
-                          <SubEventList style={{ marginTop: '0.75rem', marginBottom: 0 }}>
-                            <SubEventItem dangerouslySetInnerHTML={{ __html: processMarkdownText(event.html) }} />
-                          </SubEventList>
-                        </AccordionInner>
-                      </AccordionContent>
-                    </li>
-                  );
-                }
-                return (
-                  <li key={event.id} style={{ listStyle: 'none' }}>
-                    <AccordionTrigger
-                      type="button"
-                      onClick={() => setExpandedId(isExpanded ? null : event.id)}
-                      aria-expanded={isExpanded}
-                      aria-controls={`dance-${event.id}`}
-                    >
-                      <span>
-                        <strong>{event.title}</strong>
-                        <AccordionPreview>
-                          {' · '}{t('about.exhibitions.danceResults', { count: event.count })}
-                        </AccordionPreview>
-                      </span>
-                      {isExpanded ? <FaChevronDown /> : <FaChevronRight />}
-                    </AccordionTrigger>
-                    <AccordionContent
-                      id={`dance-${event.id}`}
-                      style={{ maxHeight: isExpanded ? '2000px' : 0, opacity: isExpanded ? 1 : 0 }}
-                    >
-                      <AccordionInner>
-                        <SubEventList style={{ marginTop: '0.75rem', marginBottom: 0 }}>
-                          {event.items.map((item, i) =>
-                            item.startsWith('[') ? (
-                              <SubEventItem key={i} dangerouslySetInnerHTML={{ __html: processMarkdownText(item) }} />
-                            ) : (
-                              <SubEventItem key={i}>{item}</SubEventItem>
-                            )
-                          )}
-                        </SubEventList>
-                      </AccordionInner>
-                    </AccordionContent>
-                  </li>
-                );
-              })}
-            </EventList>
-          </CategoryCard>
-
-          <CategoryCard>
-            <CategoryTitle>
-              <FaMusic />
-              {t('about.exhibitions.improv')}
-            </CategoryTitle>
-            <DanceStatsSummary>{t('about.exhibitions.improvSummary')}</DanceStatsSummary>
-            <CardGrid as="ul" $cols={3}>
-              {improvEvents.map((event) => (
-                <SubEventItem key={event.id}>
-                  <strong>{event.title}</strong>
-                  {' · '}
-                  {event.href ? (
-                    <a href={event.href} target="_blank" rel="noopener noreferrer">{event.result}</a>
-                  ) : (
-                    event.result
-                  )}
-                </SubEventItem>
-              ))}
-            </CardGrid>
-          </CategoryCard>
-      </ContentWrapper>
-    </PageContainer>
+        </Rows>
+      </Section>
+      <Section id="beyond" title={t('about.closerLook.title')} split>
+        <div className="pg-prose">
+          {[1, 2, 3].map(n => <p key={n}>{t(`about.closerLook.text${n}`)}</p>)}
+        </div>
+      </Section>
+      <Section id="hobbies" title={t('about.hobbies.title')} dark>
+        <Cards>{HOBBIES.map(([id, icon]) => <Card key={id} icon={icon} title={t(`about.hobbies.${id}`)} />)}</Cards>
+      </Section>
+      <Section id="exhibitions" title={t('about.exhibitions.title')}>
+        <div className="pg-sub">
+          <h3>{t('about.exhibitions.dance')}</h3>
+          <p>{t('about.exhibitions.danceStats', { congresses, gold, silver, bronze })}</p>
+        </div>
+        <div className="pg-acc">
+          {danceEvents.map(event => (
+            <details key={event.id}>
+              <summary>{event.title}<span>{event.singleLine ? event.summary : t('about.exhibitions.danceResults', { count: event.count })}</span></summary>
+              <ul>{(event.singleLine ? [event.html] : event.items).map(item => <li key={item}><span dangerouslySetInnerHTML={markup(item)} /></li>)}</ul>
+            </details>
+          ))}
+        </div>
+        <div className="pg-sub">
+          <h3>{t('about.exhibitions.improv')}</h3>
+          <p>{t('about.exhibitions.improvSummary')}</p>
+        </div>
+        <Cards cols={3}>
+          {improvEvents.map(({ id, title, result, href }) => <Card key={id} title={title} href={href}><p>{result}</p></Card>)}
+        </Cards>
+        <div className="pg-sub"><h3>{t('about.exhibitions.programming')}</h3></div>
+        <Cards cols={2} className="pg-inline">
+          {TALKS.map(talk => <Card key={talk}><p dangerouslySetInnerHTML={markup(talk)} /></Card>)}
+        </Cards>
+      </Section>
+    </Page>
   );
 };
 

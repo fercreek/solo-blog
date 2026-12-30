@@ -1,85 +1,13 @@
 import { useMemo } from 'react';
-import styled from 'styled-components';
-import {
-  PageContainer,
-  PageHeader,
-  PageTitle,
-  ContentWrapper,
-  PageDescription,
-  SectionLabel,
-  CardGrid
-} from '../components/PageComponents';
-import { FaGlobe, FaCode, FaRocket, FaBox, FaDollarSign, FaTools, FaClock } from 'react-icons/fa';
+import { Card, Cards, Page, PillLink, Row, Rows, Section } from '../components/Page';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../hooks/useTranslation';
 import { getProjectsData } from '../data/projectsTranslations';
-import ProjectCard from '../components/ProjectCard';
-import PageHead from '../components/PageHead';
-import { SystemPanel } from '../components/system';
-import { sys } from '../styles/systemTokens';
-
-const ProjectLinks = styled.nav`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 1.4rem;
-  position: relative;
-  z-index: 1;
-  a { color: var(--flash); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
-`;
-
-const HackathonPanel = styled(SystemPanel)`
-  &:focus-within, &:hover { border-color: ${sys.color.cyan}; }
-`;
-
-const HackathonCardIcon = styled.div`
-  font-size: 1.65rem;
-  color: ${sys.color.cyan};
-  margin-bottom: 0.7rem;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
-`;
-
-const HackathonCardTitle = styled.h4`
-  font-family: ${sys.font.heading};
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: ${sys.color.text};
-  margin: 0 0 0.45rem;
-`;
-
-const HackathonCardDescription = styled.p`
-  font-size: 1rem;
-  line-height: 1.55;
-  color: ${sys.color.muted};
-  margin: 0;
-  flex: 1;
-`;
-
-const ProjectLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  font-family: ${sys.font.mono};
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: ${sys.color.cyanBright};
-  text-decoration: none;
-  transition: color 0.25s ease, text-shadow 0.25s ease;
-
-  &:hover {
-    color: #fff;
-    text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
-  }
-
-  svg { filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.6)); }
-`;
 
 const ProjectsPage = () => {
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const es = language === 'es';
 
   const mainProjects = useMemo(() => [
     {
@@ -89,8 +17,7 @@ const ProjectsPage = () => {
       date: '2023',
       url: 'https://studiolink.online/',
       status: 'production',
-      category: language === 'es' ? 'Producto' : 'Product',
-      gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(116, 185, 255, 0.2))'
+      category: language === 'es' ? 'Producto' : 'Product'
     },
     {
       id: 'contreras-code',
@@ -99,8 +26,7 @@ const ProjectsPage = () => {
       date: '2025',
       url: 'https://www.contrerascode.com/',
       status: 'production',
-      category: language === 'es' ? 'Servicios' : 'Services',
-      gradient: 'linear-gradient(135deg, rgba(31, 75, 255, 0.3), rgba(56, 189, 248, 0.2))'
+      category: language === 'es' ? 'Servicios' : 'Services'
     },
     {
       id: 'vayla-dance',
@@ -109,8 +35,7 @@ const ProjectsPage = () => {
       date: '2022',
       url: 'https://www.vayla.dance/',
       status: 'production',
-      category: language === 'es' ? 'Producto' : 'Product',
-      gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
+      category: language === 'es' ? 'Producto' : 'Product'
     },
     {
       id: 'dance-leveling',
@@ -136,8 +61,7 @@ const ProjectsPage = () => {
       date: '2025',
       url: 'https://www.liteboxparcel.com/',
       status: 'production',
-      category: language === 'es' ? 'Alianza' : 'Partnership',
-      gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.2))'
+      category: language === 'es' ? 'Alianza' : 'Partnership'
     },
     {
       id: 'chronodev',
@@ -146,8 +70,7 @@ const ProjectsPage = () => {
       date: '2025',
       url: 'https://v0-chrono-dev-dashboard.vercel.app/',
       status: 'production',
-      category: t('common.status.project'),
-      gradient: 'linear-gradient(135deg, rgba(100, 116, 139, 0.3), rgba(71, 85, 105, 0.2))'
+      category: t('common.status.project')
     },
     {
       id: 'sin-bronca',
@@ -156,8 +79,7 @@ const ProjectsPage = () => {
       date: '2025',
       url: 'https://sin-bronca.vercel.app/',
       status: 'mvp',
-      category: t('common.status.project'),
-      gradient: 'linear-gradient(135deg, rgba(116, 185, 255, 0.3), rgba(56, 189, 248, 0.2))'
+      category: t('common.status.project')
     }
   ], [t, language]);
 
@@ -190,7 +112,7 @@ const ProjectsPage = () => {
           type: 'hackathon'
         };
       } else if (currentProject && currentSection === 'hackathon') {
-        if (trimmedLine && !trimmedLine.startsWith('Experimental') && !trimmedLine.startsWith('Aplicación')) {
+        if (trimmedLine) {
           if (currentProject.description) {
             currentProject.description += ' ' + trimmedLine;
           } else {
@@ -207,78 +129,33 @@ const ProjectsPage = () => {
     return parsedProjects;
   }, [language]);
 
-  const getProjectIcon = (title) => {
-    const lowerTitle = title.toLowerCase();
-    if (lowerTitle.includes('studio') || lowerTitle.includes('link')) return <FaCode />;
-    if (lowerTitle.includes('dance') || lowerTitle.includes('vayla')) return <FaRocket />;
-    if (lowerTitle.includes('cargo') || lowerTitle.includes('parcel') || lowerTitle.includes('litebox')) return <FaBox />;
-    if (lowerTitle.includes('contreras')) return <FaCode />;
-    if (lowerTitle.includes('finance') || lowerTitle.includes('progreso')) return <FaDollarSign />;
-    if (lowerTitle.includes('chronodev')) return <FaClock />;
-    if (lowerTitle.includes('bronca')) return <FaTools />;
-    return <FaGlobe />;
-  };
+  const status = ({ id, status }) => id === 'lite-track' ? (es ? 'Flotillas' : 'Fleets') : t(`common.status.${status === 'production' ? 'inProduction' : status}`);
 
   return (
-    <PageContainer>
-      <PageHead title={t('projects.title')} description={t('projects.description')} />
-      <PageHeader>
-        <PageTitle>{t('projects.title')}</PageTitle>
-        <PageDescription>
-          {t('projects.description')}
-        </PageDescription>
-        <ProjectLinks aria-label={language === 'es' ? 'Trayectoria' : 'Experience'}>
-          <a href={'https://www.contrerascode.com/' + (language === 'es' ? 'trayectoria' : 'en/track-record')}>{language === 'es' ? 'Ver casos de ingeniería' : 'Explore engineering work'} ↗</a>
-          <a href={'https://blog.fercontreras.com/' + (language === 'es' ? '' : 'en/') + 'posts/del-primer-commit-al-dia-de-competencia/'}>{language === 'es' ? 'Cómo empecé a construirlos' : 'How I started building them'} ↗</a>
-        </ProjectLinks>
-      </PageHeader>
-      
-      <ContentWrapper>
-        <SectionLabel>{t('projects.mainProjects') || 'Main Projects'}</SectionLabel>
-        <CardGrid $cols={4}>
-          {mainProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              id={project.id}
-              title={project.title}
-              excerpt={project.excerpt}
-              date={project.date}
-              url={project.url}
-              status={project.status}
-              category={project.category}
-              buttonText={t('common.buttons.viewProject')}
-              statusLabel={project.id === 'lite-track' ? (language === 'es' ? 'Flotillas' : 'Fleets') : t(`common.status.${project.status === 'production' ? 'inProduction' : project.status}`)}
-            />
+    <Page
+      title={t('projects.title')}
+      description={t('projects.description')}
+      lead={t('projects.description')}
+      actions={<>
+        <PillLink primary href={'https://www.contrerascode.com/' + (es ? 'trayectoria' : 'en/track-record')}>{es ? 'Ver casos de ingeniería' : 'Explore engineering work'}</PillLink>
+        <PillLink href={'https://blog.fercontreras.com/' + (es ? '' : 'en/') + 'posts/del-primer-commit-al-dia-de-competencia/'}>{es ? 'Cómo empecé a construirlos' : 'How I started building them'}</PillLink>
+      </>}
+      index={[['main', t('projects.mainProjects')], ['hackathon', t('projects.hackathonProjects')]]}
+    >
+      <Section id="main" title={t('projects.mainProjects')}>
+        <Rows>
+          {mainProjects.map(project => (
+            <Row key={project.id} id={project.id} title={project.title} text={project.excerpt} href={project.url}
+              meta={`${project.category} · ${project.date}`} action={status(project)} />
           ))}
-        </CardGrid>
-
-        {hackathonProjects.length > 0 && (
-          <>
-            <SectionLabel>{t('projects.hackathonProjects') || 'Hackathon Projects'}</SectionLabel>
-            <CardGrid $cols={3}>
-              {hackathonProjects.map((project) => (
-                <HackathonPanel key={project.title} $compact $reduced $interactive={false}>
-                  <HackathonCardIcon>{getProjectIcon(project.title)}</HackathonCardIcon>
-                  <HackathonCardTitle>{project.title}</HackathonCardTitle>
-                  <HackathonCardDescription>{project.description}</HackathonCardDescription>
-                  {project.url && (
-                    <ProjectLink
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${project.title}`}
-                    >
-                      <FaGlobe />
-                      {t('common.buttons.viewProject')}
-                    </ProjectLink>
-                  )}
-                </HackathonPanel>
-              ))}
-            </CardGrid>
-          </>
-        )}
-      </ContentWrapper>
-    </PageContainer>
+        </Rows>
+      </Section>
+      <Section id="hackathon" title={t('projects.hackathonProjects')} dark>
+        <Cards cols={3}>
+          {hackathonProjects.map(({ title, description }) => <Card key={title} title={title}><p>{description}</p></Card>)}
+        </Cards>
+      </Section>
+    </Page>
   );
 };
 
